@@ -106,6 +106,10 @@ CONTEXT_OVERRIDES: list[tuple[str, str, str]] = [
 ]
 
 
+FILL_CURRENT_COLOR_RE = re.compile(r"""\s*fill=(?:"currentColor"|'currentColor')""")
+LUCIDE_CLASS_RE = re.compile(r"\.lucide-([a-z0-9-]+)")
+
+
 def fetch_material_symbols(names: list[str]) -> dict[str, str]:
     unique = sorted(set(names))
     url = "https://api.iconify.design/material-symbols.json?icons=" + ",".join(unique)
@@ -120,8 +124,9 @@ def fetch_material_symbols(names: list[str]) -> dict[str, str]:
 
 
 def svg_data_uri(body: str) -> str:
-    # Use single quotes + opaque black (#000) for compact, deterministic CSS mask data URIs.
-    cleaned = body.replace('fill="currentColor"', "fill='#000'").replace('"', "'")
+    """Encode an SVG body fragment as a compact, deterministic CSS mask data URI."""
+    # Omit redundant fill="currentColor" (SVG <path> defaults to opaque black, which CSS masks use).
+    cleaned = FILL_CURRENT_COLOR_RE.sub("", body).replace('"', "'")
     svg = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>{cleaned}</svg>"
     encoded = (
         svg.replace("%", "%25")
@@ -132,19 +137,23 @@ def svg_data_uri(body: str) -> str:
     return f'url("data:image/svg+xml,{encoded}")'
 
 
-def main() -> int:
-    needed = list(LUCIDE_TO_MATERIAL.values()) + [m for _, m, _ in CONTEXT_OVERRIDES]
-    bodies = fetch_material_symbols(needed)
+def _needs_base_mask(selector: str) -> bool:
+    """Return True if selector is not already matched by LUCIDE_TO_MATERIAL's base rule."""
+    # Omit e.g. [data-slot="composer-shell"] svg.lucide.lucide-paperclip from base_sel so CSS
+    # nesting (&) keeps specificity at (0,2,1) instead of elevating every icon rule to (0,3,1).
+    return not any(name in LUCIDE_TO_MATERIAL for name in LUCIDE_CLASS_RE.findall(selector))
 
+
+def render_icons_css(bodies: dict[str, str]) -> str:
+    """Render the complete src/styles/icons.css stylesheet from {material_name: svg_body}."""
     # Group Lucide classes that share the same Material glyph to save bytes.
     by_material: dict[str, list[str]] = {}
     for lucide_name, mat_name in LUCIDE_TO_MATERIAL.items():
         by_material.setdefault(mat_name, []).append(lucide_name)
 
     lucide_is = "svg.lucide:is(" + ",".join(f".lucide-{n}" for n in sorted(LUCIDE_TO_MATERIAL)) + ")"
-    ctx_sels = [sel for sel, _, _ in CONTEXT_OVERRIDES]
+    ctx_sels = [sel for sel, _, _ in CONTEXT_OVERRIDES if _needs_base_mask(sel)]
     base_sel = ",\n".join([lucide_is, *ctx_sels])
-    child_sel = ",\n".join([f"{lucide_is} > *", *(f"{s} > *" for s in ctx_sels)])
 
     lines: list[str] = [
         "/* Antigravity for T3 Code - Material Symbols Core Pack (weight 400, Apache-2.0).",
@@ -153,9 +162,6 @@ def main() -> int:
         "   See THIRD_PARTY_NOTICES.md for Google Material Symbols Apache-2.0 attribution. */",
         "",
         "/* Shared mask base: hide native Lucide child primitives and paint via currentColor. */",
-        f"{child_sel} {{",
-        "  display: none !important;",
-        "}",
         f"{base_sel} {{",
         "  background-color: currentColor;",
         "  -webkit-mask-image: var(--agy-icon);",
@@ -166,6 +172,22 @@ def main() -> int:
         "  mask-repeat: no-repeat;",
         "  -webkit-mask-size: contain;",
         "  mask-size: contain;",
+        "",
+        "  & > * {",
+        "    display: none !important;",
+        "  }",
+        "",
+        "  /* Windows High Contrast / forced-colors fallback: Chromium drops mask backgrounds,",
+        "     so restore native Lucide SVG strokes using CanvasText. */",
+        "  @media (forced-colors: active) {",
+        "    background-color: transparent !important;",
+        "    -webkit-mask: none !important;",
+        "    mask: none !important;",
+        "",
+        "    & > * {",
+        "      display: initial !important;",
+        "    }",
+        "  }",
         "}",
         "",
         "/* Glyph masks (grouped when multiple Lucide icons share a Material Symbol). */",
@@ -191,23 +213,16 @@ def main() -> int:
         "  color: var(--primary-foreground);",
         "}",
         "",
-        "/* Windows High Contrast / forced-colors fallback: Chromium drops mask backgrounds,",
-        "   so restore native Lucide SVG strokes using CanvasText. */",
-        "@media (forced-colors: active) {",
-        f"  {base_sel} {{",
-        "    background-color: transparent !important;",
-        "    -webkit-mask: none !important;",
-        "    mask: none !important;",
-        "  }",
-        f"  {child_sel} {{",
-        "    display: initial !important;",
-        "  }",
-        "}",
-        "",
     ])
 
-    content = "\n".join(lines)
-    OUT_CSS.write_text(content, encoding="utf-8")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    needed = list(LUCIDE_TO_MATERIAL.values()) + [m for _, m, _ in CONTEXT_OVERRIDES]
+    bodies = fetch_material_symbols(needed)
+    content = render_icons_css(bodies)
+    OUT_CSS.write_text(content, encoding="utf-8", newline="\n")
     print(f"wrote {OUT_CSS.relative_to(ROOT)} ({len(LUCIDE_TO_MATERIAL)} lucide icons + {len(CONTEXT_OVERRIDES)} context overrides, {len(content)} chars)")
     return 0
 
