@@ -22,9 +22,11 @@
 
 ## Live verification & browser debugging
 
+- **Code-first source of truth:** Derive styling, radii, tokens, icons, layout, and animations strictly from real HTML/CSS/DOM/SVG code extracted directly from live **Google Antigravity Web** (`chrome-devtools` on `http://127.0.0.1:9222`) and **Antigravity Desktop** (`app.asar`), replacing screenshot-based visual approximations.
+- **Visual inspection is for validation only:** Use screenshots and live browser views strictly to audit and verify rendered results after applying code—never as raw reference to eyeball or recreate static snapshots.
 - For live inspection and debugging, use the **`chrome-devtools` MCP server** connected to `http://127.0.0.1:9222` (do not rely on native preview tabs when the external Chrome debugging instance is running).
 - List open pages first (`list_pages`), inspect console errors (`list_console_messages`), network errors (`list_network_requests`), and live DOM/computed styles directly against both **Google Antigravity** and **T3 Code Web** (`app.t3.codes`) side by side.
-- Prefer direct DOM/CSS extraction from live Antigravity and compiled HTML/CSS verification over static image approximations.
+- Verify auto-focused popover/modal search fields (e.g., Model Picker, Find-in-Thread) against live Antigravity behavior so they stay calm (neutral border vs accent ring) when opened automatically.
 
 ## Documentation, SVGs & Spec-Driven Workflow
 

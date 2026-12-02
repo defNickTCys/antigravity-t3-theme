@@ -5,8 +5,8 @@
 ### I. Faithful Antigravity Onyx Harmonization (Non-Destructive)
 Every T3 Code element with an Antigravity equivalent matches Antigravity Onyx's exact surfaces, concentric radii (`8/12/16/20/9999px`), whisper `1px` hairlines, tactile specular top rims, pill wells (`--agy-well`), raised keys (`--agy-key`), Material Symbols, and active-only focus outlines. Every native T3 Code element without an Antigravity equivalent is harmonized to Onyx—never hidden, removed, or broken.
 
-### II. Source-of-Truth Verification via Live DOM
-Design decisions, measurements, tokens, icons, and animations are verified directly against live **Google Antigravity** and live **T3 Code** (Web and Desktop) using the `chrome-devtools` MCP server (`http://127.0.0.1:9222`), including console, network, and computed-style checks—never relying solely on static approximations.
+### II. Code-First Extraction & Live Visual Validation
+Design tokens, selectors, geometry, icons, and animations are extracted directly from real **Google Antigravity** Web DOM/CSS (via `chrome-devtools` MCP on `http://127.0.0.1:9222`) and **Antigravity Desktop** (`app.asar`), replacing static image references. Visual inspection (screenshots and live views of T3 Code Web/Desktop) is used **exclusively to validate and verify results**, alongside console, network, and computed-style checks—never to approximate or recreate UI from static snapshots.
 
 ### III. Token-Derived Modularity & T3 CSS Contract
 All styling lives in ordered modules (`src/styles/00-tokens.css`..`09-accessibility.css`, `icons.css`, `windows.css`, `linux.css`) with zero hardcoded hex colors outside `src/palettes/*.json`. Compiled output must pass strict WCAG contrast (`0` warnings), zero forbidden directives/external URLs, `forced-colors: active` and `prefers-reduced-motion: reduce` support, and stay under `100,000` UTF-16 code units (target `<= 80,000` for sustainable headroom).
