@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 600 310" role="img" aria-label="Prompt Composer and Dynamic Scrollbar showcase in Antigravity Onyx Dark">
+  <defs>
+    <filter id="popShadow" x="-12%" y="-15%" width="124%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feOffset dx="0" dy="5"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="compShadow" x="-8%" y="-12%" width="116%" height="135%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.38"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <linearGradient id="composerMask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050507" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Antigravity Onyx Dark chrome stage (#121116) & framed #050507 canvas card -->
+  <rect width="600" height="310" rx="16" fill="#121116"/>
+  <rect x="0.5" y="0.5" width="599" height="309" rx="15.5" fill="none" stroke="#1b1b22" stroke-width="1"/>
+  <rect x="12" y="12" width="576" height="286" rx="12" fill="#050507" stroke="#1b1b22" stroke-width="1"/>
+  <line x1="24" y1="12.8" x2="576" y2="12.8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+  <!-- Card Title Bar -->
+  <text x="26" y="36" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.8" font-weight="600">Prompt Composer &amp; Dynamic Scrollbar</text>
+  <rect x="422" y="22.5" width="152" height="19" rx="9.5" fill="#16151b" stroke="#1b1b22" stroke-width="1"/>
+  <text x="498.0" y="35.0" text-anchor="middle" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6">20px outer · 16px inner</text>
+
+  
+  <!-- Subtle timeline lines above composer being masked by [data-chat-composer-overlay="true"] -->
+  <rect x="34" y="54" width="220" height="8" rx="4" fill="rgba(255,255,255,0.10)"/>
+  <rect x="34" y="68" width="164" height="8" rx="4" fill="rgba(255,255,255,0.07)"/>
+  <rect x="34" y="82" width="192" height="8" rx="4" fill="rgba(255,255,255,0.05)"/>
+
+  <!-- 10px scrollbar track with crisp 6px pill thumb stopping right at composer live top edge -->
+  <rect x="392" y="54" width="6" height="49" rx="3" fill="rgba(255,255,255,0.18)"/>
+  <!-- 100% width bottom overlay fade mask (8px transition to #050507 at composer top edge y=109) -->
+  <rect x="24" y="99" width="380" height="10" fill="url(#composerMask)"/>
+  <line x1="26" y1="109.2" x2="402" y2="109.2" stroke="#2f71e3" stroke-width="1" stroke-dasharray="2.5,2.5" opacity="0.55"/>
+
+  <!-- Compact 32x32 circular Scroll to end (↓) button floating cleanly above right edge -->
+  <g filter="url(#popShadow)">
+    <circle cx="364" cy="87" r="16" fill="#1a1920" stroke="#1b1b22" stroke-width="1"/>
+  </g>
+  <path d="M353.4,76.4 A15,15 0 0 1 374.6,76.4" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <g transform="translate(356.00,79.00) scale(0.6667)"><path d="M11 16.175V5q0-.425.288-.712T12 4t.713.288T13 5v11.175l4.9-4.9q.3-.3.7-.288t.7.313q.275.3.287.7t-.287.7l-6.6 6.6q-.15.15-.325.213t-.375.062t-.375-.062t-.325-.213l-6.6-6.6q-.275-.275-.275-.687T4.7 11.3q.3-.3.713-.3t.712.3z" fill="rgba(255,255,255,0.82)"/></g>
+
+  <!-- Concentric Composer Shell: 20px outer (#121116) -> 4px bezel/gap -> 16px inner host (#16151b) -->
+  <g filter="url(#compShadow)">
+    <rect x="26" y="110" width="360" height="176" rx="20" fill="#121116" stroke="#1b1b22" stroke-width="1"/>
+  </g>
+
+  <!-- Context strip (order: -1) on transparent chrome inside concentric shell -->
+  <g transform="translate(40.00,117.00) scale(0.4792)"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h5.175q.4 0 .763.15t.637.425L12 6h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-8.825l-2-2H4zm0 0V6z" fill="#bcbdc6"/></g>
+  <text x="55" y="126" fill="#bcbdc6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0" font-weight="500">Checkout local</text>
+  <g transform="translate(322.00,117.00) scale(0.7188)" fill="none" stroke="#bcbdc6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="3" x2="5" y2="11"/><circle cx="11.5" cy="4.5" r="2"/><circle cx="5" cy="12.5" r="2"/><path d="M11.5 6.5a4.5 4.5 0 0 1-4.5 4.5H5"/></g>
+  <text x="336" y="126" fill="#bcbdc6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0" font-weight="500">main</text>
+  <g transform="translate(361.00,117.00) scale(0.4792)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#bcbdc6"/></g>
+
+  <!-- Attached Warning/Status Banner ([data-composer-banner-surface="attached"]): 16px radius, flush 4px gap -->
+  <rect x="30" y="134" width="352" height="32" rx="16" fill="#272412" stroke="#4d441b" stroke-width="1"/>
+  <g transform="translate(41.00,143.50) scale(0.5417)"><path d="M2.725 21q-.275 0-.5-.137t-.35-.363t-.137-.488t.137-.512l9.25-16q.15-.25.388-.375T12 3t.488.125t.387.375l9.25 16q.15.25.138.513t-.138.487t-.35.363t-.5.137zM12 18q.425 0 .713-.288T13 17t-.288-.712T12 16t-.712.288T11 17t.288.713T12 18m0-3q.425 0 .713-.288T13 14v-3q0-.425-.288-.712T12 10t-.712.288T11 11v3q0 .425.288.713T12 15" fill="#cab43e"/></g>
+  <text x="59" y="153.2" fill="#e9d77a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0" font-weight="500">Usage limit approaching · 88% quota</text>
+  <rect x="316" y="141" width="58" height="18" rx="9" fill="rgba(233,215,122,0.12)" stroke="#5b5020" stroke-width="0.9"/>
+  <text x="345" y="152.8" text-anchor="middle" fill="#e9d77a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.4" font-weight="600">Switch</text>
+
+  <!-- 4px flush gap (y=166..170) visible between attached banner and 16px inner composer host -->
+
+  <!-- Inner 16px Composer Host (#16151b) -->
+  <rect x="30" y="170" width="352" height="112" rx="16" fill="#16151b" stroke="#25242d" stroke-width="1"/>
+  <line x1="46" y1="170.8" x2="366" y2="170.8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+  <!-- Two subtle attachment thumbnail chips -->
+  <rect x="41" y="180" width="98" height="24" rx="8" fill="#1c1b22" stroke="#25242d" stroke-width="1"/>
+  <rect x="46" y="184" width="16" height="16" rx="4" fill="#1b263b" stroke="#2a3b5c" stroke-width="0.8"/>
+  <g transform="translate(48.50,186.50) scale(0.4583)"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm0-2h14V5H5zm1-2h12l-3.75-5l-3 4L9 13zm-1 2V5z" fill="#a9c7ff"/></g>
+  <text x="67" y="195.2" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.4">onyx-shot.png</text>
+
+  <rect x="145" y="180" width="110" height="24" rx="8" fill="#1c1b22" stroke="#25242d" stroke-width="1"/>
+  <rect x="150" y="184" width="16" height="16" rx="4" fill="rgba(255,255,255,0.06)"/>
+  <g transform="translate(152.50,186.50) scale(0.4583)"><path d="M9 18h6q.425 0 .713-.288T16 17t-.288-.712T15 16H9q-.425 0-.712.288T8 17t.288.713T9 18m0-4h6q.425 0 .713-.288T16 13t-.288-.712T15 12H9q-.425 0-.712.288T8 13t.288.713T9 14m-3 8q-.825 0-1.412-.587T4 20V4q0-.825.588-1.412T6 2h7.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762V20q0 .825-.587 1.413T18 22zm7-14V4H6v16h12V9h-4q-.425 0-.712-.288T13 8M6 4v5zv16z" fill="#bcbdc6"/></g>
+  <text x="171" y="195.2" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.4">03-composer.css</text>
+
+  <!-- Prompt text -->
+  <text x="42" y="226.5" fill="#797a82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2">Ask anything, @ to mention, / for actions</text>
+
+  <!-- Footer controls -->
+  <circle cx="53" cy="259" r="12" fill="rgba(255,255,255,0.06)" stroke="#25242d" stroke-width="0.9"/>
+  <g transform="translate(46.00,252.00) scale(0.5833)"><path d="M11 13H5v-2h6V5h2v6h6v2h-6v6h-2z" fill="#bcbdc6"/></g>
+
+  <rect x="71" y="247" width="144" height="24" rx="12" fill="rgba(255,255,255,0.06)" stroke="#1b1b22" stroke-width="0.9"/>
+  <g transform="translate(79.00,252.50) scale(0.5417)"><path d="M19 8.3q-.125 0-.263-.075T18.55 8l-.8-1.75l-1.75-.8q-.15-.05-.225-.187T15.7 5q0-.125.075-.262T16 4.55l1.75-.8l.8-1.75q.05-.15.188-.225T19 1.7q.125 0 .263.075T19.45 2l.8 1.75l1.75.8q.15.05.225.188T22.3 5q0 .125-.075.263T22 5.45l-1.75.8l-.8 1.75q-.05.15-.188.225T19 8.3Zm0 14q-.125 0-.263-.075T18.55 22l-.8-1.75l-1.75-.8q-.15-.05-.225-.188T15.7 19q0-.125.075-.263T16 18.55l1.75-.8l.8-1.75q.05-.15.188-.225T19 15.7q.125 0 .263.075t.187.225l.8 1.75l1.75.8q.15.05.225.188T22.3 19q0 .125-.075.263T22 19.45l-1.75.8l-.8 1.75q-.05.15-.188.225T19 22.3ZM9 18.575q-.275 0-.525-.15T8.1 18l-1.6-3.5L3 12.9q-.275-.125-.425-.375T2.425 12q0-.275.15-.525T3 11.1l3.5-1.6L8.1 6q.125-.275.375-.425T9 5.425q.275 0 .525.15T9.9 6l1.6 3.5l3.5 1.6q.275.125.425.375t.15.525q0 .275-.15.525T15 12.9l-3.5 1.6L9.9 18q-.125.275-.375.425t-.525.15Zm0-3.425L10 13l2.15-1L10 11L9 8.85L8 11l-2.15 1L8 13l1 2.15ZM9 12Z" fill="#6d9beb"/></g>
+  <text x="96" y="262.2" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0" font-weight="500">Gemini 4 Neon High</text>
+  <g transform="translate(196.00,253.00) scale(0.5000)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#87888f"/></g>
+
+  <circle cx="333" cy="259" r="12" fill="rgba(255,255,255,0.05)"/>
+  <g transform="translate(326.00,252.00) scale(0.5833)"><path d="M9.875 13.125Q9 12.25 9 11V5q0-1.25.875-2.125T12 2t2.125.875T15 5v6q0 1.25-.875 2.125T12 14t-2.125-.875M11 20v-2.075q-2.3-.325-3.937-1.95t-1.988-3.95q-.05-.425.225-.725T6 11t.713.288T7.1 12q.35 1.75 1.738 2.875T12 16q1.8 0 3.175-1.137T16.9 12q.1-.425.388-.712T18 11t.7.3t.225.725q-.35 2.275-1.975 3.925T13 17.925V20q0 .425-.288.713T12 21t-.712-.288T11 20m1.713-8.287Q13 11.425 13 11V5q0-.425-.288-.712T12 4t-.712.288T11 5v6q0 .425.288.713T12 12t.713-.288" fill="#87888f"/></g>
+
+  <circle cx="363" cy="259" r="12" fill="#2f71e3"/>
+  <g transform="translate(356.00,252.00) scale(0.5833)"><path d="m11 7.825l-4.9 4.9q-.3.3-.7.288t-.7-.313q-.275-.3-.288-.7t.288-.7l6.6-6.6q.15-.15.325-.212T12 4.425t.375.063t.325.212l6.6 6.6q.275.275.275.688t-.275.712q-.3.3-.712.3t-.713-.3L13 7.825V19q0 .425-.288.713T12 20t-.712-.288T11 19z" fill="#ffffff"/></g>
+
+  <!-- Right-hand Callout Annotations -->
+  <line x1="402" y1="84" x2="424" y2="84" stroke="#6d9beb" stroke-width="1" stroke-dasharray="2,2" opacity="0.85"/>
+  <text x="430" y="75" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.9" font-weight="600">Dynamic scrollbar mask</text>
+  <text x="430" y="88" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">100% width mask · 6px pill</text>
+  <text x="430" y="100" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">32×32 Scroll to end (↓)</text>
+
+  <line x1="382" y1="150" x2="424" y2="148" stroke="#cab43e" stroke-width="1" stroke-dasharray="2,2" opacity="0.75"/>
+  <text x="430" y="145" fill="#e9d77a" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.9" font-weight="600">Attached banner</text>
+  <text x="430" y="158" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">4px flush gap · 16px corners</text>
+  <text x="430" y="170" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Zero bottom mask clip</text>
+
+  <line x1="386" y1="204" x2="424" y2="204" stroke="#454756" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="430" y="201" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.9" font-weight="600">20px outer / 16px inner</text>
+  <text x="430" y="214" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Concentric 4px bezel</text>
+  <text x="430" y="226" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">#121116 shell → #16151b host</text>
+
+  <line x1="375" y1="259" x2="424" y2="259" stroke="#6d9beb" stroke-width="1" stroke-dasharray="2,2" opacity="0.85"/>
+  <text x="430" y="256" fill="#6d9beb" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.9" font-weight="600">--agy-accent #2f71e3</text>
+  <text x="430" y="269" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">9999px pill controls &amp; send</text>
+
+</svg>

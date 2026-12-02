@@ -19,6 +19,8 @@
   --agy-line-strong: var(--app-theme-input, color-mix(in srgb, var(--agy-fg) 13%, transparent));
   --agy-tint: color-mix(in srgb, var(--agy-fg) 6%, transparent);
   --agy-tint-strong: color-mix(in srgb, var(--agy-fg) 11%, transparent);
+  --agy-well: color-mix(in srgb, var(--agy-chrome) 70%, var(--agy-card));
+  --agy-key: color-mix(in srgb, var(--agy-fg) 10%, var(--agy-inner));
   --agy-focus-ring: color-mix(in srgb, var(--agy-focus) 72%, var(--agy-fg));
 
   --agy-radius-row: 8px;
@@ -35,6 +37,8 @@
   /* Antigravity tactile depth: subtle 1px top specular rim + soft ambient elevation. */
   --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 5.5%, transparent);
   --agy-shadow-sm: 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 24%, transparent);
+  --agy-key-shadow: var(--agy-rim-top), inset 0 0 0 1px var(--agy-line-subtle), var(--agy-shadow-sm);
+  --agy-well-inset: inset 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 22%, transparent);
   --agy-depth-card: var(--agy-rim-top), 0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 32%, transparent);
   --agy-shadow-composer: 0 4px 18px -4px color-mix(in srgb, var(--agy-shadow-ink) 48%, transparent),
     0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 28%, transparent);
@@ -53,6 +57,7 @@
   text-rendering: optimizeLegibility;
 }
 :root[data-theme-id="antigravity-high-contrast"] {
+  --agy-key-shadow: var(--agy-rim-top), inset 0 0 0 1px var(--agy-line-strong), var(--agy-shadow-sm);
   --agy-scroll-thumb: color-mix(in srgb, var(--agy-fg) 50%, transparent);
   --agy-scroll-thumb-hover: color-mix(in srgb, var(--agy-fg) 72%, transparent);
 }
@@ -63,6 +68,9 @@
   --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 85%, transparent);
   --agy-tint: color-mix(in srgb, var(--agy-fg) 5%, transparent);
   --agy-tint-strong: color-mix(in srgb, var(--agy-fg) 9%, transparent);
+  --agy-well: color-mix(in srgb, var(--agy-fg) 5.5%, var(--agy-card));
+  --agy-key: var(--agy-overlay);
+  --agy-well-inset: inset 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 4%, transparent);
   --agy-shadow-sm: 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 5%, transparent);
   --agy-depth-card: var(--agy-rim-top), 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 6%, transparent);
   --agy-shadow-composer: 0 3px 14px -4px color-mix(in srgb, var(--agy-shadow-ink) 10%, transparent),

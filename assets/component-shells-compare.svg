@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" role="img" aria-label="Desktop App Fluent and WCO vs Web Shell header comparison">
+  <defs>
+    <filter id="popShadow" x="-12%" y="-15%" width="124%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feOffset dx="0" dy="5"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="compShadow" x="-8%" y="-12%" width="116%" height="135%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.38"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <clipPath id="winFrameClip">
+      <rect x="24" y="67" width="266" height="117" rx="12"/>
+    </clipPath>
+    <clipPath id="winCanvasClip">
+      <rect x="30" y="98" width="253" height="80" rx="12"/>
+    </clipPath>
+    <clipPath id="webCanvasClip">
+      <rect x="316" y="98" width="254" height="80" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <!-- Antigravity Onyx Dark chrome stage (#121116) & framed #050507 canvas card -->
+  <rect width="600" height="230" rx="16" fill="#121116"/>
+  <rect x="0.5" y="0.5" width="599" height="229" rx="15.5" fill="none" stroke="#1b1b22" stroke-width="1"/>
+  <rect x="12" y="12" width="576" height="206" rx="12" fill="#050507" stroke="#1b1b22" stroke-width="1"/>
+  <line x1="24" y1="12.8" x2="576" y2="12.8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+  <!-- Card Title Bar -->
+  <text x="26" y="36" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.8" font-weight="600">Desktop App (Fluent / WCO) vs Web Shell</text>
+  <rect x="436" y="22.5" width="138" height="19" rx="9.5" fill="#16151b" stroke="#1b1b22" stroke-width="1"/>
+  <text x="505.0" y="35.0" text-anchor="middle" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6">Zero caption collision</text>
+
+  
+  <!-- LEFT PANE: Desktop App (.electron-windows / .wco) -->
+  <text x="24" y="59" fill="#a9c7ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.4" font-weight="600">Desktop App · .electron-windows / .wco</text>
+
+  <g clip-path="url(#winFrameClip)">
+    <rect x="24" y="67" width="266" height="117" fill="#121116"/>
+    <!-- 6px right resize gutter (desktop window right resize inset) clipped cleanly to 12px frame -->
+    <rect x="284" y="67" width="6" height="117" fill="rgba(47,113,227,0.18)"/>
+    <line x1="284" y1="67" x2="284" y2="184" stroke="#2f71e3" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.75"/>
+  </g>
+  <rect x="24" y="67" width="266" height="117" rx="12" fill="none" stroke="#1b1b22" stroke-width="1"/>
+
+  <!-- Top chrome strip (workspace topbar height: 52px) with Windows caption controls unobstructed -->
+  <text x="34" y="85" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600">Onyx Theme</text>
+  <rect x="92" y="75" width="54" height="15" rx="5" fill="#141319" stroke="#1b1b22" stroke-width="0.8"/>
+  <rect x="93.5" y="76.5" width="29" height="12" rx="4" fill="rgba(255,255,255,0.11)"/>
+  <text x="108" y="85" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="6.8" font-weight="600">Stacked</text>
+  <text x="134" y="85" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="6.8">Split</text>
+
+  <!-- Native Windows caption buttons (— □ ×) unobstructed in topbar -->
+  <line x1="227" y1="82.5" x2="235" y2="82.5" stroke="#bcbdc6" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="246.5" y="78.5" width="7.5" height="7.5" rx="1" fill="none" stroke="#bcbdc6" stroke-width="1.1"/>
+  <path d="M266,78.5 L273.5,86 M273.5,78.5 L266,86" stroke="#e4e4e8" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Unified 12px canvas card starting below topbar -->
+  <g clip-path="url(#winCanvasClip)">
+    <rect x="30" y="98" width="253" height="80" fill="#050507"/>
+    <!-- 1px straight inline divider between chat and panel -->
+    <line x1="122" y1="98" x2="122" y2="178" stroke="#1b1b22" stroke-width="1"/>
+    <!-- Chat slice -->
+    <rect x="44" y="109" width="68" height="14" rx="7" fill="#16151b" stroke="#1b1b22" stroke-width="0.8"/>
+    <rect x="38" y="131" width="72" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+    <rect x="38" y="142" width="56" height="6" rx="3" fill="rgba(255,255,255,0.08)"/>
+    <!-- Nested 40px tabbar inside panel card with 1px bottom divider -->
+    <rect x="123" y="98" width="160" height="25" fill="#050507"/>
+    <text x="148" y="113.5" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="500">Details</text>
+    <rect x="172" y="102.5" width="32" height="16" rx="8" fill="rgba(255,255,255,0.11)"/>
+    <text x="188" y="113.5" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="600">Diff</text>
+    <text x="224" y="113.5" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="500">Files</text>
+    <line x1="122" y1="123" x2="283" y2="123" stroke="#1b1b22" stroke-width="1"/>
+    <!-- Panel content below 1px divider -->
+    <rect x="131" y="132" width="142" height="13" rx="3" fill="rgba(46,160,67,0.14)"/>
+    <text x="137" y="141.2" fill="#3fb950" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">+ --agy-ring: 72%;</text>
+    <rect x="131" y="149" width="142" height="13" rx="3" fill="#0d0d11"/>
+    <text x="137" y="158.2" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-thumb: 6px;</text>
+  </g>
+  <rect x="30" y="98" width="253" height="80" rx="12" fill="none" stroke="#1b1b22" stroke-width="1"/>
+
+  <!-- Left annotations -->
+  <text x="24" y="198" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.1">40px nested tabbar · 1px bottom divider</text>
+  <text x="24" y="210" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.1">Caption buttons unobstructed · <tspan fill="#6d9beb">6px resize gutter</tspan></text>
+
+  <!-- RIGHT PANE: Web & Native Linux (:root:not(.electron)) -->
+  <text x="310" y="59" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.4" font-weight="600">Web &amp; Linux · :root:not(.electron)</text>
+
+  <rect x="310" y="67" width="266" height="117" rx="12" fill="#121116" stroke="#1b1b22" stroke-width="1"/>
+
+  <!-- Top chrome strip (52px): chat header left + 52px panel tabbar directly on chrome strip right -->
+  <text x="320" y="85" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600">Onyx Theme</text>
+  <rect x="378" y="75" width="54" height="15" rx="5" fill="#141319" stroke="#1b1b22" stroke-width="0.8"/>
+  <rect x="379.5" y="76.5" width="29" height="12" rx="4" fill="rgba(255,255,255,0.11)"/>
+  <text x="394" y="85" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="6.8" font-weight="600">Stacked</text>
+  <text x="420" y="85" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="6.8">Split</text>
+
+  <!-- 52px Panel Tabbar aligned directly on top chrome strip (zero OS caption buttons) -->
+  <text x="462" y="85" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500">Details</text>
+  <rect x="486" y="74" width="34" height="17" rx="8.5" fill="rgba(255,255,255,0.11)"/>
+  <text x="503" y="85.2" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="600">Diff</text>
+  <text x="542" y="85" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500">Files</text>
+
+  <!-- Unified 12px canvas card starting immediately underneath with single straight 1px inline divider -->
+  <g clip-path="url(#webCanvasClip)">
+    <rect x="316" y="98" width="254" height="80" fill="#050507"/>
+    <!-- Single straight 1px inline divider -->
+    <line x1="408" y1="98" x2="408" y2="178" stroke="#1b1b22" stroke-width="1"/>
+    <!-- Chat slice -->
+    <rect x="330" y="109" width="68" height="14" rx="7" fill="#16151b" stroke="#1b1b22" stroke-width="0.8"/>
+    <rect x="324" y="131" width="72" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+    <rect x="324" y="142" width="56" height="6" rx="3" fill="rgba(255,255,255,0.08)"/>
+    <!-- Panel content starts immediately at top of 12px card -->
+    <rect x="417" y="108" width="144" height="13" rx="3" fill="rgba(46,160,67,0.14)"/>
+    <text x="423" y="117.2" fill="#3fb950" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">+ --agy-ring: 72%;</text>
+    <rect x="417" y="125" width="144" height="13" rx="3" fill="#0d0d11"/>
+    <text x="423" y="134.2" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-thumb: 6px;</text>
+    <rect x="417" y="142" width="144" height="13" rx="3" fill="#0d0d11"/>
+    <text x="423" y="151.2" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-grain: none;</text>
+  </g>
+  <rect x="316" y="98" width="254" height="80" rx="12" fill="none" stroke="#1b1b22" stroke-width="1"/>
+
+  <!-- Right annotations -->
+  <text x="310" y="198" fill="#e4e4e8" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.1">52px chrome tabbar · zero OS buttons</text>
+  <text x="310" y="210" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.1">12px card starts below · single 1px divider</text>
+
+</svg>

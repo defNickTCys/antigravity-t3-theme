@@ -11,6 +11,9 @@
   :root {
     --agy-forced-focus-color: Highlight;
   }
+  [data-chat-column]:has(.messages-timeline-scroll) [data-chat-composer-overlay="true"] {
+    background-color: Canvas;
+  }
   [data-chat-column]:not([data-side-chat-pane] [data-chat-column])::after,
   [data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after,
   [data-workspace-area="panel"]::after {

@@ -149,6 +149,11 @@
   }
   :is([data-work-entry-id], [data-timeline-row-kind="work"]):has(.live-tool-shine) svg.lucide {
     animation: agy-icon-breathe 2s ease-in-out infinite;
+  }
+  :is([data-work-entry-id], [data-timeline-row-kind="work"]):has(.live-tool-shine) svg.lucide:not(:where(
+    [class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"],
+    :is([class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"]) *
+  )) {
     color: var(--agy-fg) !important;
   }
 }
@@ -168,13 +173,18 @@
 [data-work-entry-id]:hover .text-secondary-label {
   color: var(--agy-fg) !important;
 }
-[data-work-entry-id] svg {
+/* Only neutral icons are tinted: warning, error and success keep their semantic colour. */
+[data-work-entry-id] svg:not(:where(
+  [class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"],
+  :is([class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"]) *
+)) {
   color: color-mix(in srgb, var(--agy-fg) 56%, transparent);
 }
+/* Mute the reasoning containers only (ChatMarkdown sets its own foreground); descendants
+   inherit, so links, code and <strong> keep their native colour and weight. */
 [data-v2-item-type="reasoning"] > div[id],
-[data-v2-item-type="reasoning"] > div[id] * {
+[data-v2-item-type="reasoning"] > div[id] .chat-markdown {
   color: color-mix(in srgb, var(--agy-fg) 62%, transparent) !important;
-  font-weight: 400 !important;
 }
 [data-work-entry-id] > [role="button"],
 [data-work-entry-id][role="button"] {
@@ -208,4 +218,34 @@
 
 .chat-markdown ::selection {
   background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
+}
+
+/* Side conversation timeline minimap: Antigravity circular dots + solid Onyx preview card. */
+[data-minimap-strip] {
+  width: 5px !important;
+  height: 5px !important;
+  left: 2px;
+  border-radius: var(--agy-radius-pill) !important;
+  transform-origin: center !important;
+  --tw-scale-x: 1 !important;
+  --tw-scale-y: 1 !important;
+  scale: 1 !important;
+  background-color: color-mix(in srgb, var(--agy-fg) 26%, transparent) !important;
+}
+[data-minimap-strip][class~="scale-x-100"] {
+  --tw-scale-x: 1.45 !important;
+  --tw-scale-y: 1.45 !important;
+  scale: 1.45 !important;
+  background-color: color-mix(in srgb, var(--agy-fg) 68%, transparent) !important;
+}
+[data-minimap-strip]::after {
+  border-radius: var(--agy-radius-pill) !important;
+  background-color: var(--agy-fg) !important;
+}
+[class~="group/minimap"] .dropdown-glass {
+  background: var(--agy-overlay) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--agy-line) !important;
+  border-radius: var(--agy-radius-card) !important;
+  box-shadow: var(--agy-shadow-pop) !important;
 }
