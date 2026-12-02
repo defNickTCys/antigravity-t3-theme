@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -65,7 +66,7 @@ class BuildTests(unittest.TestCase):
         status, _, errors = self.run_build("--strict")
         self.assertEqual(status, 0, errors)
         built = build.read_json(self.dist / "env" / "antigravity.json")
-        self.assertEqual(built["css"].splitlines(), [f".{name} {{ color: red; }}" for name in expected])
+        self.assertEqual(built["css"].splitlines(), [f".{name}{{color:red}}" for name in expected])
 
     def test_explicit_manifest_preserves_order(self):
         self.install_modules()
@@ -74,7 +75,7 @@ class BuildTests(unittest.TestCase):
         status, _, errors = self.run_build("--strict")
         self.assertEqual(status, 0, errors)
         built = build.read_json(self.dist / "env" / "antigravity.json")
-        self.assertEqual(built["css"].splitlines(), [".05-controls { color: red; }", ".00-tokens { color: red; }"])
+        self.assertEqual(built["css"].splitlines(), [".05-controls{color:red}", ".00-tokens{color:red}"])
 
     def test_explicit_manifest_rejects_invalid_entries(self):
         cases = [
@@ -242,3 +243,176 @@ class CssValidationTests(unittest.TestCase):
             r""".a { content: "/* literal */ \" quote @import fake"; }""",
         )
         self.assertEqual(build.validate_css(css), [])
+
+
+class CssCompactionTests(unittest.TestCase):
+    def assertCompacts(self, cases):
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                self.assertEqual(build.compact_css(source), expected)
+                self.assertEqual(build.compact_css(expected), expected)
+
+    def test_redundant_whitespace_and_comments_are_removed(self):
+        self.assertCompacts({
+            "/* header */\n\n.a ,\n.b > .c + .d ~ .e {\n  color : red ;\n  margin: 0 auto;\n}\n":
+                ".a,.b>.c+.d~.e{color:red;margin:0 auto}",
+            ".a { color: red !important; }": ".a{color:red!important}",
+            ".a { color: rgb( 0 , 0 , 0 ); }": ".a{color:rgb(0,0,0)}",
+            ":is( .a , .b ):has( > .c ) { top: 0 }": ":is(.a,.b):has(>.c){top:0}",
+            ".a { b: c;; /* trailing */ }": ".a{b:c}",
+            "0% , 50% { opacity : 1 }": "0%,50%{opacity:1}",
+            "@layer a , b;\n.a { }": "@layer a,b;.a{}",
+            "/* only a comment */\n": "",
+        })
+
+    def test_math_functions_keep_operator_spacing(self):
+        self.assertCompacts({
+            ".a { width: calc( 100% - ( 2px + var( --gap , 1px ) ) * -1 ); }":
+                ".a{width:calc(100% - (2px + var(--gap,1px)) * -1)}",
+            ".a { width: calc((1px + 2px) - (-3px) + +4px / 2); }":
+                ".a{width:calc((1px + 2px) - (-3px) + +4px / 2)}",
+            ".a { height: min( 136px , 28vh ); width: max(1px + 1em, 2px - 1em); }":
+                ".a{height:min(136px,28vh);width:max(1px + 1em,2px - 1em)}",
+            ".a { font-size: clamp(1rem, calc(1rem + (2vw - 4px)), 3rem); }":
+                ".a{font-size:clamp(1rem,calc(1rem + (2vw - 4px)),3rem)}",
+            "@media (min-width: calc(40em + 1px)) { .a { top: 0 } }":
+                "@media (min-width: calc(40em + 1px)){.a{top:0}}",
+            "li:nth-child( 2n + 1 ) { top: 0 }": "li:nth-child(2n + 1){top:0}",
+        })
+
+    def test_semicolon_is_removed_only_before_closing_brace(self):
+        self.assertCompacts({
+            ".a {\n  color: red;\n  &:hover { top: 0; };\n}": ".a{color:red;&:hover{top:0}}",
+            ".a { color: red; & input { top: 0; } }": ".a{color:red;& input{top:0}}",
+            ".a { color: red; .b { top: 0; } }": ".a{color:red;.b{top:0}}",
+            ".a { color: red; @media (forced-colors: active) { color: CanvasText; } }":
+                ".a{color:red;@media (forced-colors: active){color:CanvasText}}",
+            ".a { top: 0; @supports (display: grid) { & > * { top: 1px; } } left: 0; }":
+                ".a{top:0;@supports (display: grid){&>*{top:1px}}left:0}",
+            "@layer base { .a { top: 0; } }": "@layer base{.a{top:0}}",
+        })
+
+    def test_descendant_combinators_are_preserved(self):
+        selectors = (
+            ":root:root:root :is(a) :is(b)", ":is(a) [data-a]", ":is(a) .b", ":is(a) #c",
+            ":is(a) :hover", ":is(a) *", ":is(a) &", ":is(a) div", "[data-a] [data-b]",
+            "[data-a] .b", "[data-a] #c", "[data-a] :focus", "[data-a] *", "[data-a] &",
+            "[data-a] svg", "& [data-a]", "& .b", "& #c", "& :focus", "& *", "& &", "& input",
+        )
+        self.assertCompacts({f"{s} {{ top: 0 }}": f"{s}{{top:0}}" for s in selectors})
+        self.assertCompacts({
+            ".a\n\t.b /* x */ .c { top: 0 }": ".a .b .c{top:0}",
+            ".a { & .b, & > .c { top: 0 } }": ".a{& .b,&>.c{top:0}}",
+            ".a { &, &::before { top: 0 } }": ".a{&,&::before{top:0}}",
+        })
+
+    def test_at_rule_keyword_spacing_is_preserved(self):
+        self.assertCompacts({
+            "@media (forced-colors: active) { a { top: 0 } }":
+                "@media (forced-colors: active){a{top:0}}",
+            "@media screen and (min-width: 640px) , print { a { top: 0 } }":
+                "@media screen and (min-width: 640px),print{a{top:0}}",
+            "@media not ( hover ) { a { top: 0 } }": "@media not (hover){a{top:0}}",
+            "@supports not (selector(a :hover)) { a { top: 0 } }":
+                "@supports not (selector(a :hover)){a{top:0}}",
+            "@supports (top: 0) or (not (left: 0)) { a { top: 0 } }":
+                "@supports (top: 0) or (not (left: 0)){a{top:0}}",
+            "@container (max-width: 480px) { a { top: 0 } }":
+                "@container (max-width: 480px){a{top:0}}",
+        })
+
+    def test_strings_and_data_urls_are_preserved_verbatim(self):
+        data = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
+                "viewBox='0 0 24 24'%3E%3Cpath d='M1 2 , 3 ; { } /* x */'/%3E%3C/svg%3E\")")
+        self.assertCompacts({
+            f".a {{ --agy-icon: {data}; }}": f".a{{--agy-icon:{data}}}",
+            f".a {{ mask-image: {data} ; }}": f".a{{mask-image:{data}}}",
+            ".a { mask: url( 'data:image/svg+xml,<svg a=\"b\"> </svg>' ) }":
+                ".a{mask:url('data:image/svg+xml,<svg a=\"b\"> </svg>')}",
+            ".a { mask: URL(data:text/plain,a//*b*/,c) }": ".a{mask:URL(data:text/plain,a//*b*/,c)}",
+            r""".a::after { content: "  a , b ; } /* c */ \" d  " ; }""":
+                r""".a::after{content:"  a , b ; } /* c */ \" d  "}""",
+        })
+
+    def test_plain_identifier_attribute_values_are_unquoted(self):
+        self.assertCompacts({
+            '[data-slot="button"] { top: 0 }': "[data-slot=button]{top:0}",
+            '[ class ~= "foo_1" ] { top: 0 }': "[class~=foo_1]{top:0}",
+            "[data-x='-ok'] { top: 0 }": "[data-x=-ok]{top:0}",
+            '[a|="en"][b^="_c"][d$="E-f"][g*="h"] { top: 0 }': "[a|=en][b^=_c][d$=E-f][g*=h]{top:0}",
+            ':not([data-slot="group"] > *) { top: 0 }': ":not([data-slot=group]>*){top:0}",
+            '.a { & > [data-slot="kbd"] { top: 0 } }': ".a{&>[data-slot=kbd]{top:0}}",
+        })
+
+    def test_unsafe_attribute_values_keep_quotes(self):
+        values = ('"group/details-split"', '"0"', '"123"', '"-1"', '"-1px"', '"a b"', '""',
+                  '"--prefix"', '"--agy"', '"-"', '"a.b"', '"a:b"', r'"a\62"', '"é"')
+        self.assertCompacts({f"[data-x={v}] {{ top: 0 }}": f"[data-x={v}]{{top:0}}" for v in values})
+        self.assertCompacts({
+            f'[data-x="foo" {flag}] {{ top: 0 }}': f'[data-x="foo" {flag}]{{top:0}}'
+            for flag in "iIsS"
+        })
+        self.assertCompacts({
+            '[data-x="foo"i] { top: 0 }': '[data-x="foo"i]{top:0}',
+            '.a { content: "[b=\\"c\\"]"; --agy-q: [data-x="foo"]; }':
+                '.a{content:"[b=\\"c\\"]";--agy-q:[data-x="foo"]}',
+        })
+
+    def test_hex_escapes_keep_their_whitespace_terminator(self):
+        self.assertCompacts({
+            r".a\2f a { top: 0 }": r".a\2f a{top:0}",
+            r".a\00002fa { top: 0 }": r".a\00002fa{top:0}",
+            r".\2f  a { top: 0 }": r".\2f  a{top:0}",
+            r".a\2f  > b { top: 0 }": r".a\2f >b{top:0}",
+            r".a { content: \41 ; }": r".a{content:\41 }",
+            r".a\ { top: 0 }": r".a\ {top:0}",
+            r".a\2f/**/ b { top: 0 }": r".a\2f/**/ b{top:0}",
+        })
+
+    def test_comment_removal_never_fuses_tokens(self):
+        self.assertCompacts({
+            ".a { margin: 1px/**/2px; }": ".a{margin:1px/**/2px}",
+            ".a { top: x/**/(1); }": ".a{top:x/**/(1)}",
+            ".a/**/{ top:/**/0 }": ".a{top:0}",
+        })
+        css = build.compact_css(".a { mask: u/**/rl(theme.png); }")
+        self.assertTrue(any("url()" in error for error in build.validate_css(css)))
+
+    def test_custom_properties_are_preserved(self):
+        self.assertCompacts({
+            ":root {\n  --agy-well-inset: inset 0 1px 0 rgb(0 0 0 / 0.2) ,\n    0 0 #0000;\n}":
+                ":root{--agy-well-inset:inset 0 1px 0 rgb(0 0 0 / 0.2) , 0 0 #0000}",
+            ".a { --agy-line : var( --agy-a , var(--agy-b) ) !important ; }":
+                ".a{--agy-line:var( --agy-a , var(--agy-b) ) !important}",
+            ".a { --agy-w: calc(1px + (2px - 3px)); }": ".a{--agy-w:calc(1px + (2px - 3px))}",
+            ".a { --agy-empty: ; --agy-block: { a : b; }; top: 0; }":
+                ".a{--agy-empty: ;--agy-block:{ a : b; };top:0}",
+        })
+
+    def test_output_is_identical_for_lf_and_crlf_sources(self):
+        source = '/* a\n b */\n.a\n.b {\n  --agy-x: 1px\n    2px;\n  content: "x\\\ny";\n}\n'
+        expected = '.a .b{--agy-x:1px 2px;content:"x\\\ny"}'
+        for newline in ("\n", "\r\n", "\r"):
+            with self.subTest(newline=newline):
+                self.assertEqual(build.compact_css(source.replace("\n", newline)), expected)
+
+    def test_unterminated_comment_or_string_is_rejected(self):
+        for css in (".a { top: 0 } /* open", '.a { content: "open }\n.b { top: 0 }', ".a \\\n{}"):
+            with self.subTest(css=css), self.assertRaisesRegex(build.BuildError, "unterminated"):
+                build.compact_css(css)
+
+    def test_repository_modules_compile_and_validate(self):
+        css = build.load_css(build.DEFAULT_CSS_MODULES)
+        self.assertEqual(css, build.load_css(build.DEFAULT_CSS_MODULES))
+        self.assertEqual(build.validate_css(css), [])
+        self.assertEqual("".join(f"{build.compact_css(line)}\n" for line in css.splitlines()), css)
+        sources = "\n".join(
+            build.strip_css_comments((build.STYLES / f"{name}.css").read_text(encoding="utf-8"))
+            for name in build.DEFAULT_CSS_MODULES
+        )
+        self.assertLess(len(css), len(sources))
+        for pattern in (rf"url\((?:{build.CSS_STRING})\)", r"--agy-[\w-]+(?=\s*:)"):
+            with self.subTest(pattern=pattern):
+                found = re.findall(pattern, sources)
+                self.assertTrue(found)
+                self.assertEqual(re.findall(pattern, css), found)
