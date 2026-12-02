@@ -5,7 +5,7 @@
      --workspace-topbar-height) so tabs never collide with window overlay controls.
    - When native OS window decorations are used (no .wco), 02-workspace.css's unified chrome top
      strip places the panel tabbar cleanly alongside the chat header with zero extra offset. */
-:root.electron.wco:not(.electron-windows) [data-workspace-area="panel"] {
+:root.electron.wco:not(.electron-windows) [data-workspace-area="panel"][data-preview-panel-mode="inline"] {
   padding-top: var(--workspace-topbar-height, 52px);
   box-sizing: border-box;
 }

@@ -195,6 +195,6 @@
   margin-top: 6px;
   margin-bottom: min(136px, 28vh);
 }
-[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]):has([data-slot="composer-shell"][data-context-row]:has([data-composer-context-control])) .messages-timeline-scroll::-webkit-scrollbar-track {
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]):has([data-slot="composer-shell"][data-context-row] [data-composer-context-control]) .messages-timeline-scroll::-webkit-scrollbar-track {
   margin-bottom: min(168px, 34vh);
 }

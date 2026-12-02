@@ -1,5 +1,7 @@
 # Contributing
 
+Agents should also follow the [project instructions](AGENTS.md).
+
 Use Python 3.10 or newer. The build, publisher and unittest suites use the Python standard library.
 
 ## Local workflow

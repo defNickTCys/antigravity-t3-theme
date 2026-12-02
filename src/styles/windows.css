@@ -4,7 +4,7 @@
    in 02-workspace.css; Windows only moves the right-panel tabbar inside the top of the panel card
    (below --workspace-topbar-height) so tabs never share a row with Windows' caption buttons.
    The 6px right resize gutter (--desktop-window-right-resize-inset on #root) is untouched. */
-:root.electron-windows [data-workspace-area="panel"] {
+:root.electron-windows [data-workspace-area="panel"][data-preview-panel-mode="inline"] {
   padding-top: var(--workspace-topbar-height, 52px);
   box-sizing: border-box;
 }

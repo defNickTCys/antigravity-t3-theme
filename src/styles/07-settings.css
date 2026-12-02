@@ -28,6 +28,28 @@
 :root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] [data-settings-section] {
   border-radius: 10px;
 }
+/* Settings nav: gently tighter spacing so every section fits the desktop dialog. Short
+   viewports still scroll, with no visible track. */
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) div:has(> div > [role="group"]) {
+  gap: 12px;
+}
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) [role="group"] > [data-slot="sidebar-menu"] {
+  gap: 2px;
+}
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"]) {
+  scrollbar-width: none !important;
+}
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"])::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) [data-slot="scroll-area-scrollbar"] {
+  display: none;
+}
+/* Align the profile avatar with the nav icon column. */
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) button.cl-userButtonTrigger {
+  margin-inline-start: 4px;
+}
 :root [data-theme-library-card] {
   border-radius: 12px;
   border-color: var(--agy-line-subtle);

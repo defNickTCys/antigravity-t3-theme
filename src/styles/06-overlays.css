@@ -146,3 +146,22 @@
 .cl-userButtonPopoverActionButton {
   border-color: var(--agy-line-subtle) !important;
 }
+
+/* Harmonized native T3 primitives: callout alerts, empty-state icons, and UI data tables. */
+:root [data-slot="alert"] {
+  border-radius: var(--agy-radius-dialog);
+}
+:root [data-slot="alert"]:not([class*="border-destructive"]):not([class*="border-warning"]):not([class*="border-info"]):not([class*="border-success"]) {
+  border-color: var(--agy-line-subtle);
+}
+:root [data-slot="empty-media"] {
+  border-radius: var(--agy-radius-card);
+  border-color: var(--agy-line-subtle);
+}
+:root [data-slot="table-container"] {
+  border-radius: var(--agy-radius-card);
+  border-color: var(--agy-line-subtle);
+}
+:root [data-slot="table-row"] {
+  border-color: var(--agy-line-subtle);
+}

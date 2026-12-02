@@ -149,6 +149,11 @@
   }
   :is([data-work-entry-id], [data-timeline-row-kind="work"]):has(.live-tool-shine) svg.lucide {
     animation: agy-icon-breathe 2s ease-in-out infinite;
+  }
+  :is([data-work-entry-id], [data-timeline-row-kind="work"]):has(.live-tool-shine) svg.lucide:not(:where(
+    [class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"],
+    :is([class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"]) *
+  )) {
     color: var(--agy-fg) !important;
   }
 }
@@ -168,13 +173,18 @@
 [data-work-entry-id]:hover .text-secondary-label {
   color: var(--agy-fg) !important;
 }
-[data-work-entry-id] svg {
+/* Only neutral icons are tinted: warning, error and success keep their semantic colour. */
+[data-work-entry-id] svg:not(:where(
+  [class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"],
+  :is([class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"]) *
+)) {
   color: color-mix(in srgb, var(--agy-fg) 56%, transparent);
 }
+/* Mute the reasoning containers only (ChatMarkdown sets its own foreground); descendants
+   inherit, so links, code and <strong> keep their native colour and weight. */
 [data-v2-item-type="reasoning"] > div[id],
-[data-v2-item-type="reasoning"] > div[id] * {
+[data-v2-item-type="reasoning"] > div[id] .chat-markdown {
   color: color-mix(in srgb, var(--agy-fg) 62%, transparent) !important;
-  font-weight: 400 !important;
 }
 [data-work-entry-id] > [role="button"],
 [data-work-entry-id][role="button"] {

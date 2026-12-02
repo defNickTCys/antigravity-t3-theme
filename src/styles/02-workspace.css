@@ -50,7 +50,10 @@
   z-index: -1;
 }
 [data-chat-column]:not([data-side-chat-pane] [data-chat-column])::after,
-[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after,
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after {
+  box-shadow: inset 0 0 0 1px var(--agy-line-subtle);
+  z-index: 46;
+}
 [data-workspace-area="panel"]::after {
   box-shadow: inset 0 0 0 1px var(--agy-line-subtle);
   z-index: 40;
@@ -87,8 +90,6 @@
 [data-workspace-area="panel"] [data-right-panel-tabbar] {
   height: var(--workspace-topbar-height, 52px) !important;
   min-height: var(--workspace-topbar-height, 52px) !important;
-  padding-inline-start: max(10px, var(--workspace-titlebar-content-left, 0px)) !important;
-  padding-inline-end: 10px !important;
   background: transparent !important;
   border-bottom: 0 !important;
 }
@@ -136,37 +137,51 @@
   display: none !important;
 }
 
-/* Panel tabs: neutral full pills, soft muted fill, never blue. */
+/* Panel tabs: authentic Antigravity Onyx raised pills + balanced Side Chat subheader. */
 [data-right-panel-tabbar] [data-active-tab] {
   border-radius: var(--agy-radius-pill) !important;
-  padding-inline: 10px !important;
-  height: 26px !important;
+  padding-inline: 11px !important;
+  height: 28px !important;
 }
 [data-right-panel-tabbar] [data-active-tab="true"] {
-  background: var(--agy-tint-strong) !important;
+  background: var(--agy-key) !important;
   color: var(--agy-fg) !important;
-  box-shadow: none !important;
+  box-shadow: var(--agy-key-shadow) !important;
 }
 [data-right-panel-tabbar] [data-active-tab]:not([data-active-tab="true"]):hover {
   background: var(--agy-tint) !important;
   color: var(--agy-fg) !important;
 }
 [data-right-panel-tabbar] [data-selected-tab="true"] {
-  background: var(--agy-tint-strong) !important;
+  background: var(--agy-key) !important;
   color: var(--agy-fg) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agy-accent) 55%, transparent) !important;
 }
-[data-right-panel-tabbar] [data-active-tab] button {
+[data-right-panel-tabbar] [data-active-tab] button,
+[data-right-panel-tabbar] > button,
+[data-right-panel-tabbar] > div > button {
+  border-radius: var(--agy-radius-pill) !important;
+}
+[data-side-chat-pane] > div:first-child:has(> h2) {
+  padding-inline: 12px 10px !important;
+  border-bottom-color: var(--agy-line-subtle) !important;
+  gap: 4px;
+}
+[data-side-chat-pane] > div:first-child:has(> h2) > h2 {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+[data-side-chat-pane] > div:first-child:has(> h2) :is(button, [data-slot="button"]) {
   border-radius: var(--agy-radius-pill) !important;
 }
 
-/* Open thread in the sidebar: thin outline like Antigravity's active row. */
+/* Open thread in the sidebar: tactile raised row matching Antigravity's selected row. */
 [data-thread-item] > *,
 [data-thread-item] [aria-current]:not([aria-current="false"]) {
   border-radius: 10px;
 }
 [data-thread-item] [aria-current]:not([aria-current="false"]) {
-  box-shadow: inset 0 0 0 1px var(--agy-line-subtle);
+  box-shadow: var(--agy-rim-top), inset 0 0 0 1px var(--agy-line-subtle);
 }
 
 [data-thread-panel-toggle] > button[aria-pressed="true"],
