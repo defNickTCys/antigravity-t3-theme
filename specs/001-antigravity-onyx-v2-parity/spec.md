@@ -31,7 +31,9 @@ PR #1–#4 delivered the modular 13-file CSS architecture, 32 regression tests, 
 - **FR-1.5:** Add regression unit tests in `tests/test_build.py` covering `calc()` preservation, attribute unquoting edge cases, `forced-colors` nesting, and deterministic output.
 
 ### Workstream 2 — Live Antigravity 2.37.0 Direct DOM Parity (P1)
-**Goal:** Extract and align remaining subtle differences directly from live **Google Antigravity** (`antigravity.google.com` via `chrome-devtools` MCP) to **T3 Code** (Web + Desktop).
+**Goal:** Replace image-based references with real HTML/CSS/DOM/SVG code extracted directly from live **Google Antigravity Web** (`chrome-devtools` MCP on `127.0.0.1:9222`) and **Antigravity Desktop** (`app.asar`), using visual inspection **exclusively to validate results** on **T3 Code** (Web + Desktop).
+
+- **FR-2.0 — Auto-Focused Popover Search Discipline (from thread `15c51626` retrospective):** Verify auto-focused search inputs inside popovers/modals (`Pesquisar modelos...`, `Find in thread`, combobox search) against live Antigravity's actual focus rules (`body[data-agy-theme]`) so resting/auto-focused state uses a calm neutral border unless actively focused via explicit interaction.
 
 - **FR-2.1 — Brand Logo / Header Emblem:** Evaluate and design a clean Antigravity-inspired emblem complementing `T3 Code` in the top-left sidebar header (respecting T3 Code branding and dark/light/HC legibility).
 - **FR-2.2 — Prompt Composer Micro-Parity & Attachments:**
