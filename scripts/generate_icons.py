@@ -26,10 +26,12 @@ OUT_CSS = ROOT / "src" / "styles" / "icons.css"
 # Exact T3 Code Lucide class -> Google Material Symbols (regular weight 400, Apache-2.0) glyph name.
 # Verified against T3 Code's bundled core UI icons.
 LUCIDE_TO_MATERIAL: dict[str, str] = {
-    # Navigation & chrome
-    "panel-left": "dock-to-left-outline",
+    # Navigation & chrome (note: Material Symbols dock-to-right has strip on LEFT,
+    # dock-to-left has strip on RIGHT — matching Antigravity's left/right panel toggles).
+    "panel-left": "dock-to-right-outline",
     "panel-left-close": "left-panel-close-outline-rounded",
-    "panel-right": "dock-to-right-outline",
+    "panel-right": "dock-to-left-outline",
+    "panel-bottom": "dock-to-bottom-outline",
     "arrow-left": "arrow-back-rounded",
     "arrow-right": "arrow-forward-rounded",
     "arrow-up": "arrow-upward-rounded",
@@ -82,6 +84,13 @@ LUCIDE_TO_MATERIAL: dict[str, str] = {
     "list-todo": "checklist-rounded",
     "list-checks": "checklist-rounded",
     "shield": "shield-outline-rounded",
+    "shield-check": "verified-user-outline-rounded",
+    "shield-off": "remove-moderator-outline-rounded",
+    "lock": "lock-outline",
+    "pencil": "edit-outline-rounded",
+    "clock": "schedule-outline-rounded",
+    "server": "dns-outline",
+    "text-wrap": "wrap-text-rounded",
     "code": "code-rounded",
     "palette": "palette-outline",
     "sun": "light-mode-outline-rounded",
@@ -176,6 +185,11 @@ def main() -> int:
         lines.append(f"{sel} {{ --agy-icon: {uri}; }}")
 
     lines.extend([
+        "",
+        "/* Preserve primary-foreground checkmarks when T3 styles stroke-primary-foreground without text-primary-foreground. */",
+        "svg.lucide.lucide-check.stroke-primary-foreground {",
+        "  color: var(--primary-foreground);",
+        "}",
         "",
         "/* Windows High Contrast / forced-colors fallback: Chromium drops mask backgrounds,",
         "   so restore native Lucide SVG strokes using CanvasText. */",

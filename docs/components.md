@@ -50,7 +50,7 @@ Each major UI component customized by **Antigravity for T3 Code** is documented 
 
 - **Header split buttons** (`[data-slot="group"]` in `OpenInPicker`, `FilePreviewPanel`, `ProjectScriptsControl`) preserve native joined corners and a single `[data-slot="separator"]`.
 - **Segmented toggle groups** (`[data-slot="toggle-group"]`, e.g. Diff `Stacked | Split`) and composer permissions (`[data-composer-permissions]`) use a `9999px` pill well (`--agy-well`) and a raised active pill (`--agy-key`), with `Highlight` outlines in `forced-colors: active`.
-- **Material Symbols Weight-400 Core Pack:** 54 local `data:image/svg+xml` masks painted via `currentColor` (zero external URLs, Apache-2.0, automatic Lucide stroke fallback in `forced-colors`).
+- **Material Symbols Weight-400 Core Pack:** 64 local `data:image/svg+xml` masks (plus 2 context overrides) painted via `currentColor` (zero external URLs, Apache-2.0, automatic Lucide stroke fallback in `forced-colors`).
 - Modules: [05-controls.css](../src/styles/05-controls.css), [icons.css](../src/styles/icons.css), [08-chrome-details.css](../src/styles/08-chrome-details.css).
 
 ## 6. 360° search pills, model picker, settings & terminal

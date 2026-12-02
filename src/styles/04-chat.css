@@ -219,3 +219,33 @@
 .chat-markdown ::selection {
   background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
 }
+
+/* Side conversation timeline minimap: Antigravity circular dots + solid Onyx preview card. */
+[data-minimap-strip] {
+  width: 5px !important;
+  height: 5px !important;
+  left: 2px;
+  border-radius: var(--agy-radius-pill) !important;
+  transform-origin: center !important;
+  --tw-scale-x: 1 !important;
+  --tw-scale-y: 1 !important;
+  scale: 1 !important;
+  background-color: color-mix(in srgb, var(--agy-fg) 26%, transparent) !important;
+}
+[data-minimap-strip][class~="scale-x-100"] {
+  --tw-scale-x: 1.45 !important;
+  --tw-scale-y: 1.45 !important;
+  scale: 1.45 !important;
+  background-color: color-mix(in srgb, var(--agy-fg) 68%, transparent) !important;
+}
+[data-minimap-strip]::after {
+  border-radius: var(--agy-radius-pill) !important;
+  background-color: var(--agy-fg) !important;
+}
+[class~="group/minimap"] .dropdown-glass {
+  background: var(--agy-overlay) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--agy-line) !important;
+  border-radius: var(--agy-radius-card) !important;
+  box-shadow: var(--agy-shadow-pop) !important;
+}

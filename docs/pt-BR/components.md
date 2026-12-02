@@ -50,7 +50,7 @@ Cada componente principal customizado pelo **Antigravity for T3 Code** é aprese
 
 - **Botões divididos do cabeçalho** (`[data-slot="group"]` em `OpenInPicker`, `FilePreviewPanel`, `ProjectScriptsControl`) mantêm os cantos unidos e o separador único `[data-slot="separator"]`.
 - **Grupos de alternância segmentados** (`[data-slot="toggle-group"]`, ex.: Diff `Stacked | Split`) e permissões do compositor (`[data-composer-permissions]`) usam um fundo em pílula de `9999px` (`--agy-well`) e uma pílula ativa elevada (`--agy-key`), com contorno `Highlight` em `forced-colors: active`.
-- **Pacote Material Symbols peso 400:** 54 máscaras locais `data:image/svg+xml` pintadas via `currentColor` (zero URLs externas, Apache-2.0, retorno automático aos traços Lucide em `forced-colors`).
+- **Pacote Material Symbols peso 400:** 64 máscaras locais `data:image/svg+xml` (mais 2 substituições de contexto) pintadas via `currentColor` (zero URLs externas, Apache-2.0, retorno automático aos traços Lucide em `forced-colors`).
 - Módulos: [05-controls.css](../../src/styles/05-controls.css), [icons.css](../../src/styles/icons.css), [08-chrome-details.css](../../src/styles/08-chrome-details.css).
 
 ## 6. Pílulas de busca 360°, seletor de modelos, configurações e terminal

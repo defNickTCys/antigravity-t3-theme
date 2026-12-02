@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify theme build, tests & docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check compiled artifacts and strict contrast
+        run: python -I -X utf8 scripts/build.py --check --strict
+
+      - name: Run unit tests
+        run: python -I -X utf8 -m unittest discover -s tests -v
+
+      - name: Verify UTF-16 budget, SVG XML, and Markdown links
+        run: |
+          python -I -X utf8 -c '
+          import glob, json, os, re, xml.etree.ElementTree as ET
+
+          for path in ("dist/antigravity.t3-theme.json", "dist/antigravity-high-contrast.t3-theme.json"):
+              css = json.load(open(path, encoding="utf-8"))["css"]
+              utf16 = len(css.encode("utf-16-le")) // 2
+              print(f"{path}: {utf16}/100000 UTF-16")
+              assert utf16 <= 100000, f"{path} exceeds 100,000 UTF-16 limit"
+
+          svgs = sorted(glob.glob("assets/*.svg"))
+          for svg in svgs:
+              ET.parse(svg)
+          print(f"SVGs valid XML: {len(svgs)}")
+
+          md_files = ["README.md", "README.pt-BR.md", "AGENTS.md", "CONTRIBUTING.md"] + sorted(glob.glob("docs/**/*.md", recursive=True))
+          broken = []
+          for mf in md_files:
+              text = open(mf, encoding="utf-8").read()
+              for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", text):
+                  href = m.group(1).split("#")[0].strip()
+                  if not href or href.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  target = os.path.normpath(os.path.join(os.path.dirname(mf), href))
+                  if not os.path.exists(target):
+                      broken.append((mf, href))
+          assert not broken, f"Broken Markdown links: {broken}"
+          print(f"Markdown files checked: {len(md_files)}, broken links: 0")
+          '
