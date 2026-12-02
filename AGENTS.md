@@ -34,10 +34,14 @@
 - Keep `README.md` and `README.pt-BR.md` concise and bilingual; organize guides functionally from general to specific in `docs/` and `docs/pt-BR/`.
 - Keep SVG assets faithful to the real applied T3 Code UI (`~600px` mobile-first component cards; GitHub-safe animated SVGs using pure CSS `@keyframes` inside `@media (prefers-reduced-motion: no-preference)`, static fallback frame, inline Material Symbols, `<= 150 KiB`, zero `<script>`/`foreignObject`/external fonts).
 
-## Orchestration & model routing
+## Orchestration & cross-provider tier routing
 
-- Split multi-scope work into bounded, disjoint-ownership subagents; use **Alethe** when coordinating multi-worker passes.
-- Preferred routing: **Claude direct (`claudeAgent`)** for UI/CSS craftsmanship (reserve Opus for complex or looping issues), **`gpt-6.1-terra`** for Codex execution (avoid `gpt-6.2-sol` as executor), **`gpt-6.2-astra`** for deep read-only audits/research, and **`gemini-4-hydrogen` (`high`/`xhigh`)** for SVG/visual showcase composition.
+- Keep threads scoped and short: **1 GitHub Issue = 1 focused thread = 1 PR (`Closes #N`)**, handing off between issues instead of growing megathreads.
+- Split multi-front work into bounded, disjoint-ownership workers (`Alethe`, `delegate_task` in isolated worktrees, or `/swarm` when homogeneous) and require an independent verifier before merge.
+- Match task tier to the equivalent model tier across active subscriptions (never waste frontier models on lightweight reads or routine execution):
+  - **Explore / read / fast collection:** `Hydrogen Low/Medium` / `Flash` (Antigravity) · `Haiku` (Claude) · `Luna` (Codex) · `Flash`/`Free` tiers (OpenCode).
+  - **Execution / implementation / UI / SVGs:** `Neon` / `Hydrogen High/XHigh` (Antigravity — SVG/visual) · `Sonnet` (Claude direct — UI/CSS) · `Terra` (`gpt-6.1-terra`, Codex).
+  - **Architecture / deep audit / loop-breaker (>2 rounds):** `Carbon` / `Neon High` (Antigravity) · `Opus` (Claude direct) · `Astra` (`gpt-6.2-astra`) / `Sol` (Codex — heavy reasoning/review only, never routine executor).
 
 ## Required gates before PR or merge
 
