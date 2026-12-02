@@ -191,13 +191,15 @@ def render_icons_css(bodies: dict[str, str]) -> str:
         "}",
         "",
         "/* Glyph masks (grouped when multiple Lucide icons share a Material Symbol). */",
+        "svg.lucide {",
     ]
 
     for mat_name in sorted(by_material):
         names = sorted(by_material[mat_name])
-        sel = f"svg.lucide.lucide-{names[0]}" if len(names) == 1 else "svg.lucide:is(" + ",".join(f".lucide-{n}" for n in names) + ")"
+        sel = f"&.lucide-{names[0]}" if len(names) == 1 else "&:is(" + ",".join(f".lucide-{n}" for n in names) + ")"
         uri = svg_data_uri(bodies[mat_name])
-        lines.append(f"{sel} {{ --agy-icon: {uri}; }}")
+        lines.append(f"  {sel} {{ --agy-icon: {uri}; }}")
+    lines.append("}")
 
     lines.append("")
     lines.append("/* Context-specific Antigravity icon mappings. */")

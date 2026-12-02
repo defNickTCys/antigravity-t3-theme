@@ -129,6 +129,15 @@ class GenerateIconsTests(unittest.TestCase):
         css = generate_icons.OUT_CSS.read_text(encoding="utf-8")
         self.assertEqual(build.validate_css(css), [])
 
+    def test_glyph_masks_are_nested_under_svg_lucide(self):
+        rendered = generate_icons.render_icons_css(make_synthetic_bodies())
+        checked_in = generate_icons.OUT_CSS.read_text(encoding="utf-8")
+        for label, css in (("rendered", rendered), ("checked-in", checked_in)):
+            with self.subTest(source=label):
+                self.assertIn("svg.lucide {\n  &.lucide-plus { --agy-icon:", css)
+                self.assertIn("  &:is(.lucide-list-checks,.lucide-list-todo) { --agy-icon:", css)
+                self.assertNotIn("\nsvg.lucide.lucide-plus {", css)
+
 
 if __name__ == "__main__":
     unittest.main()
