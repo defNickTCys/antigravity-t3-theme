@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" role="img" aria-label="Unified Cross-Platform Shell — Antigravity Dark">
+  <defs>
+    <radialGradient id="stageGlow" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#171928" stop-opacity="0.7"/>
+      <stop offset="65%" stop-color="#0a0a0e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="winShadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+      <feOffset dx="0" dy="6"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="compShadow" x="-8%" y="-12%" width="116%" height="135%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.32"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="compShadowLight" x="-8%" y="-12%" width="116%" height="135%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/>
+      <feOffset dx="0" dy="2"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.10"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Refined dark showcase stage (zero surface grain) -->
+  <rect width="1200" height="420" rx="18" fill="url(#stageGlow)"/>
+  
+
+  <!-- Minimal top stage labels -->
+  <circle cx="26" cy="17" r="3.6" fill="#050507" stroke="#3a3b45" stroke-width="0.7"/>
+  <circle cx="37" cy="17" r="3.6" fill="#121116" stroke="#3a3b45" stroke-width="0.7"/>
+  <circle cx="48" cy="17" r="3.6" fill="#2f71e3" stroke="#3a3b45" stroke-width="0.7"/>
+  <text x="64" y="20.5" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" letter-spacing="0.4">ANTIGRAVITY · DARK</text>
+  <text x="588" y="20.5" text-anchor="end" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.0">canvas #050507 · chrome #121116 · accent #2f71e3</text>
+
+  <circle cx="616" cy="17" r="3.6" fill="#ffffff" stroke="#3a3b45" stroke-width="0.7"/>
+  <circle cx="627" cy="17" r="3.6" fill="#f3f3f3" stroke="#3a3b45" stroke-width="0.7"/>
+  <circle cx="638" cy="17" r="3.6" fill="#2f75c3" stroke="#3a3b45" stroke-width="0.7"/>
+  <text x="654" y="20.5" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" letter-spacing="0.4">ANTIGRAVITY · LIGHT</text>
+  <text x="1178" y="20.5" text-anchor="end" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.0">canvas #ffffff · chrome #f3f3f3 · accent #2f75c3</text>
+
+  <!-- Left Workspace Frame -->
+  <g filter="url(#winShadow)">
+  <rect x="20" y="32" width="570" height="370" rx="14" fill="#121116" stroke="#1b1b22" stroke-width="1"/>
+  </g>
+  <line x1="34" y1="32.8" x2="576" y2="32.8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <circle cx="38" cy="50" r="3.8" fill="#87888f" opacity="0.42"/>
+  <circle cx="50" cy="50" r="3.8" fill="#87888f" opacity="0.42"/>
+  <circle cx="62" cy="50" r="3.8" fill="#87888f" opacity="0.42"/>
+  <g transform="translate(108.00,43.50) scale(0.5417)"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm11-2h3V5h-3zm-2 0V5H5v14zm2 0h3z" fill="#bcbdc6"/></g>
+  <text x="144" y="53.5" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.4" font-weight="600">Onyx Theme</text>
+  <rect x="228" y="39" width="112" height="22" rx="7" fill="#1c1b22" stroke="#1b1b22" stroke-width="1"/>
+  <g transform="translate(235.00,44.50) scale(0.4583)"><path d="M4.825 12.025L8.7 15.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-4.6-4.6q-.15-.15-.213-.325T2.426 12t.063-.375t.212-.325l4.6-4.6q.3-.3.713-.3t.712.3t.3.713t-.3.712zm14.35-.05L15.3 8.1q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.6 4.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-4.6 4.6q-.3.3-.7.288t-.7-.313t-.3-.712t.3-.713z" fill="#e4e4e8"/></g>
+  <text x="249" y="53.3" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.3" font-weight="500">Open in VS Code</text>
+  <line x1="321" y1="40" x2="321" y2="60" stroke="#25242d" stroke-width="1"/>
+  <g transform="translate(325.00,44.50) scale(0.4583)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#e4e4e8"/></g>
+  <rect x="346" y="39" width="74" height="22" rx="7" fill="#141319" stroke="#1b1b22" stroke-width="1"/>
+  <rect x="348" y="41" width="38" height="18" rx="5.5" fill="rgba(255,255,255,0.11)" stroke="#25242d" stroke-width="0.8"/>
+  <text x="367" y="53.2" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.1" font-weight="600">Stacked</text>
+  <text x="402" y="53.2" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.1" font-weight="500">Split</text>
+  <text x="456" y="53.2" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="500">Details</text>
+  <rect x="482" y="40" width="38" height="20" rx="10" fill="rgba(255,255,255,0.11)"/>
+  <text x="501" y="53.2" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600">Diff</text>
+  <text x="544" y="53.2" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="500">Files</text>
+  <rect x="30" y="70" width="96" height="22" rx="11" fill="rgba(255,255,255,0.06)" stroke="#17171d" stroke-width="1"/>
+  <g transform="translate(37.00,75.50) scale(0.4583)"><path d="M9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l5.6 5.6q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-5.6-5.6q-.75.6-1.725.95T9.5 16m0-2q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14" fill="#797a82"/></g>
+  <text x="51" y="84.3" fill="#797a82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.3">Search...</text>
+  <text x="34" y="107" fill="#9a9ba3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.4" font-weight="600" letter-spacing="0.6">THREADS</text>
+  <rect x="28" y="115" width="100" height="24" rx="8" fill="#201f24" stroke="#25242d" stroke-width="1"/>
+  <text x="37" y="130.2" fill="#e4e4e8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500">Onyx Theme</text>
+  <text x="37" y="153" fill="#9a9ba3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Focus 360°</text>
+  <text x="37" y="174" fill="#9a9ba3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Material icons</text>
+  <text x="37" y="195" fill="#9a9ba3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Fluent shell</text>
+  <text x="37" y="216" fill="#9a9ba3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">WCAG gate</text>
+  <circle cx="38" cy="377" r="7.5" fill="#2f71e3"/>
+  <text x="38" y="379.8" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.5" font-weight="700">A</text>
+  <text x="51" y="380" fill="#9a9ba3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.3">Settings</text>
+  <g transform="translate(114.00,371.00) scale(0.5000)"><path d="M10.825 22q-.675 0-1.162-.45t-.588-1.1L8.85 18.8q-.325-.125-.612-.3t-.563-.375l-1.55.65q-.625.275-1.25.05t-.975-.8l-1.175-2.05q-.35-.575-.2-1.225t.675-1.075l1.325-1Q4.5 12.5 4.5 12.337v-.675q0-.162.025-.337l-1.325-1Q2.675 9.9 2.525 9.25t.2-1.225L3.9 5.975q.35-.575.975-.8t1.25.05l1.55.65q.275-.2.575-.375t.6-.3l.225-1.65q.1-.65.588-1.1T10.825 2h2.35q.675 0 1.163.45t.587 1.1l.225 1.65q.325.125.613.3t.562.375l1.55-.65q.625-.275 1.25-.05t.975.8l1.175 2.05q.35.575.2 1.225t-.675 1.075l-1.325 1q.025.175.025.338v.674q0 .163-.05.338l1.325 1q.525.425.675 1.075t-.2 1.225l-1.2 2.05q-.35.575-.975.8t-1.25-.05l-1.5-.65q-.275.2-.575.375t-.6.3l-.225 1.65q-.1.65-.587 1.1t-1.163.45zM11 20h1.975l.35-2.65q.775-.2 1.438-.587t1.212-.938l2.475 1.025l.975-1.7l-2.15-1.625q.125-.35.175-.737T17.5 12t-.05-.787t-.175-.738l2.15-1.625l-.975-1.7l-2.475 1.05q-.55-.575-1.212-.962t-1.438-.588L13 4h-1.975l-.35 2.65q-.775.2-1.437.588t-1.213.937L5.55 7.15l-.975 1.7l2.15 1.6q-.125.375-.175.75t-.05.8q0 .4.05.775t.175.75l-2.15 1.625l.975 1.7l2.475-1.05q.55.575 1.213.963t1.437.587zm1.05-4.5q1.45 0 2.475-1.025T15.55 12t-1.025-2.475T12.05 8.5q-1.475 0-2.487 1.025T8.55 12t1.013 2.475T12.05 15.5M12 12" fill="#9a9ba3"/></g>
+  <rect x="134" y="68" width="448" height="326" rx="12" fill="#050507" stroke="#1b1b22" stroke-width="1"/>
+  <line x1="428" y1="68.5" x2="428" y2="393.5" stroke="#1b1b22" stroke-width="1"/>
+  <rect x="218" y="82" width="194" height="27" rx="13.5" fill="#16151b" stroke="#1b1b22" stroke-width="1"/>
+  <text x="315.0" y="98.8" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0">Apply Antigravity Onyx &amp; focus</text>
+  <text x="148" y="128" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0">Updated</text>
+  <rect x="190" y="117.5" width="76" height="15" rx="5" fill="#1b2231" stroke="#202c43" stroke-width="1"/>
+  <text x="228" y="128" text-anchor="middle" fill="#c5d7fa" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8">00-tokens.css</text>
+  <text x="272" y="128" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0">and verified 61 roles:</text>
+  <rect x="148" y="144" width="258" height="104" rx="10" fill="#0d0d11" stroke="#1b1b22" stroke-width="1"/>
+  <text x="159" y="159" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8">theme.ts</text>
+  <g transform="translate(387.00,150.00) scale(0.4375)"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V7q0-.425.288-.712T4 6t.713.288T5 7v13h10q.425 0 .713.288T16 21t-.288.713T15 22zm4-6V4z" fill="#87888f"/></g>
+  <line x1="148.5" y1="166" x2="405.5" y2="166" stroke="#1b1b22" stroke-width="1"/>
+  <text x="159" y="183" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#7f8794">// Antigravity Onyx tokens</tspan></text>
+  <text x="159" y="199.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#6fa5ff">const </tspan><tspan fill="#e4e4e8">theme</tspan><tspan fill="#a4a6b0">: </tspan><tspan fill="#5ccfc0">Theme</tspan><tspan fill="#a4a6b0"> = &#123;</tspan></text>
+  <text x="159" y="216.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#a3c6f7">  canvas</tspan><tspan fill="#a4a6b0">: </tspan><tspan fill="#9ccf8f">"#050507"</tspan><tspan fill="#a4a6b0">, </tspan><tspan fill="#a3c6f7">focus</tspan><tspan fill="#a4a6b0">: </tspan><tspan fill="#9ccf8f">"#2f71e3"</tspan><tspan fill="#a4a6b0">,</tspan></text>
+  <text x="159" y="232.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#a3c6f7">  ring</tspan><tspan fill="#a4a6b0">: </tspan><tspan fill="#e6c97d">mixFocus</tspan><tspan fill="#a4a6b0">(</tspan><tspan fill="#f0b27a">72</tspan><tspan fill="#a4a6b0">)</tspan><tspan fill="#a4a6b0"> &#125;</tspan></text>
+  <rect x="418" y="140" width="6" height="146" rx="3" fill="rgba(255,255,255,0.18)"/>
+  <g filter="url(#compShadow)">
+  <rect x="146" y="304" width="270" height="78" rx="20" fill="#121116" stroke="#1b1b22" stroke-width="1"/>
+  </g>
+  <g transform="translate(158.00,309.50) scale(0.4375)"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h5.175q.4 0 .763.15t.637.425L12 6h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-8.825l-2-2H4zm0 0V6z" fill="#bcbdc6"/></g>
+  <text x="171" y="318" fill="#bcbdc6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500">Checkout local</text>
+  <g transform="translate(359.00,310.00) scale(0.6250)" fill="none" stroke="#bcbdc6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="3" x2="5" y2="11"/><circle cx="11.5" cy="4.5" r="2"/><circle cx="5" cy="12.5" r="2"/><path d="M11.5 6.5a4.5 4.5 0 0 1-4.5 4.5H5"/></g>
+  <text x="373" y="318" fill="#bcbdc6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500">main</text>
+  <g transform="translate(395.00,310.00) scale(0.4167)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#bcbdc6"/></g>
+  <rect x="150" y="325" width="262" height="53" rx="16" fill="#16151b" stroke="#25242d" stroke-width="1"/>
+  <line x1="166" y1="325.8" x2="396" y2="325.8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <text x="162" y="343" fill="#797a82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8">Ask anything, @ to mention files...</text>
+  <circle cx="167" cy="362" r="8.5" fill="rgba(255,255,255,0.06)"/>
+  <g transform="translate(161.50,356.50) scale(0.4583)"><path d="M11 13H5v-2h6V5h2v6h6v2h-6v6h-2z" fill="#bcbdc6"/></g>
+  <rect x="181" y="353" width="72" height="18" rx="9" fill="rgba(255,255,255,0.06)"/>
+  <text x="190" y="365" fill="#bcbdc6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="500">Gemini 4</text>
+  <g transform="translate(235.00,357.00) scale(0.4167)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#bcbdc6"/></g>
+  <circle cx="395" cy="362" r="9.5" fill="#2f71e3"/>
+  <g transform="translate(389.50,356.50) scale(0.4583)"><path d="m11 7.825l-4.9 4.9q-.3.3-.7.288t-.7-.313q-.275-.3-.288-.7t.288-.7l6.6-6.6q.15-.15.325-.212T12 4.425t.375.063t.325.212l6.6 6.6q.275.275.275.688t-.275.712q-.3.3-.712.3t-.713-.3L13 7.825V19q0 .425-.288.713T12 20t-.712-.288T11 19z" fill="#ffffff"/></g>
+  <g transform="translate(438.00,83.00) scale(0.4583)"><path d="M12.5 9v1q0 .425.288.713T13.5 11t.713-.288T14.5 10V9h1q.425 0 .713-.288T16.5 8t-.288-.712T15.5 7h-1V6q0-.425-.288-.712T13.5 5t-.712.288T12.5 6v1h-1q-.425 0-.712.288T10.5 8t.288.713T11.5 9zm-1 6h4q.425 0 .713-.288T16.5 14t-.288-.712T15.5 13h-4q-.425 0-.712.288T10.5 14t.288.713t.712.287M8 19q-.825 0-1.412-.587T6 17V3q0-.825.588-1.412T8 1h6.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762V17q0 .825-.587 1.413T19 19zm0-2h11V8l-5-5H8zm-4 6q-.825 0-1.412-.587T2 21V8q0-.425.288-.712T3 7t.713.288T4 8v13h10q.425 0 .713.288T15 22t-.288.713T14 23zm4-6V3z" fill="#87888f"/></g>
+  <text x="453" y="91.5" fill="#ffffff" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.1" font-weight="500">00-tokens.css</text>
+  <text x="572" y="91.5" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8"><tspan fill="#3fb950">+4</tspan><tspan fill="#87888f"> </tspan><tspan fill="#de5555">-2</tspan></text>
+  <rect x="438" y="100" width="134" height="104" rx="8" fill="#0d0d11" stroke="#1b1b22" stroke-width="1"/>
+  <text x="445" y="119.2" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-radius: 12px;</text>
+  <rect x="439" y="126" width="132" height="16" fill="rgba(222,85,85,0.14)"/>
+  <text x="445" y="137.2" fill="#de5555" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">- --agy-ring: 55%;</text>
+  <rect x="439" y="144" width="132" height="16" fill="rgba(46,160,67,0.14)"/>
+  <text x="445" y="155.2" fill="#3fb950" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">+ --agy-ring: 72%;</text>
+  <rect x="439" y="162" width="132" height="16" fill="rgba(46,160,67,0.14)"/>
+  <text x="445" y="173.2" fill="#3fb950" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">+ --agy-grain: none;</text>
+  <text x="445" y="191.2" fill="#87888f" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-thumb: 6px;</text>
+  <rect x="438" y="216" width="134" height="24" rx="7" fill="rgba(255,255,255,0.06)" stroke="#17171d" stroke-width="1"/>
+  <g transform="translate(445.00,222.50) scale(0.4583)"><path d="M12.5 9v1q0 .425.288.713T13.5 11t.713-.288T14.5 10V9h1q.425 0 .713-.288T16.5 8t-.288-.712T15.5 7h-1V6q0-.425-.288-.712T13.5 5t-.712.288T12.5 6v1h-1q-.425 0-.712.288T10.5 8t.288.713T11.5 9zm-1 6h4q.425 0 .713-.288T16.5 14t-.288-.712T15.5 13h-4q-.425 0-.712.288T10.5 14t.288.713t.712.287M8 19q-.825 0-1.412-.587T6 17V3q0-.825.588-1.412T8 1h6.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762V17q0 .825-.587 1.413T19 19zm0-2h11V8l-5-5H8zm-4 6q-.825 0-1.412-.587T2 21V8q0-.425.288-.712T3 7t.713.288T4 8v13h10q.425 0 .713.288T15 22t-.288.713T14 23zm4-6V3z" fill="#87888f"/></g>
+  <text x="459" y="231" fill="#bcbdc6" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8">05-controls.css</text>
+  <text x="565" y="231" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.6"><tspan fill="#3fb950">+6</tspan></text>
+  <rect x="438" y="252" width="134" height="44" rx="8" fill="#16151b" stroke="#1b1b22" stroke-width="1"/>
+  <text x="447" y="268" fill="#87888f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.5" font-weight="600" letter-spacing="0.4">WCAG 2.X AUDIT</text>
+  <g transform="translate(446.00,275.50) scale(0.4583)"><path d="m10.6 13.8l-2.15-2.15q-.275-.275-.7-.275t-.7.275t-.275.7t.275.7L9.9 15.9q.3.3.7.3t.7-.3l5.65-5.65q.275-.275.275-.7t-.275-.7t-.7-.275t-.7.275zM12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8" fill="#3fb950"/></g>
+  <text x="460" y="284" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="500">0 warnings · 61 roles</text>
+
+  <!-- Right Workspace Frame -->
+  <g filter="url(#winShadow)">
+  <rect x="610" y="32" width="570" height="370" rx="14" fill="#f3f3f3" stroke="#e4e4e8" stroke-width="1"/>
+  </g>
+  <line x1="624" y1="32.8" x2="1166" y2="32.8" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+  <circle cx="628" cy="50" r="3.8" fill="#6e6e77" opacity="0.42"/>
+  <circle cx="640" cy="50" r="3.8" fill="#6e6e77" opacity="0.42"/>
+  <circle cx="652" cy="50" r="3.8" fill="#6e6e77" opacity="0.42"/>
+  <g transform="translate(698.00,43.50) scale(0.5417)"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm11-2h3V5h-3zm-2 0V5H5v14zm2 0h3z" fill="#3f3f46"/></g>
+  <text x="734" y="53.5" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.4" font-weight="600">Onyx Theme</text>
+  <rect x="818" y="39" width="112" height="22" rx="7" fill="#e8e8ec" stroke="#d4d4da" stroke-width="1"/>
+  <g transform="translate(825.00,44.50) scale(0.4583)"><path d="M4.825 12.025L8.7 15.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-4.6-4.6q-.15-.15-.213-.325T2.426 12t.063-.375t.212-.325l4.6-4.6q.3-.3.713-.3t.712.3t.3.713t-.3.712zm14.35-.05L15.3 8.1q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.6 4.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-4.6 4.6q-.3.3-.7.288t-.7-.313t-.3-.712t.3-.713z" fill="#18181b"/></g>
+  <text x="839" y="53.3" fill="#18181b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.3" font-weight="500">Open in VS Code</text>
+  <line x1="911" y1="40" x2="911" y2="60" stroke="#d4d4da" stroke-width="1"/>
+  <g transform="translate(915.00,44.50) scale(0.4583)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#18181b"/></g>
+  <rect x="936" y="39" width="74" height="22" rx="7" fill="#f2f2f5" stroke="#d4d4da" stroke-width="1"/>
+  <rect x="938" y="41" width="38" height="18" rx="5.5" fill="rgba(10,10,12,0.09)" stroke="#d4d4da" stroke-width="0.8"/>
+  <text x="957" y="53.2" text-anchor="middle" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.1" font-weight="600">Stacked</text>
+  <text x="992" y="53.2" text-anchor="middle" fill="#6e6e77" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.1" font-weight="500">Split</text>
+  <text x="1046" y="53.2" text-anchor="middle" fill="#6e6e77" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="500">Details</text>
+  <rect x="1072" y="40" width="38" height="20" rx="10" fill="rgba(10,10,12,0.09)"/>
+  <text x="1091" y="53.2" text-anchor="middle" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600">Diff</text>
+  <text x="1134" y="53.2" text-anchor="middle" fill="#6e6e77" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="500">Files</text>
+  <rect x="620" y="70" width="96" height="22" rx="11" fill="rgba(10,10,12,0.05)" stroke="#e8e8ec" stroke-width="1"/>
+  <g transform="translate(627.00,75.50) scale(0.4583)"><path d="M9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l5.6 5.6q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-5.6-5.6q-.75.6-1.725.95T9.5 16m0-2q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14" fill="#76767f"/></g>
+  <text x="641" y="84.3" fill="#76767f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.3">Search...</text>
+  <text x="624" y="107" fill="#62626a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.4" font-weight="600" letter-spacing="0.6">THREADS</text>
+  <rect x="618" y="115" width="100" height="24" rx="8" fill="#e8e8ec" stroke="#dcdce2" stroke-width="1"/>
+  <text x="627" y="130.2" fill="#18181b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8" font-weight="500">Onyx Theme</text>
+  <text x="627" y="153" fill="#62626a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Focus 360°</text>
+  <text x="627" y="174" fill="#62626a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Material icons</text>
+  <text x="627" y="195" fill="#62626a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">Fluent shell</text>
+  <text x="627" y="216" fill="#62626a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.6">WCAG gate</text>
+  <circle cx="628" cy="377" r="7.5" fill="#2f75c3"/>
+  <text x="628" y="379.8" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.5" font-weight="700">A</text>
+  <text x="641" y="380" fill="#62626a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.3">Settings</text>
+  <g transform="translate(704.00,371.00) scale(0.5000)"><path d="M10.825 22q-.675 0-1.162-.45t-.588-1.1L8.85 18.8q-.325-.125-.612-.3t-.563-.375l-1.55.65q-.625.275-1.25.05t-.975-.8l-1.175-2.05q-.35-.575-.2-1.225t.675-1.075l1.325-1Q4.5 12.5 4.5 12.337v-.675q0-.162.025-.337l-1.325-1Q2.675 9.9 2.525 9.25t.2-1.225L3.9 5.975q.35-.575.975-.8t1.25.05l1.55.65q.275-.2.575-.375t.6-.3l.225-1.65q.1-.65.588-1.1T10.825 2h2.35q.675 0 1.163.45t.587 1.1l.225 1.65q.325.125.613.3t.562.375l1.55-.65q.625-.275 1.25-.05t.975.8l1.175 2.05q.35.575.2 1.225t-.675 1.075l-1.325 1q.025.175.025.338v.674q0 .163-.05.338l1.325 1q.525.425.675 1.075t-.2 1.225l-1.2 2.05q-.35.575-.975.8t-1.25-.05l-1.5-.65q-.275.2-.575.375t-.6.3l-.225 1.65q-.1.65-.587 1.1t-1.163.45zM11 20h1.975l.35-2.65q.775-.2 1.438-.587t1.212-.938l2.475 1.025l.975-1.7l-2.15-1.625q.125-.35.175-.737T17.5 12t-.05-.787t-.175-.738l2.15-1.625l-.975-1.7l-2.475 1.05q-.55-.575-1.212-.962t-1.438-.588L13 4h-1.975l-.35 2.65q-.775.2-1.437.588t-1.213.937L5.55 7.15l-.975 1.7l2.15 1.6q-.125.375-.175.75t-.05.8q0 .4.05.775t.175.75l-2.15 1.625l.975 1.7l2.475-1.05q.55.575 1.213.963t1.437.587zm1.05-4.5q1.45 0 2.475-1.025T15.55 12t-1.025-2.475T12.05 8.5q-1.475 0-2.487 1.025T8.55 12t1.013 2.475T12.05 15.5M12 12" fill="#62626a"/></g>
+  <rect x="724" y="68" width="448" height="326" rx="12" fill="#ffffff" stroke="#e4e4e8" stroke-width="1"/>
+  <line x1="1018" y1="68.5" x2="1018" y2="393.5" stroke="#e4e4e8" stroke-width="1"/>
+  <rect x="808" y="82" width="194" height="27" rx="13.5" fill="#f0f0f2" stroke="#e4e4e8" stroke-width="1"/>
+  <text x="905.0" y="98.8" text-anchor="middle" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0">Apply Antigravity Onyx &amp; focus</text>
+  <text x="738" y="128" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0">Updated</text>
+  <rect x="780" y="117.5" width="76" height="15" rx="5" fill="#ebf0f6" stroke="#cdddf0" stroke-width="1"/>
+  <text x="818" y="128" text-anchor="middle" fill="#1f1f23" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8">00-tokens.css</text>
+  <text x="862" y="128" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.0">and verified 61 roles:</text>
+  <rect x="738" y="144" width="258" height="104" rx="10" fill="#f6f6f7" stroke="#e4e4e8" stroke-width="1"/>
+  <text x="749" y="159" fill="#6e6e77" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8">theme.ts</text>
+  <g transform="translate(977.00,150.00) scale(0.4375)"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V7q0-.425.288-.712T4 6t.713.288T5 7v13h10q.425 0 .713.288T16 21t-.288.713T15 22zm4-6V4z" fill="#6e6e77"/></g>
+  <line x1="738.5" y1="166" x2="995.5" y2="166" stroke="#e4e4e8" stroke-width="1"/>
+  <text x="749" y="183" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#5f6b76">// Antigravity Onyx tokens</tspan></text>
+  <text x="749" y="199.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#1f5fc4">const </tspan><tspan fill="#24262b">theme</tspan><tspan fill="#52525b">: </tspan><tspan fill="#0f766e">Theme</tspan><tspan fill="#52525b"> = &#123;</tspan></text>
+  <text x="749" y="216.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#1f5a9e">  canvas</tspan><tspan fill="#52525b">: </tspan><tspan fill="#1f7a3d">"#ffffff"</tspan><tspan fill="#52525b">, </tspan><tspan fill="#1f5a9e">focus</tspan><tspan fill="#52525b">: </tspan><tspan fill="#1f7a3d">"#2f75c3"</tspan><tspan fill="#52525b">,</tspan></text>
+  <text x="749" y="232.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.6"><tspan fill="#1f5a9e">  ring</tspan><tspan fill="#52525b">: </tspan><tspan fill="#8a5a00">mixFocus</tspan><tspan fill="#52525b">(</tspan><tspan fill="#b3541e">72</tspan><tspan fill="#52525b">)</tspan><tspan fill="#52525b"> &#125;</tspan></text>
+  <rect x="1008" y="140" width="6" height="146" rx="3" fill="rgba(10,10,12,0.18)"/>
+  <g filter="url(#compShadowLight)">
+  <rect x="736" y="304" width="270" height="78" rx="20" fill="#f3f3f3" stroke="#e4e4e8" stroke-width="1"/>
+  </g>
+  <g transform="translate(748.00,309.50) scale(0.4375)"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h5.175q.4 0 .763.15t.637.425L12 6h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-8.825l-2-2H4zm0 0V6z" fill="#3f3f46"/></g>
+  <text x="761" y="318" fill="#3f3f46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500">Checkout local</text>
+  <g transform="translate(949.00,310.00) scale(0.6250)" fill="none" stroke="#3f3f46" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="3" x2="5" y2="11"/><circle cx="11.5" cy="4.5" r="2"/><circle cx="5" cy="12.5" r="2"/><path d="M11.5 6.5a4.5 4.5 0 0 1-4.5 4.5H5"/></g>
+  <text x="963" y="318" fill="#3f3f46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.2" font-weight="500">main</text>
+  <g transform="translate(985.00,310.00) scale(0.4167)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#3f3f46"/></g>
+  <rect x="740" y="325" width="262" height="53" rx="16" fill="#ffffff" stroke="#d4d4da" stroke-width="1"/>
+  <line x1="756" y1="325.8" x2="986" y2="325.8" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+  <text x="752" y="343" fill="#76767f" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.8">Ask anything, @ to mention files...</text>
+  <circle cx="757" cy="362" r="8.5" fill="rgba(10,10,12,0.05)"/>
+  <g transform="translate(751.50,356.50) scale(0.4583)"><path d="M11 13H5v-2h6V5h2v6h6v2h-6v6h-2z" fill="#3f3f46"/></g>
+  <rect x="771" y="353" width="72" height="18" rx="9" fill="rgba(10,10,12,0.05)"/>
+  <text x="780" y="365" fill="#3f3f46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="500">Gemini 4</text>
+  <g transform="translate(825.00,357.00) scale(0.4167)"><path d="M11.625 14.913q-.175-.063-.325-.213l-4.6-4.6q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l3.9 3.9l3.9-3.9q.275-.275.7-.275t.7.275t.275.7t-.275.7l-4.6 4.6q-.15.15-.325.213t-.375.062t-.375-.062" fill="#3f3f46"/></g>
+  <circle cx="985" cy="362" r="9.5" fill="#2f75c3"/>
+  <g transform="translate(979.50,356.50) scale(0.4583)"><path d="m11 7.825l-4.9 4.9q-.3.3-.7.288t-.7-.313q-.275-.3-.288-.7t.288-.7l6.6-6.6q.15-.15.325-.212T12 4.425t.375.063t.325.212l6.6 6.6q.275.275.275.688t-.275.712q-.3.3-.712.3t-.713-.3L13 7.825V19q0 .425-.288.713T12 20t-.712-.288T11 19z" fill="#ffffff"/></g>
+  <g transform="translate(1028.00,83.00) scale(0.4583)"><path d="M12.5 9v1q0 .425.288.713T13.5 11t.713-.288T14.5 10V9h1q.425 0 .713-.288T16.5 8t-.288-.712T15.5 7h-1V6q0-.425-.288-.712T13.5 5t-.712.288T12.5 6v1h-1q-.425 0-.712.288T10.5 8t.288.713T11.5 9zm-1 6h4q.425 0 .713-.288T16.5 14t-.288-.712T15.5 13h-4q-.425 0-.712.288T10.5 14t.288.713t.712.287M8 19q-.825 0-1.412-.587T6 17V3q0-.825.588-1.412T8 1h6.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762V17q0 .825-.587 1.413T19 19zm0-2h11V8l-5-5H8zm-4 6q-.825 0-1.412-.587T2 21V8q0-.425.288-.712T3 7t.713.288T4 8v13h10q.425 0 .713.288T15 22t-.288.713T14 23zm4-6V3z" fill="#6e6e77"/></g>
+  <text x="1043" y="91.5" fill="#0a0a0c" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.1" font-weight="500">00-tokens.css</text>
+  <text x="1162" y="91.5" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8"><tspan fill="#1a7f37">+4</tspan><tspan fill="#6e6e77"> </tspan><tspan fill="#cb3d3d">-2</tspan></text>
+  <rect x="1028" y="100" width="134" height="104" rx="8" fill="#f6f6f7" stroke="#e4e4e8" stroke-width="1"/>
+  <text x="1035" y="119.2" fill="#6e6e77" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-radius: 12px;</text>
+  <rect x="1029" y="126" width="132" height="16" fill="rgba(203,61,61,0.12)"/>
+  <text x="1035" y="137.2" fill="#cb3d3d" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">- --agy-ring: 55%;</text>
+  <rect x="1029" y="144" width="132" height="16" fill="rgba(46,160,67,0.12)"/>
+  <text x="1035" y="155.2" fill="#1a7f37" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">+ --agy-ring: 72%;</text>
+  <rect x="1029" y="162" width="132" height="16" fill="rgba(46,160,67,0.12)"/>
+  <text x="1035" y="173.2" fill="#1a7f37" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">+ --agy-grain: none;</text>
+  <text x="1035" y="191.2" fill="#6e6e77" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.4">  --agy-thumb: 6px;</text>
+  <rect x="1028" y="216" width="134" height="24" rx="7" fill="rgba(10,10,12,0.05)" stroke="#e8e8ec" stroke-width="1"/>
+  <g transform="translate(1035.00,222.50) scale(0.4583)"><path d="M12.5 9v1q0 .425.288.713T13.5 11t.713-.288T14.5 10V9h1q.425 0 .713-.288T16.5 8t-.288-.712T15.5 7h-1V6q0-.425-.288-.712T13.5 5t-.712.288T12.5 6v1h-1q-.425 0-.712.288T10.5 8t.288.713T11.5 9zm-1 6h4q.425 0 .713-.288T16.5 14t-.288-.712T15.5 13h-4q-.425 0-.712.288T10.5 14t.288.713t.712.287M8 19q-.825 0-1.412-.587T6 17V3q0-.825.588-1.412T8 1h6.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762V17q0 .825-.587 1.413T19 19zm0-2h11V8l-5-5H8zm-4 6q-.825 0-1.412-.587T2 21V8q0-.425.288-.712T3 7t.713.288T4 8v13h10q.425 0 .713.288T15 22t-.288.713T14 23zm4-6V3z" fill="#6e6e77"/></g>
+  <text x="1049" y="231" fill="#3f3f46" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.8">05-controls.css</text>
+  <text x="1155" y="231" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="7.6"><tspan fill="#1a7f37">+6</tspan></text>
+  <rect x="1028" y="252" width="134" height="44" rx="8" fill="#ffffff" stroke="#e4e4e8" stroke-width="1"/>
+  <text x="1037" y="268" fill="#6e6e77" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.5" font-weight="600" letter-spacing="0.4">WCAG 2.X AUDIT</text>
+  <g transform="translate(1036.00,275.50) scale(0.4583)"><path d="m10.6 13.8l-2.15-2.15q-.275-.275-.7-.275t-.7.275t-.275.7t.275.7L9.9 15.9q.3.3.7.3t.7-.3l5.65-5.65q.275-.275.275-.7t-.275-.7t-.7-.275t-.7.275zM12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8" fill="#1a7f37"/></g>
+  <text x="1050" y="284" fill="#0a0a0c" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.0" font-weight="500">0 warnings · 61 roles</text>
+</svg>
