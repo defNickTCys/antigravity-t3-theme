@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360" role="img" aria-label="Antigravity Dark and Light theme preview for T3 Code">
+  <rect width="1120" height="360" rx="18" fill="#0d0d11"/>
+  
+  <g>
+    <!-- Window outer chrome -->
+    <rect x="16" y="16" width="536" height="328" rx="14" fill="#121116" stroke="#1b1b22" stroke-width="1"/>
+    <!-- Top bar -->
+    <circle cx="34" cy="33" r="4.5" fill="#87888f" opacity="0.35"/>
+    <circle cx="48" cy="33" r="4.5" fill="#87888f" opacity="0.35"/>
+    <circle cx="62" cy="33" r="4.5" fill="#87888f" opacity="0.35"/>
+    <text x="80" y="37" fill="#ffffff" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="600">T3 Code</text>
+    <text x="164" y="37" fill="#ffffff" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="500">Antigravity</text>
+    <rect x="478" y="25" width="62" height="17" rx="8.5" fill="rgba(255,255,255,0.06)" stroke="#1b1b22" stroke-width="1"/>
+    <text x="509" y="37" text-anchor="middle" fill="#87888f" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5" font-weight="500">Dark</text>
+
+    <!-- Sidebar items -->
+    <rect x="26" y="54" width="118" height="24" rx="8" fill="rgba(255,255,255,0.06)" stroke="#1b1b22" stroke-width="1"/>
+    <text x="36" y="69" fill="#ffffff" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="500">antigravity-t3-theme</text>
+    <text x="36" y="96" fill="#87888f" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">Polish focus rings</text>
+    <text x="36" y="116" fill="#87888f" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">Material Symbols 400</text>
+    <text x="36" y="136" fill="#87888f" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">Windows Fluent shell</text>
+    <text x="36" y="156" fill="#87888f" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">WCAG contrast gate</text>
+
+    <!-- Unified 12px conversation canvas card -->
+    <rect x="152" y="50" width="392" height="286" rx="12" fill="#050507" stroke="#1b1b22" stroke-width="1"/>
+
+    <!-- User message bubble -->
+    <rect x="330" y="66" width="194" height="32" rx="12" fill="#16151b" stroke="#1b1b22" stroke-width="1"/>
+    <text x="342" y="86" fill="#ffffff" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5">Apply Antigravity Onyx palette</text>
+
+    <!-- Assistant response text -->
+    <text x="172" y="122" fill="#ffffff" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5">Updated all 61 color roles and verified contrast:</text>
+
+    <!-- Code block -->
+    <rect x="172" y="134" width="344" height="88" rx="10" fill="#0d0d11" stroke="#1b1b22" stroke-width="1"/>
+    <line x1="173" y1="135" x2="515" y2="135" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <text x="184" y="153" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#7f8794">// Antigravity theme tokens</tspan>
+    </text>
+    <text x="184" y="170" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#6fa5ff">const</tspan><tspan fill="#e4e4e8"> theme: </tspan><tspan fill="#5ccfc0">ThemeConfig</tspan><tspan fill="#e4e4e8"> = {</tspan>
+    </text>
+    <text x="184" y="187" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#e4e4e8">  canvas: </tspan><tspan fill="#9ccf8f">"#050507"</tspan><tspan fill="#e4e4e8">, focus: </tspan><tspan fill="#9ccf8f">"#2f71e3"</tspan><tspan fill="#e4e4e8">,</tspan>
+    </text>
+    <text x="184" y="204" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#e4e4e8">  apply: </tspan><tspan fill="#e6c97d">verifyContrast</tspan><tspan fill="#e4e4e8">(</tspan><tspan fill="#9ccf8f">"strict"</tspan><tspan fill="#e4e4e8">)</tspan>
+    </text>
+
+    <!-- Scrollbar pill (6px) -->
+    <rect x="535" y="112" width="5" height="64" rx="2.5" fill="rgba(255,255,255,0.22)"/>
+
+    <!-- Concentric composer bezel (outer 16px chrome + inner 12px raised) -->
+    <rect x="168" y="260" width="360" height="62" rx="16" fill="#121116" stroke="#1b1b22" stroke-width="1"/>
+    <rect x="172" y="264" width="352" height="54" rx="12" fill="#16151b" stroke="#25242d" stroke-width="1"/>
+    <text x="184" y="286" fill="#87888f" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5">Ask anything, @ to mention files...</text>
+    <!-- Send button -->
+    <circle cx="508" cy="302" r="11" fill="#2f71e3"/>
+    <path d="M508 297 L508 307 M504 301 L508 297 L512 301" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  
+  <g>
+    <!-- Window outer chrome -->
+    <rect x="568" y="16" width="536" height="328" rx="14" fill="#f3f3f3" stroke="#e4e4e8" stroke-width="1"/>
+    <!-- Top bar -->
+    <circle cx="586" cy="33" r="4.5" fill="#6e6e77" opacity="0.35"/>
+    <circle cx="600" cy="33" r="4.5" fill="#6e6e77" opacity="0.35"/>
+    <circle cx="614" cy="33" r="4.5" fill="#6e6e77" opacity="0.35"/>
+    <text x="632" y="37" fill="#0a0a0c" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="600">T3 Code</text>
+    <text x="716" y="37" fill="#0a0a0c" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="500">Antigravity</text>
+    <rect x="1030" y="25" width="62" height="17" rx="8.5" fill="rgba(10,10,12,0.05)" stroke="#e4e4e8" stroke-width="1"/>
+    <text x="1061" y="37" text-anchor="middle" fill="#6e6e77" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5" font-weight="500">Light</text>
+
+    <!-- Sidebar items -->
+    <rect x="578" y="54" width="118" height="24" rx="8" fill="rgba(10,10,12,0.05)" stroke="#e4e4e8" stroke-width="1"/>
+    <text x="588" y="69" fill="#0a0a0c" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="500">antigravity-t3-theme</text>
+    <text x="588" y="96" fill="#6e6e77" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">Polish focus rings</text>
+    <text x="588" y="116" fill="#6e6e77" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">Material Symbols 400</text>
+    <text x="588" y="136" fill="#6e6e77" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">Windows Fluent shell</text>
+    <text x="588" y="156" fill="#6e6e77" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="9.5">WCAG contrast gate</text>
+
+    <!-- Unified 12px conversation canvas card -->
+    <rect x="704" y="50" width="392" height="286" rx="12" fill="#ffffff" stroke="#e4e4e8" stroke-width="1"/>
+
+    <!-- User message bubble -->
+    <rect x="882" y="66" width="194" height="32" rx="12" fill="#f0f0f2" stroke="#e4e4e8" stroke-width="1"/>
+    <text x="894" y="86" fill="#0a0a0c" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5">Apply Antigravity Onyx palette</text>
+
+    <!-- Assistant response text -->
+    <text x="724" y="122" fill="#0a0a0c" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5">Updated all 61 color roles and verified contrast:</text>
+
+    <!-- Code block -->
+    <rect x="724" y="134" width="344" height="88" rx="10" fill="#f6f6f7" stroke="#e4e4e8" stroke-width="1"/>
+    <line x1="725" y1="135" x2="1067" y2="135" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+    <text x="736" y="153" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#5f6b76">// Antigravity theme tokens</tspan>
+    </text>
+    <text x="736" y="170" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#1f5fc4">const</tspan><tspan fill="#1f1f23"> theme: </tspan><tspan fill="#0f766e">ThemeConfig</tspan><tspan fill="#1f1f23"> = {</tspan>
+    </text>
+    <text x="736" y="187" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#1f1f23">  canvas: </tspan><tspan fill="#1f7a3d">"#ffffff"</tspan><tspan fill="#1f1f23">, focus: </tspan><tspan fill="#1f7a3d">"#2f75c3"</tspan><tspan fill="#1f1f23">,</tspan>
+    </text>
+    <text x="736" y="204" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8">
+      <tspan fill="#1f1f23">  apply: </tspan><tspan fill="#8a5a00">verifyContrast</tspan><tspan fill="#1f1f23">(</tspan><tspan fill="#1f7a3d">"strict"</tspan><tspan fill="#1f1f23">)</tspan>
+    </text>
+
+    <!-- Scrollbar pill (6px) -->
+    <rect x="1087" y="112" width="5" height="64" rx="2.5" fill="rgba(10,10,12,0.20)"/>
+
+    <!-- Concentric composer bezel (outer 16px chrome + inner 12px raised) -->
+    <rect x="720" y="260" width="360" height="62" rx="16" fill="#f3f3f3" stroke="#e4e4e8" stroke-width="1"/>
+    <rect x="724" y="264" width="352" height="54" rx="12" fill="#ffffff" stroke="#d4d4da" stroke-width="1"/>
+    <text x="736" y="286" fill="#6e6e77" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="10.5">Ask anything, @ to mention files...</text>
+    <!-- Send button -->
+    <circle cx="1060" cy="302" r="11" fill="#2f75c3"/>
+    <path d="M1060 297 L1060 307 M1056 301 L1060 297 L1064 301" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>
