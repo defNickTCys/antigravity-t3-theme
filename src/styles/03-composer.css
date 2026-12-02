@@ -1,0 +1,200 @@
+/* ---------- Composer: concentric double border ----------
+   Outer shell 20px = inner card 16px + 4px pad (main chat AND side chat); context strip rides
+   on top. Logos and the T3 model picker stay intact.
+   The overlay floats at bottom:0 with a transparent background, so while a timeline is
+   present it gets an opaque bottom mask (hero / new-thread screens are untouched). */
+[data-slot="composer-shell"]::before {
+  display: none !important;
+}
+[data-chat-column]:has(.messages-timeline-scroll) [data-chat-composer-overlay="true"] {
+  /* Dynamically mask the full width (including the scrollbar gutter) right at the live top edge
+     of the composer so the scrollbar never extends alongside an expanded composer. */
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    var(--agy-card) 8px,
+    var(--agy-card) 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+[data-slot="composer-shell"] {
+  display: flex;
+  flex-direction: column;
+  background: var(--app-theme-surface, var(--agy-chrome));
+  border-radius: var(--agy-radius-composer);
+  padding: 4px;
+  box-shadow: 0 0 0 1px var(--agy-line), var(--agy-shadow-composer);
+}
+/* T3's .chat-composer-lane adds +3rem of inline padding per side from the WINDOW width, which
+   squeezes the composer inside the narrow Side Chat pane by 96px: fill the pane (12px margins). */
+[data-side-chat-pane] .chat-composer-lane {
+  padding-inline: 12px !important;
+}
+[data-slot="composer-shell"][data-context-row]:has([data-composer-context-control]) {
+  padding-top: 0;
+}
+[data-slot="composer-shell"][data-context-row] > :has([data-slot="composer-context-strip"]) {
+  order: -1;
+}
+[data-slot="composer-shell"] [data-slot="composer-context-strip"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: var(--agy-radius-dialog) 16px 0 0;
+}
+[data-slot="composer-shell"][data-context-row] [data-slot="composer-context-strip"]:has([data-composer-context-control]) {
+  padding: 5px 10px 6px;
+}
+[data-slot="composer-shell"][data-context-row] [data-slot="composer-context-strip"]:not(:has([data-composer-context-control])) {
+  padding: 0;
+  min-height: 0;
+}
+[data-slot="composer-host"] {
+  background: var(--agy-inner);
+}
+[data-slot="composer-shell"] [data-slot="composer-host"] {
+  border-radius: var(--agy-radius-dialog) !important;
+  box-shadow: none !important;
+}
+/* The main surface sits inside a position:relative wrapper, so `inherit` resolved to 0px
+   (square corners on the attached banner): give it the concentric inner radius explicitly. */
+[data-slot="composer-shell"] [data-chat-composer-main-surface] {
+  border-radius: var(--agy-radius-dialog) !important;
+  box-shadow: var(--agy-depth-card) !important;
+}
+[data-slot="composer-shell"] [data-chat-composer-main-surface]::after {
+  border-radius: var(--agy-radius-dialog) !important;
+  border-color: var(--agy-line) !important;
+  box-shadow: none !important;
+}
+[data-side-chat-pane] [data-slot="composer-shell"] [data-slot="composer-host"],
+[data-side-chat-pane] [data-slot="composer-shell"] [data-chat-composer-main-surface] {
+  border-radius: var(--agy-radius-dialog) !important;
+}
+[data-chat-composer-footer-controls="true"] {
+  justify-content: flex-start !important;
+}
+/* Raw footer buttons use the same standalone pill shape as slotted controls. */
+[data-chat-composer-footer-controls="true"] button:not(:where(
+  [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
+)),
+[data-chat-composer-footer-controls="true"] button:not(:where(
+  [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
+))::before {
+  border-radius: var(--agy-radius-pill) !important;
+}
+/* Attached composer banners (e.g. "Usage limit reached"): sit flush inside the concentric
+   composer shell with a clean 4px gap above the input card — zero overlap, zero bottom mask clip. */
+[data-slot="composer-shell"] [data-slot="composer-banner-attachment"] {
+  width: 100% !important;
+  margin-inline: 0 !important;
+  margin-bottom: 4px !important;
+}
+[data-slot="composer-shell"] [data-composer-banner-surface="attached"] {
+  --chat-composer-attachment-overlap: 0px !important;
+  border-radius: var(--agy-radius-dialog) !important;
+}
+[data-slot="composer-shell"] [data-composer-banner-surface="attached"]::before {
+  border-radius: var(--agy-radius-dialog) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  box-shadow: none !important;
+}
+/* On narrow composers (e.g. Side Chat / split pane), keep wrapped banner actions neatly
+   left-aligned under the title instead of floating awkwardly on the bottom-right. */
+@container (max-width: 480px) {
+  [data-slot="composer-shell"] [data-composer-banner-row] {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+  }
+  [data-slot="composer-shell"] [data-composer-banner-row] > [data-slot="composer-banner-actions"] {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding-left: var(--composer-banner-icon-column, 24px) !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+}
+:root:not(.dark) [data-slot="composer-shell"] [data-composer-banner-surface="attached"][data-variant="warning"] {
+  color: var(--warning-foreground);
+}
+/* Match Antigravity Overview panel: Thread Details floats cleanly over the right margin
+   without pushing the chat lane, HTML previews, or composer to the left. */
+[data-chat-canvas] {
+  --chat-lane-inset-end: 0px !important;
+}
+/* "Rolar ate o fim": compact 32x32 circular down-arrow (font-size 0 hides the bare "Scroll to end"
+   text node); the optional queue summary ("1 na fila") widens it into a pill again. */
+:root [data-scroll-to-end] {
+  font-size: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: var(--agy-radius-pill) !important;
+  background: var(--agy-overlay) !important;
+  border: 1px solid var(--agy-line) !important;
+  color: color-mix(in srgb, var(--agy-fg) 82%, transparent) !important;
+  backdrop-filter: none !important;
+  box-shadow: var(--agy-shadow-sm);
+}
+:root [data-scroll-to-end]:hover {
+  background: color-mix(in srgb, var(--agy-tint-strong), var(--agy-overlay)) !important;
+  border-color: var(--agy-line-strong) !important;
+  color: var(--agy-fg) !important;
+}
+:root [data-scroll-to-end] > svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0;
+}
+:root [data-scroll-to-end]:not(:has(> span)) {
+  width: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+:root [data-scroll-to-end]:has(> span) {
+  width: auto !important;
+  padding: 0 11px 0 9px !important;
+  gap: 5px !important;
+}
+:root [data-scroll-to-end] > span {
+  font-size: 12px !important;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--agy-fg) !important;
+}
+:root [data-scroll-to-end] > span > span[aria-hidden="true"] {
+  display: none !important;
+}
+:root [data-scroll-to-end]::before {
+  display: none !important;
+}
+/* The app's decorative layers inherit the radius (no corner "teeth") and the inner border
+   is a single clean hairline (no inner glow). */
+[data-slot="composer-host"]::before,
+[data-slot="composer-host"]::after,
+[data-chat-composer-surface] {
+  border-radius: inherit !important;
+}
+[data-slot="composer-host"]::after {
+  border-color: var(--agy-line) !important;
+  box-shadow: none !important;
+}
+.composer-tiptap {
+  caret-color: var(--agy-accent);
+}
+.composer-tiptap ::selection {
+  background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
+}
+
+/* Stop the main chat timeline scrollbar cleanly above the floating composer with a crisp pill cap,
+   bounded by viewport height so short panes never collapse the track. */
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]) .messages-timeline-scroll::-webkit-scrollbar-track {
+  margin-top: 6px;
+  margin-bottom: min(136px, 28vh);
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]):has([data-slot="composer-shell"][data-context-row]:has([data-composer-context-control])) .messages-timeline-scroll::-webkit-scrollbar-track {
+  margin-bottom: min(168px, 34vh);
+}

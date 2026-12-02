@@ -1,13 +1,13 @@
 # T3 Code CSS hooks reference
 
-Distilled from `themeCss.ts` (`THEME_CSS_HOOKS`, `THEME_GUIDE`) and a source-mapping pass over T3 Code's `index.css`, `appearanceContrast.ts`, `wco.ts`, `ThreadDetailsCard.tsx`, `diffRendering.ts`.
+Distilled from `THEME_CSS_HOOKS`, `THEME_GUIDE` and the shipped styles and component markup in T3 Code Nightly `0.1.14-nightly.20261201.5580`.
 
 ## 1. Cascade and specificity
 
-- Theme `css` is injected in a `<style>` **after** the app's styles: equal specificity → theme wins.
-- Many "theme-aware" app rules use `html[data-theme-id]` = specificity **(1,1,0)**. `:root` (0,1,0) loses against them; use `html[data-theme-id]`-level selectors or `!important`.
+- T3 Code loads theme `css` into a constructed `CSSStyleSheet` and adds it to `document.adoptedStyleSheets`. It follows document stylesheets in the cascade. Origin, importance, layers and specificity still determine the winning declaration.
+- `html[data-theme-id]` has specificity **(0,1,1)**. `:root` has **(0,1,0)**. Account for the entire selector and its cascade layer before increasing specificity.
 - Appearance scoping: `.dark` / `:root:not(.dark)`.
-- Theme CSS cannot load files: no `@import`, no `image-set()`, no `src()`, `url()` only with `data:` or `#id`. Max 100,000 chars.
+- Theme CSS cannot load files: no `@import`, no `image-set()`, no `src()`, `url()` only with `data:` or `#id`. Max 100,000 UTF-16 code units.
 - Cannot reach terminal text, file tree, or diff internals — use color roles. (Diff CSS variables on the root *do* cross shadow roots, see §6.)
 - Native scrollbars: `::-webkit-scrollbar`, `::-webkit-scrollbar-thumb`. Icons: `svg.lucide` (`stroke-width`, `stroke-linecap`, `stroke-linejoin`).
 
@@ -30,9 +30,19 @@ Distilled from `themeCss.ts` (`THEME_CSS_HOOKS`, `THEME_GUIDE`) and a source-map
 | `[data-slot="dialog-popup"]`, `"popover-popup"`, `"menu-popup"`, `"tooltip-popup"` | overlays |
 | `[data-slot="scroll-area-scrollbar"]`, `"scroll-area-thumb"` | overlay scrollbar |
 
-### Extra (seen in source, **not** contract-promised — may change between releases)
+### Version-dependent hooks
 
-`[data-timeline-row-kind]` (`"work"` observed), `.chat-markdown-codeblock-header`, `.chat-markdown-shiki`, `.chat-markdown[data-streaming]`, `[data-chat-composer-overlay]`, `[data-chat-composer-stack]`, `[data-workspace-area]`, `[data-diff-color-scheme]`, `[data-app-sidebar]`, `.chat-markdown-file-link`. No stable selectors exist for artifacts, thinking rows, or tool-call rows — verify in DevTools before use. Popups are portaled to `<body>`: they are **not** descendants of `[data-thread-details-card]`.
+`[data-timeline-row-kind]` (`"work"` observed), `.chat-markdown-codeblock-header`, `.chat-markdown-shiki`, `.chat-markdown[data-streaming]`, `[data-chat-composer-overlay]`, `[data-chat-composer-stack]`, `[data-workspace-area]`, `[data-diff-color-scheme]`, `[data-app-sidebar]`, `.chat-markdown-file-link`. Check artifact, thinking and tool-call markup in DevTools after an app update.
+
+| Area | Nightly hooks |
+|---|---|
+| Joined and segmented controls | `[data-slot="group"] > [data-slot="separator"]`, `[data-slot="toggle-group"] > [data-slot="toggle"]` |
+| Thread Details split | `[data-thread-details-card] [role="group"][class~="group/details-split"]` |
+| Right-panel tabs | `[data-right-panel-tabbar]` scopes `[data-active-tab]` and `[data-selected-tab="true"]`. Nested buttons carry keyboard focus. |
+| Search | `[data-thread-find-bar]` contains an input group. Sidebar and `[data-workspace-area="settings-nav"]` own their search wrappers. Menu and combobox search wrappers are matched by the contained input. |
+| Menus and toasts | `[data-slot="menu-sub-trigger"]`, `[data-slot="toast-popup"]`, `[data-slot="toast-viewport"] > [data-position]` |
+
+Portaled descendants such as a branch picker menu mount under the document body. Style the trigger through the Thread Details card and the menu through its own popup slot.
 
 ## 3. Safe vs forbidden properties
 
@@ -48,30 +58,20 @@ Distilled from `themeCss.ts` (`THEME_CSS_HOOKS`, `THEME_GUIDE`) and a source-map
 | Overlays (`dialog/popover/menu/tooltip-popup`) | `background`, `border`, `box-shadow`, `border-radius`, `backdrop-filter` | `position`, `inset`, `transform` on the popup root |
 | Measured hooks in general | colors, borders, radii, shadows | `display`, `block-size`/`height`, layout-shifting padding/margin, external `background-image` URLs |
 
-Intentional exceptions used in `src/styles/base.css` (all non-measured or non-URL):
+The [architecture guide](architecture.md) records the layout exceptions and module owners.
+
 - `[data-chat-composer-overlay="true"]` uses a pure CSS `linear-gradient(...)` fade mask (no external URL).
 - `[data-slot="composer-shell"]` uses `padding: 4px` to create Antigravity's concentric double-border bezel around `[data-slot="composer-host"]` (the measured `[data-chat-composer-form]` is untouched).
-- `[data-slot="kbd"]` / `.chat-markdown kbd` set compact keycap dimensions (`22px` height) for visual parity with Antigravity keycaps.
+- `[data-slot="kbd"]` and `.chat-markdown kbd` set a compact 22px height.
+- Workspace and platform modules place the right-panel tabbar around titlebar controls. Its nested buttons own focus, and the app keeps the tab shell's drag transform and transition.
 
-Note: `[data-slot="popover-popup"]` with `variant="panel"` (the thread-details container) is transparent/borderless by design; put borders on the card, not the popover.
+Panel popovers and popovers containing `[data-thread-details-card]` keep their transparent frame, including in forced colors. Thread Details paints its own border. Media lightboxes retain their transparent dialog shell.
 
-## 4. Safe double-border for `[data-thread-details-card]`
+## 4. Thread Details frame and split rows
 
 `ThreadDetailsCard.tsx` measures: `element.offsetHeight + (frame.offsetHeight - frame.clientHeight)` where `frame = element.closest("[data-thread-details-card]")`. So only the **real border** contributes to the measurement. The card has `overflow-hidden`, which clips outer shadows.
 
-Rules:
-- Use a real `border` + `box-shadow` (inset ring and/or tight outer ring).
-- **No** `padding` change, **no** `anchor()`, **no** `position: fixed` (card is absolutely positioned; Base UI `collisionAvoidance` must keep working).
-- Avoid huge `box-shadow` spreads (GPU cost).
-
-```css
-[data-thread-details-card] {
-  border: 1px solid var(--app-theme-border);
-  box-shadow:
-    0 0 0 1px var(--app-theme-surface-overlay),                           /* outer ring (may clip) */
-    inset 0 0 0 1px color-mix(in srgb, var(--contrast-foreground) 9%, transparent); /* inner ring */
-}
-```
+The theme recolors the existing border and adds overlay elevation. Leave card padding and positioning to T3 and Base UI. Its `group/details-split` rows use an 8px outer radius, square joined corners and the existing span divider. Focus sits inside each segment and remains visible at the divider.
 
 ## 5. Grain, contrast chain
 
@@ -112,6 +112,4 @@ Variables are inherited custom properties, so root declarations cross shadow roo
 
 With all 61 roles explicit, `canvas`/`accent` seeds are redundant and omitted from the environment mirror.
 
-## Open gaps
-
-The runtime applier (where `--app-theme-*` is written and `data-theme-id`/`.dark` set) was not in the extract; behavior above is inferred from `themePalette.ts`, `index.css` rules and the docs.
+The build produces the two artifact shapes from the same palette and CSS. See the [artifact contract](architecture.md#artifact-contract).

@@ -1,0 +1,332 @@
+/* Standalone controls own their pill geometry. Native split and toggle groups own theirs. */
+:root :is(
+  [data-slot="button"], [data-slot="inline-button"], [data-slot="menu-trigger"],
+  [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
+  [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
+  [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="toggle"],
+  [data-slot="badge"], [data-slot="sidebar-menu-button"][data-size="icon"],
+  [data-thread-panel-toggle] > button, [data-right-panel-toggle],
+  button[aria-haspopup="listbox"], button:has(> [data-slot="kbd"]),
+  button:has(> [data-slot="kbd-group"]), [data-slot="settings-row"] a[class~="border"]
+):not(:where(
+  [data-settings-section], [data-theme-library-card], [data-thread-item] *,
+  [data-work-entry-id] *, [data-model-picker-content] [data-slot="button"],
+  [data-thread-details-card] *, [data-composer-context-control], [data-composer-context-control] *,
+  [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *
+)) {
+  border-radius: var(--agy-radius-pill) !important;
+}
+:root :is(
+  [data-slot="button"], [data-slot="inline-button"], [data-slot="menu-trigger"],
+  [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
+  [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
+  [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="toggle"],
+  [data-slot="sidebar-menu-button"][data-size="icon"], [data-thread-panel-toggle] > button,
+  [data-right-panel-toggle], button[aria-haspopup="listbox"],
+  button:has(> [data-slot="kbd"]), button:has(> [data-slot="kbd-group"])
+):not(:where(
+  [data-settings-section], [data-theme-library-card], [data-thread-item] *,
+  [data-work-entry-id] *, [data-model-picker-content] [data-slot="button"],
+  [data-thread-details-card] *, [data-composer-context-control], [data-composer-context-control] *,
+  [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *
+))::before {
+  border-radius: var(--agy-radius-pill) !important;
+}
+
+/* The icon heuristic is limited to standalone workspace controls and only changes paint. */
+:root :is(
+  [data-slot="sidebar-header"], [data-slot="sidebar-footer"], [data-chat-header],
+  [data-workspace-area="panel"]
+) :is([data-slot="button"], [data-slot="menu-trigger"], [data-slot="popover-trigger"]):has(svg):not(:has(> span:not([aria-hidden="true"]))):not(:where(
+  [data-slot="composer-shell"] *, [data-slot="group"] *, [role="group"] *,
+  [data-thread-details-card] *, [data-slot="toggle-group"] *, [data-composer-context-control]
+)):is(:hover, [data-popup-open]),
+:root :is(
+  [data-thread-panel-toggle] > button, [data-right-panel-toggle], [data-slot="toggle"],
+  [data-slot="sidebar-menu-button"][data-size="icon"]
+):not(:where([data-slot="group"] *, [role="group"] *, [data-slot="toggle-group"] *, [data-thread-details-card] *)):is(:hover, [data-popup-open]) {
+  background-color: var(--agy-tint-strong) !important;
+}
+
+:root :is([data-slot="button"], [data-slot="menu-trigger"], [data-slot="popover-trigger"]):is(
+  [data-variant="outline"], [class~="border-input"]
+):not([data-theme-library-card], [data-slot="group"] *, [role="group"] *, [data-slot="toggle-group"] *) {
+  border-color: var(--agy-line);
+}
+:root :is([data-slot="select-trigger"], [data-slot="combobox-trigger"], button[aria-haspopup="listbox"]):not(:where(
+  [data-thread-details-card] *, [data-composer-context-control], [data-composer-context-control] *,
+  [data-slot="group"] *, [role="group"] *, [data-slot="toggle-group"] *
+)) {
+  border-color: transparent;
+  background: var(--agy-tint);
+  box-shadow: none;
+}
+:root :is([data-slot="select-trigger"], [data-slot="combobox-trigger"], button[aria-haspopup="listbox"]):not(:where(
+  [data-thread-details-card] *, [data-composer-context-control], [data-composer-context-control] *,
+  [data-slot="group"] *, [role="group"] *, [data-slot="toggle-group"] *
+)):is(:hover, [data-popup-open]) {
+  background: var(--agy-tint-strong);
+}
+
+/* The Details combobox and composer context controls are flat menu rows. */
+:root :is(
+  [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]),
+  [data-composer-context-control]
+),
+:root :is(
+  [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]),
+  [data-composer-context-control]
+)::before {
+  border-radius: var(--agy-radius-row) !important;
+}
+:root :is(
+  [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]),
+  [data-composer-context-control]
+) {
+  background-color: transparent;
+}
+:root :is(
+  [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]),
+  button[data-composer-context-control]
+):is(:hover, [data-popup-open]) {
+  background-color: var(--agy-tint);
+}
+
+/* OpenInPicker and other slotted groups retain T3's joined corners and separator. */
+:root [data-slot="group"] > [data-slot="separator"] {
+  background-color: var(--agy-line);
+}
+
+/* Thread Details splits use native flow and a single divider. Repository disclosure groups
+   have their own geometry. Avoid stacking container tint under segment strong tint. */
+[data-thread-details-card] [role="group"][class~="group/details-split"] {
+  border-radius: var(--agy-radius-row);
+  background-color: transparent;
+  overflow: visible;
+}
+[data-thread-details-card] [role="group"][class~="group/details-split"]:is(:hover, :has(> [data-popup-open])) > :is(button, a, [role="button"]):not(:hover):not([data-popup-open]) {
+  background-color: var(--agy-tint);
+}
+[data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]) {
+  background-color: transparent;
+}
+[data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]):is(:hover, [data-popup-open]) {
+  background-color: var(--agy-tint-strong) !important;
+}
+[data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]):first-child,
+[data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]):first-child::before {
+  border-start-start-radius: var(--agy-radius-row) !important;
+  border-end-start-radius: var(--agy-radius-row) !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+[data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]):last-child,
+[data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]):last-child::before {
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-start-end-radius: var(--agy-radius-row) !important;
+  border-end-end-radius: var(--agy-radius-row) !important;
+}
+[data-thread-details-card] [role="group"][class~="group/details-split"] > span[aria-hidden="true"] {
+  background-color: var(--agy-line-strong);
+}
+
+/* Text fields and search owners. Search labels use their structural border-b wrapper so
+   the owner stays the same when the menu magnifier is replaced by a loading spinner. */
+:root :is([data-slot="input"], [data-slot="input-control"], [data-slot="input-group"]) {
+  border-color: var(--agy-line-strong);
+  border-radius: var(--agy-radius-pill);
+}
+:root :is([data-slot="textarea"], [data-slot="textarea-control"]) {
+  border-color: var(--agy-line-strong);
+  border-radius: var(--agy-radius-card);
+}
+:root :is(
+  :is([data-workspace-area="settings-nav"], [data-slot="sidebar-inner"]) div:has(> svg):has(> [data-slot="input"]),
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input),
+  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+) {
+  background: var(--agy-tint) !important;
+  border: 1px solid var(--agy-line-subtle) !important;
+  border-radius: var(--agy-radius-pill) !important;
+  --tw-ring-shadow: 0 0 #0000;
+  transition: var(--agy-control-transition);
+}
+:root :is(
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input)
+) {
+  padding: 2px 10px 2px 12px !important;
+  transform: none !important;
+}
+:root :is(
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input)
+) > :is(svg, [aria-hidden="true"]) {
+  inset-inline-start: 12px !important;
+  top: 50% !important;
+  translate: 0 -50%;
+}
+:root :is(
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input)
+) input {
+  padding-inline-start: 24px !important;
+}
+:root :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]) {
+  padding-inline-start: 12px !important;
+}
+:root div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+  :is([data-slot="combobox-input"], [data-slot="autocomplete-input"]) {
+  padding-inline-start: 34px !important;
+}
+:root [data-slot="input-group"]:has(:is([data-slot="combobox-input"], [data-slot="combobox-trigger"])) {
+  background: var(--agy-tint);
+}
+:root :is([data-thread-find-bar], [data-find-bar]) [data-slot="input-group"] {
+  background: var(--agy-overlay);
+  border-color: var(--agy-line);
+}
+
+/* A field wrapper owns the indicator only while its text input has focus. A clear button,
+   find navigation button, or dropdown trigger can show its own focus independently. */
+:root :is(
+  [data-slot="input-group"], [data-slot="input"], [data-slot="input-control"],
+  [data-slot="textarea"], [data-slot="textarea-control"],
+  [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="command-input"],
+  :is([data-workspace-area="settings-nav"], [data-slot="sidebar-inner"]) div:has(> svg):has(> [data-slot="input"]),
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input),
+  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+):is(:is(input, textarea):focus, :has(:is(input, textarea):focus)) {
+  border-color: var(--agy-focus-ring) !important;
+  outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--agy-focus-ring) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+/* Nested input surfaces inherit the field frame. The wrapper above is the focus owner. */
+:root :is(
+  [data-slot="input-group"], [data-slot="input-control"], [data-slot="textarea-control"],
+  :is([data-workspace-area="settings-nav"], [data-slot="sidebar-inner"]) div:has(> svg):has(> [data-slot="input"]),
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input),
+  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+) :is(
+  input, textarea, [data-slot="input"], [data-slot="input-control"], [data-slot="textarea"],
+  [data-slot="textarea-control"], [data-slot="combobox-input"], [data-slot="autocomplete-input"]
+) {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+:root :is(
+  [data-slot="input-group"], [data-slot="input-control"], [data-slot="textarea-control"],
+  :is([data-workspace-area="settings-nav"], [data-slot="sidebar-inner"]) div:has(> svg):has(> [data-slot="input"]),
+  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
+  [data-slot="menu-popup"] label > div.border-b:has(input),
+  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+) :is(
+  input, textarea, [data-slot="input"], [data-slot="input-control"], [data-slot="textarea-control"],
+  [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="command-input"]
+):focus-within {
+  border-color: transparent !important;
+  outline: none !important;
+}
+:root :is([data-slot="popover-popup"], [data-slot="combobox-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"])
+  div.border-b:not([data-slot]):not(:where(label > div, :has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"])))):has(input) {
+  border-bottom-color: var(--agy-line-subtle) !important;
+}
+
+:root :is([data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]) {
+  border-color: var(--agy-line);
+}
+:root [data-slot="switch"][data-checked] {
+  background-color: var(--agy-accent);
+}
+
+/* One ring per focus owner. Inset paint keeps dense rows, menu items, split segments,
+   toggle groups, and tab buttons readable inside clipped surfaces. Menu rows stay instant
+   (no transition lag during rapid keyboard navigation). */
+:root :is(
+  [data-slot="button"], [data-slot="inline-button"], [data-slot="menu-trigger"],
+  [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
+  [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
+  [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="sidebar-menu-button"],
+  [data-slot="switch"], [data-slot="toggle"], [data-slot="checkbox"], [data-slot="radio"],
+  [data-right-panel-tabbar] [data-active-tab] :is(button, input),
+  [data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]),
+  [data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"],
+  [data-thread-panel-toggle] > button, [data-right-panel-toggle], [data-scroll-to-end],
+  button[data-composer-context-control], button[aria-haspopup="listbox"], .cl-userButtonTrigger
+) {
+  transition: var(--agy-control-transition);
+}
+:root :is(
+  [data-slot="button"], [data-slot="inline-button"], [data-slot="menu-trigger"],
+  [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
+  [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
+  [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="sidebar-menu-button"],
+  [data-slot="switch"], [data-slot="toggle"], [data-slot="checkbox"], [data-slot="radio"],
+  [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"], [data-slot="select-item"], [data-slot="combobox-item"],
+  [data-slot="autocomplete-item"], [data-slot="command-item"], [data-effort-row],
+  [data-right-panel-tabbar] [data-active-tab] :is(button, input),
+  [data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]),
+  [data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"],
+  [data-thread-panel-toggle] > button, [data-right-panel-toggle], [data-scroll-to-end],
+  button[data-composer-context-control], button[aria-haspopup="listbox"], .cl-userButtonTrigger
+):focus-visible {
+  outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
+  outline-offset: var(--agy-control-focus-offset, 2px) !important;
+  box-shadow: var(--agy-control-focus-shadow, 0 0 0 2px) var(--agy-focus-ring) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+:root :is(
+  [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"], [data-slot="select-item"], [data-slot="combobox-item"],
+  [data-slot="autocomplete-item"], [data-slot="command-item"], [data-effort-row],
+  [data-slot="group"] > :is(button, a, [data-slot="button"], [data-slot="menu-trigger"], [data-slot="popover-trigger"]),
+  [data-slot="toggle-group"] > [data-slot="toggle"],
+  [data-right-panel-tabbar] [data-active-tab] :is(button, input),
+  [data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]),
+  [data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"]
+) {
+  --agy-control-focus-offset: -2px;
+  --agy-control-focus-shadow: inset 0 0 0 2px;
+}
+:root :is(
+  [data-slot="input"], [data-slot="input-control"], [data-slot="input-group"],
+  [data-slot="textarea"], [data-slot="textarea-control"], [data-slot="combobox-input"],
+  [data-slot="autocomplete-input"], [data-slot="command-input"],
+  [data-thread-details-card] [role="group"][class~="group/details-split"]
+) {
+  transition: var(--agy-control-transition);
+}
+
+/* Clerk profile avatar (sidebar footer + Settings) + its account popover: crisp circle.
+   Placed in @layer base so !important beats Tailwind's @layer utilities `.rounded-lg!`
+   per CSS Cascade Level 5 (reversed layer order for !important declarations). */
+@layer base {
+  .cl-userButton-root button.cl-userButtonTrigger,
+  [data-slot="sidebar-footer"] .cl-userButtonTrigger,
+  [data-slot="dialog-popup"] .cl-userButtonTrigger,
+  button.cl-userButtonTrigger,
+  .cl-userButtonBox,
+  .cl-userButtonAvatarBox {
+    border-radius: var(--agy-radius-pill) !important;
+  }
+}
+:root .cl-userButton-root button.cl-userButtonTrigger,
+:root [data-slot="sidebar-footer"] .cl-userButtonTrigger,
+:root [data-slot="dialog-popup"] button.cl-userButtonTrigger {
+  padding: 3px !important;
+  background: transparent !important;
+}
+:root .cl-userButton-root button.cl-userButtonTrigger:hover,
+:root [data-slot="sidebar-footer"] .cl-userButtonTrigger:hover,
+:root [data-slot="dialog-popup"] button.cl-userButtonTrigger:hover {
+  background: var(--agy-tint-strong) !important;
+}

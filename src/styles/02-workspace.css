@@ -1,0 +1,177 @@
+/* ---------- Shell: one seamless chrome, unified 12px workspace card ----------
+   Sidebar, top bar and outer margins share the window chrome with no seams; the conversation
+   and secondary panel form one unified 12px canvas card below --workspace-topbar-height, framed
+   by a z-index:40 ::after hairline so composited scroll/composer overlays never clip the 1px border. */
+[data-slot="sidebar-container"] {
+  border-right-color: transparent !important;
+}
+[data-slot="sidebar-container"] > [data-slot="sidebar-inner"] {
+  background: transparent !important;
+}
+[data-slot="sidebar-inset"] {
+  margin: 0 8px 8px 0;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: stretch;
+  background: transparent !important;
+}
+[data-slot="sidebar-wrapper"][data-sidebar-state="collapsed"] > [data-slot="sidebar-inset"] {
+  margin-left: 8px;
+}
+[data-slot="sidebar-inset"] > :has(> [data-chat-column]) {
+  background: transparent !important;
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]),
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"]),
+[data-workspace-area="panel"] {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  outline: none;
+  border-radius: 0 0 var(--agy-radius-card) var(--agy-radius-card);
+  overflow: hidden;
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column])::before,
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column])::after,
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::before,
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after,
+[data-workspace-area="panel"]::before,
+[data-workspace-area="panel"]::after {
+  content: "";
+  position: absolute;
+  inset: var(--workspace-topbar-height, 52px) 0 0 0;
+  border-radius: var(--agy-radius-card);
+  pointer-events: none;
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column])::before,
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::before,
+[data-workspace-area="panel"]::before {
+  background: var(--agy-card);
+  z-index: -1;
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column])::after,
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after,
+[data-workspace-area="panel"]::after {
+  box-shadow: inset 0 0 0 1px var(--agy-line-subtle);
+  z-index: 40;
+}
+[data-chat-header],
+[data-chat-column] [data-workspace-area="conversation"],
+[data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"]) > header,
+[data-workspace-area="panel"] > header {
+  background: transparent !important;
+}
+/* The Side Chat embeds a [data-chat-column] inside the secondary panel: it is NOT a card
+   (the panel is already framed and Side Chat has no window top bar). */
+[data-side-chat-pane] [data-chat-column] {
+  background: transparent !important;
+  outline: none;
+  border-radius: 0;
+}
+[data-side-chat-pane] [data-chat-column]::before,
+[data-side-chat-pane] [data-chat-column]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Secondary panel (Browser, Terminal, Files, Diff...): shares the chrome top strip and 12px card
+   below --workspace-topbar-height. On Web & non-WCO Linux (no native caption buttons in top-right),
+   the panel tabbar aligns directly on the top chrome strip alongside the chat header. */
+[data-workspace-area="panel"] {
+  --background: var(--agy-card);
+  --toolbar-background: transparent;
+  /* Drop T3's native 1px border-l completely so it never leaves a 1px chrome crack
+     between the chat card and the panel card or cuts into the top chrome strip. */
+  border-left: 0 !important;
+}
+[data-workspace-area="panel"] [data-right-panel-tabbar] {
+  height: var(--workspace-topbar-height, 52px) !important;
+  min-height: var(--workspace-topbar-height, 52px) !important;
+  padding-inline-start: max(10px, var(--workspace-titlebar-content-left, 0px)) !important;
+  padding-inline-end: 10px !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+/* Clip opaque panel surfaces (Browser, Terminal, Diff, Files) cleanly to the 12px top corner
+   when the tabbar sits in the top chrome strip (Web & non-WCO Linux). */
+:root:not(.electron-windows):not(.wco) [data-workspace-area="panel"] [data-right-panel-tabbar] ~ *,
+:root:not(.electron-windows):not(.wco) [data-workspace-area="panel"] [data-right-panel-surface-content] {
+  border-top-right-radius: var(--agy-radius-card);
+  overflow: hidden;
+}
+:root:not(.electron-windows):not(.wco) [data-workspace-area="panel"]:not([data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]) [data-right-panel-tabbar] ~ *,
+:root:not(.electron-windows):not(.wco) [data-workspace-area="panel"]:not([data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]) [data-right-panel-surface-content] {
+  border-top-left-radius: var(--agy-radius-card);
+}
+
+/* Unified canvas: with the inline panel open (not maximized) the chat card and the panel are ONE
+   12px outer surface. Inner corners are square, and only the panel's ::after draws the single
+   straight 1px divider below --workspace-topbar-height (the chat ::after drops its right edge).
+   A maximized panel keeps the full 12px radius on all corners. */
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has(~ [data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"])) {
+  border-radius: 0 0 0 var(--agy-radius-card);
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has(~ [data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"]))::before,
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has(~ [data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"]))::after {
+  border-radius: var(--agy-radius-card) 0 0 var(--agy-radius-card);
+}
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has(~ [data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"]))::after {
+  box-shadow: inset 1px 0 0 var(--agy-line-subtle), inset 0 1px 0 var(--agy-line-subtle), inset 0 -1px 0 var(--agy-line-subtle);
+}
+[data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"]) {
+  border-radius: 0 0 var(--agy-radius-card) 0;
+}
+[data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"])::before,
+[data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"])::after {
+  border-radius: 0 var(--agy-radius-card) var(--agy-radius-card) 0;
+}
+/* Closed inline panel: no 1px ghost artifact while collapsed. */
+[data-workspace-area="panel"][data-workspace-unavailable="true"] {
+  border-left-color: transparent !important;
+  outline: none !important;
+}
+[data-workspace-area="panel"][data-workspace-unavailable="true"]::before,
+[data-workspace-area="panel"][data-workspace-unavailable="true"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Panel tabs: neutral full pills, soft muted fill, never blue. */
+[data-right-panel-tabbar] [data-active-tab] {
+  border-radius: var(--agy-radius-pill) !important;
+  padding-inline: 10px !important;
+  height: 26px !important;
+}
+[data-right-panel-tabbar] [data-active-tab="true"] {
+  background: var(--agy-tint-strong) !important;
+  color: var(--agy-fg) !important;
+  box-shadow: none !important;
+}
+[data-right-panel-tabbar] [data-active-tab]:not([data-active-tab="true"]):hover {
+  background: var(--agy-tint) !important;
+  color: var(--agy-fg) !important;
+}
+[data-right-panel-tabbar] [data-selected-tab="true"] {
+  background: var(--agy-tint-strong) !important;
+  color: var(--agy-fg) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agy-accent) 55%, transparent) !important;
+}
+[data-right-panel-tabbar] [data-active-tab] button {
+  border-radius: var(--agy-radius-pill) !important;
+}
+
+/* Open thread in the sidebar: thin outline like Antigravity's active row. */
+[data-thread-item] > *,
+[data-thread-item] [aria-current]:not([aria-current="false"]) {
+  border-radius: 10px;
+}
+[data-thread-item] [aria-current]:not([aria-current="false"]) {
+  box-shadow: inset 0 0 0 1px var(--agy-line-subtle);
+}
+
+[data-thread-panel-toggle] > button[aria-pressed="true"],
+[data-thread-panel-toggle] > button[data-popup-open],
+[data-right-panel-toggle][aria-pressed="true"] {
+  background-color: var(--agy-tint-strong) !important;
+  box-shadow: 0 0 0 1px var(--agy-line);
+}

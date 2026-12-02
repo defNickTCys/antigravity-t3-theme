@@ -84,10 +84,10 @@ Both themes define all **61 T3 Code color roles** for Dark and Light modes plus 
   - **Unified Chrome & Workspace Canvas (Web, Windows, Linux, macOS):** merges the top bar into window chrome, frames a unified 12px conversation + right-panel card below `--workspace-topbar-height` with a crisp `z-index: 40` 1px hairline and single straight inline divider, and supports `@media (forced-colors: active)`.
   - **Windows Fluent (`.electron-windows`) & Linux/macOS WCO (`.electron.wco`):** nests right-panel tabs cleanly inside the top of the panel card (`40px`) so tabs never collide with OS window caption controls, while preserving the 6px right resize gutter on Windows.
   - **Web & Native Linux (non-`.wco`):** aligns the right-panel tabbar directly on the top chrome strip alongside the sidebar and chat header while respecting maximized-panel sidebar clearance (`--workspace-titlebar-content-left`).
-- **Primitive-First UI Styling (`src/styles/base.css`):** styles T3 Code's `data-slot` primitives globally (buttons, inputs, combobox/modal search pills, dialogs, sheets, popovers, menus, selects, toasts, keycaps, user bubbles, markdown tables/code blocks/blockquotes, dynamic composer scrollbar masking, and transparent fullscreen media lightboxes).
+- **Modular UI Styling (`src/styles/`):** styles T3 Code's `data-slot` primitives globally (buttons, inputs, combobox/modal search pills, dialogs, sheets, popovers, menus, selects, toasts, keycaps, user bubbles, markdown tables/code blocks/blockquotes, dynamic composer scrollbar masking, and transparent fullscreen media lightboxes).
 - **Respects T3 Code CSS-Only Boundaries:**
   - Never overrides your configured `font-family` globally (only aligning the todo-card `<pre>` to your configured `--font-sans`).
-  - Zero external `@import`, `image-set()`, `src()`, or network `url()` references (~84 KB / 100 KB CSS limit).
+  - Zero external `@import`, `image-set()`, `src()`, or network `url()` references (~86.5 KB / 100 KB CSS limit).
   - Respects T3 Code's contrast slider (`--contrast-*`) and `blue-orange` diff color scheme.
 
 ---
@@ -125,17 +125,24 @@ No external Python dependencies are required (Python 3.10+ stdlib only):
 # Validate palettes, CSS safety rules, and WCAG 2.x contrast strictly (writes nothing)
 python -I -X utf8 scripts/build.py --check --strict
 
+# Run the standard-library regression tests
+python -I -X utf8 -m unittest discover -s tests -v
+
 # Build dist/ outputs and fail on any contrast warning
 python -I -X utf8 scripts/build.py --strict
 
-# Atomically publish local environment theme into ~/.t3/userdata/themes/
-python -I -X utf8 scripts/publish_local.py --theme antigravity --set
+# Atomically publish local environment themes into ~/.t3/userdata/themes/
+python -I -X utf8 scripts/publish_local.py --theme antigravity
+python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast
 
 # Optional: regenerate src/styles/icons.css from Google Material Symbols (Iconify API)
 python -I -X utf8 scripts/generate_icons.py
 ```
 
-Build outputs:
+See the [contributor workflow and visual checklist](CONTRIBUTING.md).
+
+### Build outputs
+
 - `dist/<id>.t3-theme.json` — importable ThemeFile (includes `syntax`)
 - `dist/env/<id>.json` — environment theme mirror (no `syntax`)
 - `dist/contrast-report.md` — WCAG 2.x palette & composited focus-indicator report
@@ -144,15 +151,18 @@ Build outputs:
 
 ```text
 assets/                   Dark & Light SVG theme previews
+CONTRIBUTING.md           Local development and visual verification
+docs/architecture.md      CSS module order, ownership rules, and artifact contract
 docs/                     Token research, T3 Code CSS hooks reference, and ADRs
 LICENSES/                 Bundled third-party license texts (Apache-2.0)
 src/palettes/*.json       Theme specs (61 color roles × Dark/Light + syntax)
-src/styles/               CSS modules concatenated in order: base, icons, windows, linux
+src/styles/               Ordered CSS modules, generated icons, platform overrides, accessibility
 scripts/build.py          Validator, CSS comment stripper, contrast reporter, and builder
 scripts/generate_icons.py Material Symbols (weight 400) SVG data-URI mask generator
 scripts/publish_local.py  Atomic installer to ~/.t3/userdata/themes
 scripts/install_fonts.*   Optional Google Sans Flex & Google Sans Code installers (SHA-256 verified)
 scripts/capture_t3_window.ps1, crop_png.ps1   Windows screenshot capture helpers
+tests/                    Standard-library build and publisher regression tests
 dist/                     Pre-built theme bundles and WCAG contrast report
 ```
 

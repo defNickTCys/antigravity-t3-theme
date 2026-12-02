@@ -1,7 +1,7 @@
 /* Antigravity for T3 Code - Windows Electron (Fluent) integration.
    Scoped strictly to :root.electron-windows (classes put on <html> by T3's desktop shell;
    there is no data-* equivalent). The unified chrome top strip and 12px workspace cards live
-   in base.css; Windows only moves the right-panel tabbar inside the top of the panel card
+   in 02-workspace.css; Windows only moves the right-panel tabbar inside the top of the panel card
    (below --workspace-topbar-height) so tabs never share a row with Windows' caption buttons.
    The 6px right resize gutter (--desktop-window-right-resize-inset on #root) is untouched. */
 :root.electron-windows [data-workspace-area="panel"] {

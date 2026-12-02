@@ -1,0 +1,211 @@
+/* ---------- Chat: user bubble, markdown, code ---------- */
+[data-user-message-bubble] {
+  background: var(--agy-inner) !important;
+  border: 1px solid var(--agy-line);
+  border-radius: 18px;
+  box-shadow: var(--agy-depth-card);
+}
+:root:not(.dark) [data-user-message-bubble] {
+  background: var(--message-surface, var(--agy-tint)) !important;
+  border-color: var(--agy-line-subtle);
+}
+[data-slot="context-chip"] {
+  border-radius: 10px;
+  border-color: var(--agy-line);
+}
+
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3,
+.chat-markdown h4,
+.chat-markdown h5,
+.chat-markdown h6 {
+  color: var(--agy-fg);
+}
+.chat-markdown blockquote {
+  border-left: 3px solid var(--agy-line-strong);
+  padding-left: 16px;
+  color: color-mix(in srgb, var(--agy-fg) 86%, transparent);
+  background: transparent;
+}
+.chat-markdown :not(pre) > code {
+  box-shadow: none;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--agy-accent) 16%, transparent);
+}
+:root.dark .chat-markdown :not(pre) > code {
+  background: color-mix(in srgb, var(--agy-accent) 12%, var(--agy-inner));
+  color: color-mix(in srgb, var(--agy-accent) 28%, var(--agy-fg));
+}
+:root:not(.dark) .chat-markdown :not(pre) > code {
+  background: color-mix(in srgb, var(--agy-accent) 8%, var(--agy-tint));
+  border-color: color-mix(in srgb, var(--agy-accent) 14%, transparent);
+  color: var(--app-theme-code-foreground, inherit);
+}
+.chat-markdown table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--agy-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.chat-markdown th,
+.chat-markdown td {
+  border: 0;
+  border-bottom: 1px solid var(--agy-line-subtle);
+  border-right: 1px solid var(--agy-line-subtle);
+}
+.chat-markdown th:last-child,
+.chat-markdown td:last-child {
+  border-right: 0;
+}
+.chat-markdown tbody tr:last-child td {
+  border-bottom: 0;
+}
+.chat-markdown th {
+  background: var(--agy-inner);
+  border-bottom-color: var(--agy-line);
+  font-weight: 500;
+}
+:root:not(.dark) .chat-markdown th {
+  background: var(--agy-tint);
+}
+.chat-markdown td {
+  background: var(--agy-card);
+}
+.chat-markdown hr {
+  border-color: var(--agy-line);
+}
+.chat-markdown a:not(.chat-markdown-file-link):not(:has([data-slot="context-chip-label"])) {
+  color: var(--app-theme-update-foreground, var(--agy-focus));
+  text-decoration-color: color-mix(in srgb, var(--app-theme-update-foreground, var(--agy-focus)) 45%, transparent);
+  text-underline-offset: 2px;
+}
+.chat-markdown a:not(.chat-markdown-file-link):not(:has([data-slot="context-chip-label"])):hover {
+  text-decoration-color: currentColor;
+}
+
+.chat-markdown-codeblock {
+  background: var(--agy-code) !important;
+  border-color: var(--agy-line) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--agy-depth-card);
+  overflow: hidden;
+}
+.chat-markdown-codeblock-header {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--agy-line);
+}
+
+/* Markdown artifact cards, plan / render frames, todo lists, approvals. */
+[data-chat-markdown-artifact-template] {
+  border-radius: 12px;
+  border-color: var(--agy-line);
+  background: var(--agy-inner);
+  box-shadow: var(--agy-depth-card);
+}
+:root:not(.dark) [data-chat-markdown-artifact-template],
+:root:not(.dark) [data-subagent-group] {
+  background: var(--agy-tint);
+}
+[data-timeline-row-kind="proposed-plan"] [data-chat-markdown-artifact-template],
+[data-timeline-row-kind="html-render"] iframe,
+[data-timeline-row-kind="mcp-app"] iframe {
+  border-radius: 14px;
+}
+[data-v2-item-type="todo_list"] > div[id]:not(:empty) {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--agy-line);
+  border-radius: 12px;
+  background: var(--agy-card);
+}
+[data-v2-item-type="todo_list"] > div[id]:not(:empty) pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-sans, inherit) !important;
+  font-size: 13px;
+  line-height: 1.95;
+  letter-spacing: 0.005em;
+  color: color-mix(in srgb, var(--agy-fg) 80%, transparent) !important;
+}
+/* Antigravity-smooth working/thinking animations: replace T3's stepped 30fps shimmer
+   with a silky linear sweep and add a subtle breathing glow on active work icons. */
+@keyframes agy-icon-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-tool-shine {
+    animation-timing-function: linear !important;
+    animation-duration: 2.4s !important;
+  }
+  :is([data-work-entry-id], [data-timeline-row-kind="work"]):has(.live-tool-shine) svg.lucide {
+    animation: agy-icon-breathe 2s ease-in-out infinite;
+    color: var(--agy-fg) !important;
+  }
+}
+[data-v2-item-type="command_execution"] > div[id]:not(:empty) pre,
+[data-v2-item-type="dynamic_tool"] > div[id]:not(:empty) pre,
+[data-v2-item-type="file_change"] > div[id]:not(:empty) pre {
+  border: 1px solid var(--agy-line-subtle);
+  border-radius: 12px;
+  background: var(--agy-code);
+  padding: 10px 12px;
+}
+/* Intermediate turn artifacts stay calm and muted: only the final answer is bright. */
+[data-work-entry-id] .text-secondary-label,
+[data-timeline-row-kind="work"] .text-secondary-label {
+  color: color-mix(in srgb, var(--agy-fg) 64%, transparent) !important;
+}
+[data-work-entry-id]:hover .text-secondary-label {
+  color: var(--agy-fg) !important;
+}
+[data-work-entry-id] svg {
+  color: color-mix(in srgb, var(--agy-fg) 56%, transparent);
+}
+[data-v2-item-type="reasoning"] > div[id],
+[data-v2-item-type="reasoning"] > div[id] * {
+  color: color-mix(in srgb, var(--agy-fg) 62%, transparent) !important;
+  font-weight: 400 !important;
+}
+[data-work-entry-id] > [role="button"],
+[data-work-entry-id][role="button"] {
+  border-radius: var(--agy-radius-row) !important;
+}
+[data-work-entry-id] > [role="button"]:hover,
+[data-work-entry-id][role="button"]:hover {
+  background: var(--agy-tint) !important;
+}
+[data-timeline-row-kind="work"] img {
+  border-radius: 10px;
+  border: 1px solid var(--agy-line);
+}
+[data-v2-item-type="approval_request"] {
+  border-radius: 14px;
+  border-color: var(--agy-line);
+}
+
+/* Sub-agent group cards. */
+[data-subagent-group] {
+  border-radius: 14px;
+  border-color: var(--agy-line);
+  background: var(--agy-inner);
+}
+
+/* Work / tool rows: colour and border accents only. */
+[data-timeline-row-kind="work"] {
+  color: color-mix(in srgb, var(--agy-fg) 72%, transparent);
+  border-color: var(--agy-line);
+}
+
+.chat-markdown ::selection {
+  background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
+}

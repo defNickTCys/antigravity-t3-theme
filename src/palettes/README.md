@@ -12,8 +12,8 @@ One JSON per theme: `src/palettes/<id>.json` (file name must equal `id`). Files 
   "colors":   { "...all 61 roles (base appearance)..." },
   "variants": { "light": { "...all 61 roles..." } },
   "syntax":   { "dark": { "keyword": { "color": "#..." } }, "light": {} },
-  "css_modules": ["base", "icons", "windows", "linux"]
+  "css_modules": ["00-tokens", "05-controls"]
 }
 ```
 
-Required roles are listed in `THEME_COLOR_ROLES` in `scripts/build.py`. `variants` holds the *other* appearance only. Contrast is checked against `codeBackground`/`canvas` etc. and reported in `dist/contrast-report.md`.
+Required roles are listed in `THEME_COLOR_ROLES` in `scripts/build.py`. `variants` holds the *other* appearance only. The optional `css_modules` list overrides the [default manifest](../../docs/architecture.md#css-module-order). Both bundled palettes inherit the default. The build writes UI, syntax and composited focus contrast to `dist/contrast-report.md`.
