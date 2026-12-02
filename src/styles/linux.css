@@ -1,0 +1,21 @@
+/* Antigravity for T3 Code - Linux / non-Windows Electron (WCO) integration.
+   Scoped strictly to :root.electron.wco:not(.electron-windows).
+   - When Window Controls Overlay (.wco) is active (frameless CSD / macOS / Wayland WCO),
+     the right-panel tabbar moves inside the top of the panel card (below
+     --workspace-topbar-height) so tabs never collide with window overlay controls.
+   - When native OS window decorations are used (no .wco), base.css's unified chrome top
+     strip places the panel tabbar cleanly alongside the chat header with zero extra offset. */
+:root.electron.wco:not(.electron-windows) [data-workspace-area="panel"] {
+  padding-top: var(--workspace-topbar-height, 52px);
+  box-sizing: border-box;
+}
+:root.electron.wco:not(.electron-windows) [data-workspace-area="panel"] [data-right-panel-tabbar] {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding-inline: 10px !important;
+  border-bottom: 1px solid var(--agy-line-subtle) !important;
+  -webkit-app-region: no-drag !important;
+}
+:root.electron.wco:not(.electron-windows) [data-workspace-area="panel"] [data-right-panel-tabbar] > span[aria-hidden="true"]:not(.fixed) {
+  display: none !important;
+}

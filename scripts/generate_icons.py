@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Generate src/styles/icons.css from Google Material Symbols (weight 400, Apache-2.0).
+
+Fetches official Material Symbols (regular weight 400) SVG paths via the Iconify API
+and emits a deterministic, self-contained CSS module using local
+`url("data:image/svg+xml,...")` masks + `background-color: currentColor`.
+
+- Works automatically in Dark, Light, High Contrast, hover, active, and T3's contrast slider.
+- Includes a `@media (forced-colors: active)` fallback restoring native Lucide strokes.
+- Never touches provider logos or animated spinners (`loader-circle`, `circle-dot-dashed`).
+
+Usage:
+  python -I -X utf8 scripts/generate_icons.py
+"""
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_CSS = ROOT / "src" / "styles" / "icons.css"
+
+# Exact T3 Code Lucide class -> Google Material Symbols (regular weight 400, Apache-2.0) glyph name.
+# Verified against T3 Code's bundled core UI icons.
+LUCIDE_TO_MATERIAL: dict[str, str] = {
+    # Navigation & chrome
+    "panel-left": "dock-to-left-outline",
+    "panel-left-close": "left-panel-close-outline-rounded",
+    "panel-right": "dock-to-right-outline",
+    "arrow-left": "arrow-back-rounded",
+    "arrow-right": "arrow-forward-rounded",
+    "arrow-up": "arrow-upward-rounded",
+    "arrow-down": "arrow-downward-rounded",
+    "chevron-down": "keyboard-arrow-down-rounded",
+    "chevron-up": "keyboard-arrow-up-rounded",
+    "chevron-left": "keyboard-arrow-left-rounded",
+    "chevron-right": "keyboard-arrow-right-rounded",
+    # Sidebar & thread actions
+    "search": "search-rounded",
+    "folder-closed": "folder-outline-rounded",
+    "folder": "folder-outline-rounded",
+    "square-pen": "edit-square-outline-rounded",
+    "settings": "settings-outline-rounded",
+    "chart-no-axes-column": "bar-chart-rounded",
+    "rotate-ccw": "refresh-rounded",
+    "refresh-cw": "refresh-rounded",
+    "pin": "keep-outline-rounded",
+    "pin-off": "keep-off-outline-rounded",
+    "archive": "archive-outline-rounded",
+    # Header, panel tabs & popovers
+    "square-menu": "article-outline-rounded",
+    "message-square-plus": "add-comment-outline-rounded",
+    "ellipsis-vertical": "more-vert",
+    "ellipsis": "more-horiz",
+    "maximize-2": "open-in-full-rounded",
+    "minimize-2": "close-fullscreen-rounded",
+    "plus": "add",
+    "x": "close",
+    "check": "check",
+    "circle-check": "check-circle-outline-rounded",
+    "trash-2": "delete-outline-rounded",
+    "copy": "content-copy-outline-rounded",
+    "clipboard-copy": "content-copy-outline-rounded",
+    # Composer & media
+    "paperclip": "attach-file-rounded",
+    "mic": "mic-outline-rounded",
+    "send": "send-rounded",
+    "reply": "reply-rounded",
+    # Right panel surfaces & work timeline
+    "square-terminal": "terminal-rounded",
+    "globe": "language",
+    "files": "folder-copy-outline-rounded",
+    "file-text": "description-outline-rounded",
+    "file-diff": "difference-outline-rounded",
+    "link": "link-rounded",
+    "smartphone": "smartphone-outline",
+    "brain": "auto-awesome-outline-rounded",
+    "wrench": "build-outline-rounded",
+    "list-todo": "checklist-rounded",
+    "list-checks": "checklist-rounded",
+    "shield": "shield-outline-rounded",
+    "code": "code-rounded",
+    "palette": "palette-outline",
+    "sun": "light-mode-outline-rounded",
+    "moon": "dark-mode-outline-rounded",
+    "sliders-horizontal": "tune-rounded",
+}
+
+# Context-specific overrides where Antigravity intentionally uses a different glyph
+# than T3's Lucide choice (e.g., "+" for composer attach, "↓" for scroll-to-bottom).
+CONTEXT_OVERRIDES: list[tuple[str, str, str]] = [
+    ('[data-slot="composer-shell"] svg.lucide.lucide-paperclip', "add", "Composer attach '+'"),
+    ("[data-scroll-to-end] svg.lucide", "arrow-downward-rounded", "Scroll-to-bottom '↓'"),
+]
+
+
+def fetch_material_symbols(names: list[str]) -> dict[str, str]:
+    unique = sorted(set(names))
+    url = "https://api.iconify.design/material-symbols.json?icons=" + ",".join(unique)
+    req = urllib.request.Request(url, headers={"User-Agent": "antigravity-t3-theme/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    icons = payload.get("icons", {})
+    missing = [n for n in unique if n not in icons]
+    if missing:
+        raise RuntimeError(f"Missing Material Symbols icons: {', '.join(missing)}")
+    return {k: v["body"] for k, v in icons.items()}
+
+
+def svg_data_uri(body: str) -> str:
+    # Use single quotes + opaque black (#000) for compact, deterministic CSS mask data URIs.
+    cleaned = body.replace('fill="currentColor"', "fill='#000'").replace('"', "'")
+    svg = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>{cleaned}</svg>"
+    encoded = (
+        svg.replace("%", "%25")
+        .replace("#", "%23")
+        .replace("<", "%3C")
+        .replace(">", "%3E")
+    )
+    return f'url("data:image/svg+xml,{encoded}")'
+
+
+def main() -> int:
+    needed = list(LUCIDE_TO_MATERIAL.values()) + [m for _, m, _ in CONTEXT_OVERRIDES]
+    bodies = fetch_material_symbols(needed)
+
+    # Group Lucide classes that share the same Material glyph to save bytes.
+    by_material: dict[str, list[str]] = {}
+    for lucide_name, mat_name in LUCIDE_TO_MATERIAL.items():
+        by_material.setdefault(mat_name, []).append(lucide_name)
+
+    lucide_is = "svg.lucide:is(" + ",".join(f".lucide-{n}" for n in sorted(LUCIDE_TO_MATERIAL)) + ")"
+    ctx_sels = [sel for sel, _, _ in CONTEXT_OVERRIDES]
+    base_sel = ",\n".join([lucide_is, *ctx_sels])
+    child_sel = ",\n".join([f"{lucide_is} > *", *(f"{s} > *" for s in ctx_sels)])
+
+    lines: list[str] = [
+        "/* Antigravity for T3 Code - Material Symbols Core Pack (weight 400, Apache-2.0).",
+        "   Generated by scripts/generate_icons.py from Google Material Symbols.",
+        "   Uses local data:image/svg+xml masks + currentColor (Dark/Light/HC/contrast safe).",
+        "   See THIRD_PARTY_NOTICES.md for Google Material Symbols Apache-2.0 attribution. */",
+        "",
+        "/* Shared mask base: hide native Lucide child primitives and paint via currentColor. */",
+        f"{child_sel} {{",
+        "  display: none !important;",
+        "}",
+        f"{base_sel} {{",
+        "  background-color: currentColor;",
+        "  -webkit-mask-image: var(--agy-icon);",
+        "  mask-image: var(--agy-icon);",
+        "  -webkit-mask-position: center;",
+        "  mask-position: center;",
+        "  -webkit-mask-repeat: no-repeat;",
+        "  mask-repeat: no-repeat;",
+        "  -webkit-mask-size: contain;",
+        "  mask-size: contain;",
+        "}",
+        "",
+        "/* Glyph masks (grouped when multiple Lucide icons share a Material Symbol). */",
+    ]
+
+    for mat_name in sorted(by_material):
+        names = sorted(by_material[mat_name])
+        sel = f"svg.lucide.lucide-{names[0]}" if len(names) == 1 else "svg.lucide:is(" + ",".join(f".lucide-{n}" for n in names) + ")"
+        uri = svg_data_uri(bodies[mat_name])
+        lines.append(f"{sel} {{ --agy-icon: {uri}; }}")
+
+    lines.append("")
+    lines.append("/* Context-specific Antigravity icon mappings. */")
+    for sel, mat_name, comment in CONTEXT_OVERRIDES:
+        uri = svg_data_uri(bodies[mat_name])
+        lines.append(f"/* {comment} */")
+        lines.append(f"{sel} {{ --agy-icon: {uri}; }}")
+
+    lines.extend([
+        "",
+        "/* Windows High Contrast / forced-colors fallback: Chromium drops mask backgrounds,",
+        "   so restore native Lucide SVG strokes using CanvasText. */",
+        "@media (forced-colors: active) {",
+        f"  {base_sel} {{",
+        "    background-color: transparent !important;",
+        "    -webkit-mask: none !important;",
+        "    mask: none !important;",
+        "  }",
+        f"  {child_sel} {{",
+        "    display: initial !important;",
+        "  }",
+        "}",
+        "",
+    ])
+
+    content = "\n".join(lines)
+    OUT_CSS.write_text(content, encoding="utf-8")
+    print(f"wrote {OUT_CSS.relative_to(ROOT)} ({len(LUCIDE_TO_MATERIAL)} lucide icons + {len(CONTEXT_OVERRIDES)} context overrides, {len(content)} chars)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
