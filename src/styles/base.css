@@ -366,20 +366,17 @@
   display: none !important;
 }
 [data-chat-column]:has(.messages-timeline-scroll) [data-chat-composer-overlay="true"] {
+  /* Dynamically mask the full width (including the scrollbar gutter) right at the live top edge
+     of the composer so the scrollbar never extends alongside an expanded composer. */
   background-image: linear-gradient(
     to bottom,
-    transparent 0%,
-    color-mix(in srgb, var(--agy-card) 88%, transparent) 16%,
-    var(--agy-card) 38%
+    transparent 0px,
+    var(--agy-card) 8px,
+    var(--agy-card) 100%
   );
+  background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: left bottom;
-}
-@supports selector(::-webkit-scrollbar) {
-  [data-chat-column]:has(.messages-timeline-scroll) [data-chat-composer-overlay="true"] {
-    /* Keep the custom scrollbar gutter unmasked so the thumb never fades behind the composer. */
-    background-size: calc(100% - var(--agy-scrollbar-width)) 100%;
-  }
 }
 [data-slot="composer-shell"] {
   display: flex;
@@ -1163,13 +1160,14 @@
   padding-inline-start: 34px !important;
 }
 /* Search headers inside popovers / comboboxes / selects: never paint a second blue bottom line
-   below an already-focused pill search input (matches intermediate wrapper divs too). */
+   below an already-focused pill search input, while leaving the pill wrapper's own 360deg focus
+   border intact. */
 :root :is(
   [data-slot="popover-popup"],
   [data-slot="combobox-popup"],
   [data-slot="select-popup"],
   [data-slot="command-dialog-popup"]
-) div:not([data-slot="input-group"]):not([data-slot="input"]):not([data-slot="input-control"]):has(input) {
+) div.border-b:not([data-slot="input-group"]):not([data-slot="input"]):not([data-slot="input-control"]):not(:has(> svg)):not(:has(> [data-slot="combobox-start-addon"])):not(:has(> [data-slot="autocomplete-start-addon"])):has(input) {
   border-bottom-color: var(--agy-line-subtle) !important;
 }
 :root [data-model-picker-effort] {
