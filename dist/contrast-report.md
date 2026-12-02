@@ -33,8 +33,11 @@ Informative WCAG 2.x ratios. Colors are never modified automatically.
 | Terminal text | `#d4d4d4` | `#0c0c0f` | 13.18 | 4.5 | OK |
 | Border on canvas (non-text) | `#666872` | `#050507` | 3.67 | 1.0 | OK |
 | Focus ring on canvas (non-text) | `#4daafc` | `#050507` | 8.21 | 3.0 | OK |
-| Focus ring @88% on canvas (non-text) | `#4daafc @88%` | `#050507` | 6.48 | 3.0 | OK |
-| Focus ring @88% on surface (non-text) | `#4daafc @88%` | `#101014` | 6.14 | 3.0 | OK |
+| Focus ring on canvas | `72% focus + 28% text` | `#050507` | 10.37 | 3.0 | OK |
+| Focus ring on surface | `72% focus + 28% text` | `#101014` | 9.67 | 3.0 | OK |
+| Focus ring on surfaceOverlay | `72% focus + 28% text` | `#222229` | 8.05 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 6% text | `72% focus + 28% text` | `#222229` | 6.80 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 11% text | `72% focus + 28% text` | `#222229` | 5.82 | 3.0 | OK |
 
 ### Dark - syntax on codeBackground
 
@@ -143,8 +146,11 @@ Informative WCAG 2.x ratios. Colors are never modified automatically.
 | Terminal text | `#1f1f1f` | `#fafafa` | 15.79 | 4.5 | OK |
 | Border on canvas (non-text) | `#767682` | `#ffffff` | 4.48 | 1.0 | OK |
 | Focus ring on canvas (non-text) | `#005fb8` | `#ffffff` | 6.31 | 3.0 | OK |
-| Focus ring @88% on canvas (non-text) | `#005fb8 @88%` | `#ffffff` | 4.95 | 3.0 | OK |
-| Focus ring @88% on surface (non-text) | `#005fb8 @88%` | `#fafafa` | 4.79 | 3.0 | OK |
+| Focus ring on canvas | `focus` | `#ffffff` | 6.31 | 3.0 | OK |
+| Focus ring on surface | `focus` | `#fafafa` | 6.04 | 3.0 | OK |
+| Focus ring on surfaceOverlay | `focus` | `#f2f2f5` | 5.65 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 5% text | `focus` | `#f2f2f5` | 5.08 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 9% text | `focus` | `#f2f2f5` | 4.66 | 3.0 | OK |
 
 ### Light - syntax on codeBackground
 
@@ -255,8 +261,11 @@ Informative WCAG 2.x ratios. Colors are never modified automatically.
 | Terminal text | `#d4d5db` | `#050507` | 13.91 | 4.5 | OK |
 | Border on canvas (non-text) | `#1b1b22` | `#050507` | 1.19 | 1.0 | OK |
 | Focus ring on canvas (non-text) | `#2f71e3` | `#050507` | 4.45 | 3.0 | OK |
-| Focus ring @88% on canvas (non-text) | `#2f71e3 @88%` | `#050507` | 3.65 | 3.0 | OK |
-| Focus ring @88% on surface (non-text) | `#2f71e3 @88%` | `#0b0b0e` | 3.56 | 3.0 | OK |
+| Focus ring on canvas | `72% focus + 28% text` | `#050507` | 7.12 | 3.0 | OK |
+| Focus ring on surface | `72% focus + 28% text` | `#0b0b0e` | 6.87 | 3.0 | OK |
+| Focus ring on surfaceOverlay | `72% focus + 28% text` | `#1a1920` | 6.10 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 6% text | `72% focus + 28% text` | `#1a1920` | 5.19 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 11% text | `72% focus + 28% text` | `#1a1920` | 4.42 | 3.0 | OK |
 
 ### Dark - syntax on codeBackground
 
@@ -365,8 +374,11 @@ Informative WCAG 2.x ratios. Colors are never modified automatically.
 | Terminal text | `#27272a` | `#ffffff` | 14.89 | 4.5 | OK |
 | Border on canvas (non-text) | `#e4e4e8` | `#ffffff` | 1.27 | 1.0 | OK |
 | Focus ring on canvas (non-text) | `#2f75c3` | `#ffffff` | 4.72 | 3.0 | OK |
-| Focus ring @88% on canvas (non-text) | `#2f75c3 @88%` | `#ffffff` | 3.81 | 3.0 | OK |
-| Focus ring @88% on surface (non-text) | `#2f75c3 @88%` | `#f8f8f9` | 3.63 | 3.0 | OK |
+| Focus ring on canvas | `focus` | `#ffffff` | 4.72 | 3.0 | OK |
+| Focus ring on surface | `focus` | `#f8f8f9` | 4.44 | 3.0 | OK |
+| Focus ring on surfaceOverlay | `focus` | `#ffffff` | 4.72 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 5% text | `focus` | `#ffffff` | 4.24 | 3.0 | OK |
+| Focus ring on surfaceOverlay + 9% text | `focus` | `#ffffff` | 3.88 | 3.0 | OK |
 
 ### Light - syntax on codeBackground
 

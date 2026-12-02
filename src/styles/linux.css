@@ -3,7 +3,7 @@
    - When Window Controls Overlay (.wco) is active (frameless CSD / macOS / Wayland WCO),
      the right-panel tabbar moves inside the top of the panel card (below
      --workspace-topbar-height) so tabs never collide with window overlay controls.
-   - When native OS window decorations are used (no .wco), base.css's unified chrome top
+   - When native OS window decorations are used (no .wco), 02-workspace.css's unified chrome top
      strip places the panel tabbar cleanly alongside the chat header with zero extra offset. */
 :root.electron.wco:not(.electron-windows) [data-workspace-area="panel"] {
   padding-top: var(--workspace-topbar-height, 52px);

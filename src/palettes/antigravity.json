@@ -583,11 +583,5 @@
         "font_style": "italic"
       }
     }
-  },
-  "css_modules": [
-    "base",
-    "icons",
-    "windows",
-    "linux"
-  ]
+  }
 }

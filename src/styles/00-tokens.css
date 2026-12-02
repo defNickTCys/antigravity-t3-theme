@@ -1,0 +1,76 @@
+/* ---------- Design tokens (derived, never hardcoded hexes) ---------- */
+:root {
+  /* Antigravity has zero surface grain/noise. */
+  --surface-grain: none;
+
+  --agy-fg: var(--contrast-foreground, var(--foreground, currentColor));
+  --agy-chrome: var(--app-theme-chrome, var(--background));
+  --agy-card: var(--app-theme-canvas, var(--background));
+  --agy-inner: var(--app-theme-surface-raised, var(--card, var(--agy-card)));
+  --agy-overlay: var(--app-theme-surface-overlay, var(--popover, var(--agy-inner)));
+  --agy-code: var(--app-theme-code-background, var(--agy-inner));
+  --agy-accent: var(--app-theme-accent, var(--primary));
+  --agy-focus: var(--app-theme-focus, var(--agy-accent));
+
+  /* Derived from palette border/input tokens (so High Contrast delivers true HC borders)
+     with Antigravity's native interaction scale (Dark 6%/11%, Light 5%/9%). */
+  --agy-line: var(--app-theme-border, color-mix(in srgb, var(--agy-fg) 8%, transparent));
+  --agy-line-subtle: color-mix(in srgb, var(--agy-line) 82%, transparent);
+  --agy-line-strong: var(--app-theme-input, color-mix(in srgb, var(--agy-fg) 13%, transparent));
+  --agy-tint: color-mix(in srgb, var(--agy-fg) 6%, transparent);
+  --agy-tint-strong: color-mix(in srgb, var(--agy-fg) 11%, transparent);
+  --agy-focus-ring: color-mix(in srgb, var(--agy-focus) 72%, var(--agy-fg));
+
+  --agy-radius-row: 8px;
+  --agy-radius-card: 12px;
+  --agy-radius-dialog: 16px;
+  --agy-radius-composer: 20px;
+  --agy-radius-pill: 9999px;
+
+  /* Only paint properties transition. Accessibility overrides this list with none. */
+  --agy-control-transition: color 120ms ease, background-color 120ms ease,
+    border-color 120ms ease, box-shadow 120ms ease;
+  --agy-shadow-ink: black;
+
+  /* Antigravity tactile depth: subtle 1px top specular rim + soft ambient elevation. */
+  --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 5.5%, transparent);
+  --agy-shadow-sm: 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 24%, transparent);
+  --agy-depth-card: var(--agy-rim-top), 0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 32%, transparent);
+  --agy-shadow-composer: 0 4px 18px -4px color-mix(in srgb, var(--agy-shadow-ink) 48%, transparent),
+    0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 28%, transparent);
+  --agy-shadow-pop: var(--agy-rim-top),
+    0 10px 28px -6px color-mix(in srgb, var(--agy-shadow-ink) 46%, transparent),
+    0 2px 6px color-mix(in srgb, var(--agy-shadow-ink) 26%, transparent);
+  --agy-shadow-dialog: var(--agy-rim-top),
+    0 24px 64px -16px color-mix(in srgb, var(--agy-shadow-ink) 58%, transparent),
+    0 4px 12px color-mix(in srgb, var(--agy-shadow-ink) 30%, transparent);
+
+  --agy-scrollbar-width: 10px;
+  --agy-scroll-thumb: color-mix(in srgb, var(--agy-fg) 18%, transparent);
+  --agy-scroll-thumb-hover: color-mix(in srgb, var(--agy-fg) 32%, transparent);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme-id="antigravity-high-contrast"] {
+  --agy-scroll-thumb: color-mix(in srgb, var(--agy-fg) 50%, transparent);
+  --agy-scroll-thumb-hover: color-mix(in srgb, var(--agy-fg) 72%, transparent);
+}
+/* Light Mode: exact Antigravity Light interaction scale (5%/9%) + whisper-soft shadows. */
+:root:not(.dark) {
+  --agy-shadow-ink: var(--agy-fg);
+  --agy-focus-ring: var(--agy-focus);
+  --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 85%, transparent);
+  --agy-tint: color-mix(in srgb, var(--agy-fg) 5%, transparent);
+  --agy-tint-strong: color-mix(in srgb, var(--agy-fg) 9%, transparent);
+  --agy-shadow-sm: 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 5%, transparent);
+  --agy-depth-card: var(--agy-rim-top), 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 6%, transparent);
+  --agy-shadow-composer: 0 3px 14px -4px color-mix(in srgb, var(--agy-shadow-ink) 10%, transparent),
+    0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 5%, transparent);
+  --agy-shadow-pop: var(--agy-rim-top),
+    0 10px 28px -6px color-mix(in srgb, var(--agy-shadow-ink) 12%, transparent),
+    0 2px 6px color-mix(in srgb, var(--agy-shadow-ink) 6%, transparent);
+  --agy-shadow-dialog: var(--agy-rim-top),
+    0 20px 56px -16px color-mix(in srgb, var(--agy-shadow-ink) 18%, transparent),
+    0 4px 12px color-mix(in srgb, var(--agy-shadow-ink) 7%, transparent);
+}

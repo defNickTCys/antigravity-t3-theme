@@ -19,7 +19,7 @@ Palette spec (src/palettes/<id>.json):
     "colors":   { <61 roles> },                          # base appearance
     "variants": { "light": { <61 roles> } },             # the other appearance
     "syntax":   { "dark": {...}, "light": {...} },       # optional
-    "css_modules": ["base", "icons", "windows", "linux"] # optional, default shown
+    "css_modules": ["00-tokens", "05-controls"]         # optional override
   }
 Files whose name starts with "_" are ignored.
 """
@@ -35,8 +35,14 @@ ROOT = Path(__file__).resolve().parent.parent
 PALETTES = ROOT / "src" / "palettes"
 STYLES = ROOT / "src" / "styles"
 DIST = ROOT / "dist"
-DEFAULT_MODULES = ["base", "icons", "windows", "linux"]
+DEFAULT_CSS_MODULES = (
+    "00-tokens", "01-diff-colors", "02-workspace", "03-composer", "04-chat",
+    "05-controls", "06-overlays", "07-settings", "08-chrome-details",
+    "icons", "windows", "linux", "09-accessibility",
+)
 MAX_CSS = 100_000
+SAFE_NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
+RESERVED_THEME_IDS = {"system", "light", "dark"}
 
 # THEME_COLOR_ROLES (t3docs/themePalette.ts), 61 roles.
 THEME_COLOR_ROLES = [
@@ -89,26 +95,48 @@ UI_PAIRS = [
     ("focus", "canvas", "Focus ring on canvas (non-text)", 3.0),
 ]
 SYNTAX_MIN = 4.5
+FOCUS_MIN = 3.0
 
 HEX_RE = re.compile(r"^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
-CSS_BAD = [
-    (re.compile(r"@import", re.I), "@import is not allowed"),
-    (re.compile(r"image-set\(", re.I), "image-set() is not allowed"),
-    (re.compile(r"\bsrc\(", re.I), "src() is not allowed"),
-    (re.compile(r"url\((?![ \t\n\f\r]*[\"']?(?:data:|#))", re.I),
-     "url() only allowed with data: or #id"),
-]
+CSS_STRING = r""""(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'"""
+CSS_ESCAPE = r"\\(?:([0-9a-fA-F]{1,6})[ \t\n\f\r]?|([^\n\f\r]))"
+CSS_NAME = rf"(?:{CSS_ESCAPE}|[\w-])+"
+CSS_TOKEN_RE = re.compile(rf"{CSS_STRING}|(?P<comment>/\*[\s\S]*?\*/)")
+CSS_DIRECTIVE_RE = re.compile(rf"{CSS_STRING}|(?P<at>@)?(?P<name>{CSS_NAME})(?P<function>\()?")
+CSS_URL_RE = re.compile(rf"""[ \t\n\f\r]*(?:{CSS_STRING}|(?:{CSS_ESCAPE}|[^)\\])*)""")
+CSS_ESCAPE_RE = re.compile(CSS_ESCAPE)
 
 
 class BuildError(Exception):
     pass
 
 
+WINDOWS_RESERVED_NAMES = frozenset({
+    "con", "prn", "aux", "nul",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+})
+
+
+def validate_theme_id(theme_id: str) -> str | None:
+    """Return an error message for an invalid T3 Code theme ID."""
+    if not isinstance(theme_id, str) or not 1 <= len(theme_id) <= 48:
+        return "theme id must be a string of 1 to 48 characters"
+    if not SAFE_NAME_RE.fullmatch(theme_id):
+        return "theme id must start with [a-z0-9] and contain only [a-z0-9-]"
+    if theme_id in RESERVED_THEME_IDS or theme_id in WINDOWS_RESERVED_NAMES:
+        return f"theme id '{theme_id}' is reserved"
+    return None
+
+
 def read_json(path: Path) -> dict:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise BuildError(f"{path.name}: cannot read JSON ({exc})")
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise BuildError(f"{path.name}: cannot read JSON ({exc})") from exc
+    if not isinstance(data, dict):
+        raise BuildError(f"{path.name}: palette must be a JSON object")
+    return data
 
 
 def validate_roles(label: str, colors, errors: list[str]) -> None:
@@ -126,32 +154,76 @@ def validate_roles(label: str, colors, errors: list[str]) -> None:
             errors.append(f"{label}.{k}: must be a non-empty string")
 
 
+def decode_css_escapes(value: str) -> str:
+    def replace(match: re.Match) -> str:
+        hex_digits, literal = match.groups()
+        if hex_digits is None:
+            return literal
+        codepoint = int(hex_digits, 16)
+        return chr(codepoint) if 0 < codepoint <= 0x10FFFF else "\ufffd"
+
+    return CSS_ESCAPE_RE.sub(replace, value)
+
+
 def validate_css(css: str) -> list[str]:
-    errs = []
-    if len(css) > MAX_CSS:
-        errs.append(f"css is {len(css)} chars (max {MAX_CSS})")
-    for rx, msg in CSS_BAD:
-        if rx.search(css):
-            errs.append(msg)
-    return errs
-
-
-_CSS_TOKEN_RE = re.compile(r'"(?:\\[\s\S]|[^"\\])*"|\'(?:\\[\s\S]|[^\'\\])*\'|/\*[\s\S]*?\*/')
+    errors = []
+    units = len(css.encode("utf-16-le")) // 2
+    if units > MAX_CSS:
+        errors.append(f"css is {units} UTF-16 code units (max {MAX_CSS})")
+    css = strip_css_comments(css)
+    directives = set()
+    for token in CSS_DIRECTIVE_RE.finditer(css):
+        name = token.group("name")
+        if name is None:
+            continue
+        name = decode_css_escapes(name).lower()
+        if token.group("at") and name == "import":
+            directives.add("@import is not allowed")
+        if not token.group("function"):
+            continue
+        if name in ("image-set", "-webkit-image-set"):
+            directives.add("image-set() is not allowed")
+        if name == "src":
+            directives.add("src() is not allowed")
+        if name == "url":
+            target = CSS_URL_RE.match(css, token.end()).group().lstrip(" \t\n\f\r")
+            target = decode_css_escapes(target.lstrip("\"'")).lower()
+            if not target.startswith(("data:", "#")):
+                directives.add("url() only allowed with data: or #id")
+    return errors + sorted(directives)
 
 
 def strip_css_comments(css: str) -> str:
     """Strip /* ... */ CSS comments outside string literals and collapse blank lines."""
-    out = _CSS_TOKEN_RE.sub(lambda m: "" if m.group(0).startswith("/*") else m.group(0), css)
-    return "\n".join(line.rstrip() for line in out.splitlines() if line.strip())
+    css = css.replace("\r\n", "\n").replace("\r", "\n")
+    out = CSS_TOKEN_RE.sub(lambda m: "" if m.group("comment") else m.group(0), css)
+    return "\n".join(line.rstrip(" \t") for line in out.split("\n") if line.strip(" \t"))
 
 
-def load_css(modules: list[str]) -> str:
+def validate_css_modules(modules) -> list[str]:
+    if not isinstance(modules, list):
+        return ["css_modules must be a list of CSS module names"]
+    errors, seen = [], set()
+    for module in modules:
+        if not isinstance(module, str) or not SAFE_NAME_RE.fullmatch(module):
+            errors.append(f"invalid CSS module name: {module!r}")
+        elif module in seen:
+            errors.append(f"duplicate CSS module: {module}")
+        else:
+            seen.add(module)
+    return errors
+
+
+def load_css(modules: list[str] | tuple[str, ...]) -> str:
     parts = []
     for m in modules:
         p = STYLES / f"{m}.css"
         if not p.is_file():
-            raise BuildError(f"missing CSS module: {p.relative_to(ROOT)}")
-        cleaned = strip_css_comments(p.read_text(encoding="utf-8"))
+            raise BuildError(f"missing CSS module: {m}.css")
+        try:
+            cleaned = strip_css_comments(p.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError) as exc:
+            raise BuildError(f"cannot read CSS module {m}.css ({exc})") from exc
         if cleaned:
             parts.append(cleaned)
     return "\n".join(parts) + "\n"
@@ -167,14 +239,22 @@ def validate_spec(path: Path, spec: dict) -> list[str]:
         return errors
     if spec["id"] != tid:
         errors.append(f"id '{spec['id']}' must equal file name '{tid}'")
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(spec["id"])):
-        errors.append("id must be kebab-case [a-z0-9-]")
+    id_error = validate_theme_id(spec["id"])
+    if id_error:
+        errors.append(id_error)
+    if not isinstance(spec["name"], str) or not spec["name"].strip():
+        errors.append("name must be a non-empty string")
+    if "css_modules" in spec:
+        errors.extend(validate_css_modules(spec["css_modules"]))
     if spec["appearance"] not in ("dark", "light"):
         errors.append("appearance must be 'dark' or 'light'")
         return errors
     other = "light" if spec["appearance"] == "dark" else "dark"
     validate_roles("colors", spec["colors"], errors)
     variants = spec.get("variants", {})
+    if not isinstance(variants, dict):
+        errors.append("variants must be an object")
+        return errors
     if other not in variants:
         errors.append(f"variants.{other} is required")
     else:
@@ -185,6 +265,20 @@ def validate_spec(path: Path, spec: dict) -> list[str]:
     for k in ("canvas", "accent"):
         if k in spec and not HEX_RE.match(str(spec[k])):
             errors.append(f"{k} seed must be a hex color")
+    if "syntax" in spec:
+        syntax = spec["syntax"]
+        if not isinstance(syntax, dict):
+            errors.append("syntax must be an object")
+        else:
+            for mode, table in syntax.items():
+                if mode not in ("dark", "light"):
+                    errors.append(f"syntax.{mode}: only 'dark' or 'light' is allowed")
+                elif not isinstance(table, dict):
+                    errors.append(f"syntax.{mode}: must be an object")
+                else:
+                    for tok, val in table.items():
+                        if not isinstance(val, dict):
+                            errors.append(f"syntax.{mode}.{tok}: must be an object")
     return errors
 
 
@@ -232,15 +326,44 @@ def lum(rgb) -> float:
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-def ratio(fg: str, bg: str, base, fg_alpha_scale: float = 1.0):
+def rgb_ratio(fg, bg) -> float:
+    l1, l2 = sorted((lum(fg), lum(bg)), reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+def ratio(fg: str, bg: str, base):
     f, b = parse_hex(fg), parse_hex(bg)
     if not f or not b:
         return None
-    f = (f[0], f[1], f[2], f[3] * fg_alpha_scale)
     bgc = over(b, base)
-    fgc = over(f, bgc)
-    l1, l2 = sorted((lum(fgc), lum(bgc)), reverse=True)
-    return (l1 + 0.05) / (l2 + 0.05)
+    return rgb_ratio(over(f, bgc), bgc)
+
+
+def focus_checks(colors: dict, mode: str):
+    """Mirror the opaque focus ring and sRGB tints in 00-tokens.css at palette contrast."""
+    focus = parse_hex(colors.get("focus", ""))
+    text = parse_hex(colors.get("text", ""))
+    canvas = parse_hex(colors.get("canvas", ""))
+    ring = None
+    if focus and focus[3] == 1.0:
+        if mode == "light":
+            ring = focus[:3]
+        elif text and text[3] == 1.0:
+            ring = over((*focus[:3], 0.72), text[:3])
+    ring_label = "72% focus + 28% text" if mode == "dark" else "focus"
+
+    tints = (6, 11) if mode == "dark" else (5, 9)
+    surfaces = [("canvas", 0), ("surface", 0), ("surfaceOverlay", 0)]
+    surfaces.extend(("surfaceOverlay", tint) for tint in tints)
+    for role, tint in surfaces:
+        bg = parse_hex(colors.get(role, ""))
+        surface = over(bg, canvas[:3]) if bg and canvas and canvas[3] == 1.0 else None
+        label = f"Focus ring on {role}"
+        if tint:
+            label += f" + {tint}% text"
+            surface = over((*text[:3], text[3] * tint / 100), surface) if text and surface else None
+        r = rgb_ratio(ring, surface) if ring and surface else None
+        yield label, ring_label, colors.get(role), r
 
 
 def contrast_section(spec: dict) -> tuple[list[str], int]:
@@ -261,15 +384,11 @@ def contrast_section(spec: dict) -> tuple[list[str], int]:
             ok = r >= mn
             warns += 0 if ok else 1
             out.append(f"| {label} | `{c.get(fg)}` | `{c.get(bg)}` | {r:.2f} | {mn} | {'OK' if ok else 'WARN'} |")
-        for bg, label in (("canvas", "Focus ring @88% on canvas (non-text)"),
-                          ("surface", "Focus ring @88% on surface (non-text)")):
-            r = ratio(c.get("focus", ""), c.get(bg, ""), base, fg_alpha_scale=0.88)
-            if r is None:
-                out.append(f"| {label} | `{c.get('focus')}` | `{c.get(bg)}` | n/a | 3.0 | skipped (non-hex) |")
-                continue
-            ok = r >= 3.0
+        for label, fg, bg, r in focus_checks(c, mode):
+            ok = r is not None and r >= FOCUS_MIN
             warns += 0 if ok else 1
-            out.append(f"| {label} | `{c.get('focus')} @88%` | `{c.get(bg)}` | {r:.2f} | 3.0 | {'OK' if ok else 'WARN'} |")
+            measured = f"{r:.2f}" if r is not None else "n/a"
+            out.append(f"| {label} | `{fg}` | `{bg}` | {measured} | {FOCUS_MIN} | {'OK' if ok else 'WARN'} |")
         syn = spec.get("syntax", {}).get(mode)
         if syn:
             out += ["", f"### {mode.capitalize()} - syntax on codeBackground", "",
@@ -308,7 +427,7 @@ def main() -> int:
             spec = read_json(path)
             errs = validate_spec(path, spec)
             if not errs:
-                modules = spec.get("css_modules", DEFAULT_MODULES)
+                modules = spec.get("css_modules", DEFAULT_CSS_MODULES)
                 css = load_css(modules)
                 errs += [f"css: {e}" for e in validate_css(css)]
             if errs:
@@ -329,8 +448,12 @@ def main() -> int:
         report += lines
         warns += w
     print(f"validated {len(built)} theme(s); {warns} contrast warning(s)")
+    if args.strict and warns:
+        print("\n".join(line for line in report if line.startswith(("## ", "### "))
+                        or line.endswith("| WARN |")), file=sys.stderr)
+        return 1
     if args.check:
-        return 1 if (args.strict and warns) else 0
+        return 0
 
     for spec, theme, env in built:
         write_json(DIST / f"{spec['id']}.t3-theme.json", theme)
@@ -339,7 +462,7 @@ def main() -> int:
     DIST.mkdir(exist_ok=True)
     (DIST / "contrast-report.md").write_text("\n".join(report) + "\n", encoding="utf-8", newline="\n")
     print("wrote dist/contrast-report.md")
-    return 1 if (args.strict and warns) else 0
+    return 0
 
 
 if __name__ == "__main__":

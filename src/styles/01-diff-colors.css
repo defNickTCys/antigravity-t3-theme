@@ -1,0 +1,28 @@
+/* ---------- Diffs ----------
+   Clean semantic add/delete colours (deletion reuses the Onyx error hue via --app-theme-error).
+   Scoped so the user's blue-orange scheme keeps its own palette. */
+:root.dark:not([data-diff-color-scheme="blue-orange"]) {
+  --diff-addition: #2ea043;
+  --diff-addition-foreground: #3fb950;
+  --diff-deletion: var(--app-theme-error, #de5555);
+  --diff-deletion-foreground: color-mix(in srgb, var(--app-theme-error, #de5555) 70%, white);
+}
+:root:not(.dark):not([data-diff-color-scheme="blue-orange"]) {
+  --diff-addition: #2ea043;
+  --diff-addition-foreground: #1a7f37;
+  --diff-deletion: var(--app-theme-error, #cb3d3d);
+  --diff-deletion-foreground: color-mix(in srgb, var(--app-theme-error, #cb3d3d) 80%, black);
+}
+:root:not([data-diff-color-scheme="blue-orange"]) {
+  /* Propagate into @pierre/diffs + the file tree (root custom properties cross shadow roots). */
+  --diffs-addition-color-override: var(--diff-addition);
+  --diffs-deletion-color-override: var(--diff-deletion);
+  --diffs-addition-base: var(--diff-addition);
+  --diffs-deletion-base: var(--diff-deletion);
+  --trees-status-added-override: var(--diff-addition);
+  --trees-status-deleted-override: var(--diff-deletion);
+  --trees-status-untracked-override: var(--diff-addition);
+  --trees-git-added-color-override: var(--diff-addition);
+  --trees-git-deleted-color-override: var(--diff-deletion);
+  --trees-git-untracked-color-override: var(--diff-addition);
+}
