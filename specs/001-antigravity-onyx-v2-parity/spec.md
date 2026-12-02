@@ -63,9 +63,12 @@ PR #1–#4 delivered the modular 13-file CSS architecture, 32 regression tests, 
 
 ## Suggested Parallel Execution Plan for Next Thread
 
-1. **Worker A (`gpt-6.1-terra`, `scripts/build.py`, `scripts/generate_icons.py`, `tests/`):** Execute Workstream 1 (CSS budget recovery `<= 85k` UTF-16) + merge first.
-2. **Worker B (`claudeAgent` Sonnet/Opus, `src/styles/*.css`):** Execute Workstream 2 using live `chrome-devtools` MCP (`127.0.0.1:9222`) inspecting real Antigravity + T3 Code Web side by side.
-3. **Worker C (`gemini-4-hydrogen-xhigh` + `gpt-6.1-terra`, `assets/`, `docs/`, Pages):** Execute Workstream 3 (animated GitHub-safe SVGs, `docs/installation.md`, and 5-section GitHub Pages site).
+Track and close sequentially via **1 Issue = 1 short thread = 1 PR (`Closes #N`)**:
+- **Issue #7 (P0):** CSS compiler UTF-16 budget recovery (`98.9k -> <=85k`) — `scripts/build.py`, `scripts/generate_icons.py`, `tests/`.
+- **Issue #8 (P1):** Header emblem, composer micro-parity & attachments, grouped-by-project sidebar (`Labs`) — direct Antigravity DOM/CSS extraction (`chrome-devtools` `9222` + `app.asar`).
+- **Issue #9 (P1):** Chat turn-progress/animations/artifacts, auto-focused search discipline, remaining P1/P2 T3 surfaces & zero console/network error check.
+- **Issue #10 (P1):** Bilingual install guides (`app.t3.codes` vs Local), refresh existing SVGs to match live theme (`toggle-group` pill well), GitHub-safe CSS-animated SVGs (Hydrogen XHigh), and 5-section GitHub Pages site.
+- **Issue #11 (P2):** Community distribution (`t3themes.com` / `SunkenInTime/t3-themes` & X launch post when approved).
 
 ## Success Criteria
 - `scripts/build.py --check --strict`: `0` contrast warnings, compiled CSS `<= 85,000` UTF-16 code units.
