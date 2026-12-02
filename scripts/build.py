@@ -105,6 +105,20 @@ CSS_TOKEN_RE = re.compile(rf"{CSS_STRING}|(?P<comment>/\*[\s\S]*?\*/)")
 CSS_DIRECTIVE_RE = re.compile(rf"{CSS_STRING}|(?P<at>@)?(?P<name>{CSS_NAME})(?P<function>\()?")
 CSS_URL_RE = re.compile(rf"""[ \t\n\f\r]*(?:{CSS_STRING}|(?:{CSS_ESCAPE}|[^)\\])*)""")
 CSS_ESCAPE_RE = re.compile(CSS_ESCAPE)
+CSS_LEX_RE = re.compile(
+    r"(?P<comment>/\*[\s\S]*?\*/)"
+    r"""|(?P<string>"(?:\\[\s\S]|[^"\\\n\f])*"|'(?:\\[\s\S]|[^'\\\n\f])*')"""
+    r"|(?P<space>[ \t\n\f]+)"
+    rf"|(?P<word>(?:{CSS_ESCAPE}|[-\w]|[^\x00-\x7f])+)"
+    r"""|(?P<bad>/\*|["'\\])"""
+    r"|(?P<delim>[~|^$*]=|[\s\S])"
+)
+CSS_RAW_URL_RE = re.compile(r"""\((?![ \t\n\f]*["'])(?:\\[\s\S]|[^)\\])*\)""")
+CSS_OPEN_HEX_ESCAPE_RE = re.compile(r"\\[0-9a-fA-F]{1,6}\Z")
+CSS_BARE_VALUE_RE = re.compile(r"-?[A-Za-z_][A-Za-z0-9_-]*")
+CSS_PUNCTUATION = frozenset("{}()[]:;,")
+CSS_ATTR_OPERATORS = frozenset({"=", "~=", "|=", "^=", "$=", "*="})
+CSS_COMBINATORS = frozenset({">", "+", "~"})
 
 
 class BuildError(Exception):
@@ -200,6 +214,152 @@ def strip_css_comments(css: str) -> str:
     return "\n".join(line.rstrip(" \t") for line in out.split("\n") if line.strip(" \t"))
 
 
+def tokenize_css(css: str) -> list[str]:
+    """Split CSS into verbatim tokens; whitespace runs become " " and comments are dropped."""
+    css = css.replace("\r\n", "\n").replace("\r", "\n")
+    tokens: list[str] = []
+    pos, after_comment = 0, False
+    while pos < len(css):
+        match = CSS_LEX_RE.match(css, pos)
+        kind, text, pos = match.lastgroup, match.group(), match.end()
+        if kind == "bad":
+            line = css.count("\n", 0, match.start()) + 1
+            raise BuildError(f"unterminated CSS comment, string or escape on line {line}")
+        if kind == "comment":
+            after_comment = True
+            continue
+        if kind == "space":
+            text = " "
+        elif kind == "word" and decode_css_escapes(text).lower() == "url":
+            # An unquoted url() payload is one opaque token.
+            payload = CSS_RAW_URL_RE.match(css, pos)
+            if payload:
+                text, pos = text + payload.group(), payload.end()
+        if after_comment and tokens:
+            # Keep an empty comment where removing it would fuse tokens or feed a hex escape.
+            left = tokens[-1]
+            # "(" is not a safe right neighbor: after a name it would form a function.
+            separated = (" " in (left, text) or left in CSS_PUNCTUATION
+                         or text in CSS_PUNCTUATION - {"("})
+            if not separated or CSS_OPEN_HEX_ESCAPE_RE.search(left):
+                tokens.append("/**/")
+        after_comment = False
+        if text != " " or not tokens or tokens[-1] != " ":
+            tokens.append(text)
+    return tokens
+
+
+def trim_css_tokens(tokens: list[str]) -> list[str]:
+    start, end = 0, len(tokens)
+    while start < end and tokens[start] == " ":
+        start += 1
+    while end > start and tokens[end - 1] == " ":
+        end -= 1
+    return tokens[start:end]
+
+
+def find_css_statement_end(tokens: list[str], start: int, stop_at_block: bool) -> int:
+    """Return the index of the ";", "}" or (optionally) "{" that ends a statement."""
+    depth = 0
+    for index in range(start, len(tokens)):
+        token = tokens[index]
+        if depth == 0 and (token in (";", "}") or (stop_at_block and token == "{")):
+            return index
+        if token in ("(", "[", "{"):
+            depth += 1
+        elif token in (")", "]", "}"):
+            depth = max(depth - 1, 0)
+    return len(tokens)
+
+
+def compact_css_segment(segment: list[str], kind: str) -> str:
+    """Compact one trimmed selector, declaration or at-rule prelude.
+
+    Whitespace is kept unless a rule below proves it insignificant, so descendant
+    combinators and math operators survive by default.
+    """
+    colon = -1
+    if kind == "declaration" and ":" in segment:
+        colon = segment.index(":")
+    out: list[str] = []
+    functions: list[str] = []
+    brackets = 0
+    for index, token in enumerate(segment):
+        if token == " ":
+            around = {out[-1], segment[index + 1]}
+            drop = (out[-1] in ("(", ",") or segment[index + 1] in (")", ",")
+                    or colon in (index - 1, index + 1))
+            if kind == "declaration":
+                drop = drop or "!" in around
+            elif kind == "selector" and brackets:
+                drop = (drop or out[-1] == "[" or segment[index + 1] == "]"
+                        or bool(around & CSS_ATTR_OPERATORS))
+            elif kind == "selector" and not any(f.startswith("nth-") for f in functions):
+                drop = drop or bool(around & CSS_COMBINATORS)
+            if drop:
+                continue
+        elif token == "(":
+            functions.append(decode_css_escapes(out[-1]).lower() if out else "")
+        elif token == ")" and functions:
+            functions.pop()
+        elif token == "[":
+            brackets += 1
+        elif token == "]" and brackets:
+            brackets -= 1
+        elif (kind == "selector" and brackets and token[0] in "\"'"
+              and out[-1] in CSS_ATTR_OPERATORS
+              # "]" must come next: a case-sensitivity flag keeps the quotes.
+              and trim_css_tokens(segment[index + 1:])[:1] == ["]"]
+              and CSS_BARE_VALUE_RE.fullmatch(token[1:-1])):
+            token = token[1:-1]
+        out.append(token)
+    return "".join(out)
+
+
+def compact_css(css: str) -> str:
+    """Losslessly and deterministically remove redundant CSS bytes.
+
+    Comments and insignificant whitespace are removed, ";" is dropped only right
+    before "}", and attribute values that are plain identifiers are unquoted.
+    Strings, url() payloads, escapes and custom property values are preserved
+    (whitespace runs inside values collapse to a single space).
+    """
+    tokens = tokenize_css(css)
+    out: list[str] = []
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token == " ":
+            index += 1
+            continue
+        if token in ("{", "}", ";"):
+            while token == "}" and out and out[-1] == ";":
+                out.pop()
+            out.append(token)
+            index += 1
+            continue
+        colon = index + 1
+        if colon < len(tokens) and tokens[colon] == " ":
+            colon += 1
+        if token.startswith("--") and tokens[colon:colon + 1] == [":"]:
+            # Custom property values may hold {} blocks and are otherwise opaque.
+            index = find_css_statement_end(tokens, colon + 1, stop_at_block=False)
+            raw = tokens[colon + 1:index]
+            value = "".join(trim_css_tokens(raw)) or "".join(raw)
+            out.append(f"{token}:{value}")
+            continue
+        end = find_css_statement_end(tokens, index, stop_at_block=True)
+        if token == "@":
+            kind = "at"
+        elif tokens[end:end + 1] == ["{"]:
+            kind = "selector"
+        else:
+            kind = "declaration"
+        out.append(compact_css_segment(trim_css_tokens(tokens[index:end]), kind))
+        index = end
+    return "".join(out)
+
+
 def validate_css_modules(modules) -> list[str]:
     if not isinstance(modules, list):
         return ["css_modules must be a list of CSS module names"]
@@ -221,9 +381,11 @@ def load_css(modules: list[str] | tuple[str, ...]) -> str:
         if not p.is_file():
             raise BuildError(f"missing CSS module: {m}.css")
         try:
-            cleaned = strip_css_comments(p.read_text(encoding="utf-8"))
+            cleaned = compact_css(p.read_text(encoding="utf-8"))
         except (OSError, UnicodeError) as exc:
             raise BuildError(f"cannot read CSS module {m}.css ({exc})") from exc
+        except BuildError as exc:
+            raise BuildError(f"{m}.css: {exc}") from exc
         if cleaned:
             parts.append(cleaned)
     return "\n".join(parts) + "\n"
