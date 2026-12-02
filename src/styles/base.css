@@ -563,6 +563,40 @@
   backdrop-filter: none !important;
   box-shadow: var(--agy-shadow-pop);
 }
+/* Thread details card rows: cohesive 8px menu-row geometry for single rows & split groups
+   (Abrir no VS Code, branch selector, Fazer commit) — no mismatched pill/square seams. */
+[data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]) {
+  border-radius: 8px !important;
+  background: transparent;
+}
+[data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]):hover {
+  background: var(--agy-tint);
+}
+[data-thread-details-card] :is([role="group"], [data-slot="group"]) {
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+[data-thread-details-card] :is([role="group"], [data-slot="group"]):hover {
+  background: var(--agy-tint);
+}
+[data-thread-details-card] :is([role="group"], [data-slot="group"]) > :is(
+  button,
+  [data-slot="button"],
+  [data-slot="menu-trigger"],
+  [data-slot="popover-trigger"],
+  [data-slot="combobox-trigger"]
+) {
+  border-radius: 0 !important;
+}
+[data-thread-details-card] :is([role="group"], [data-slot="group"]) > :is(
+  button,
+  [data-slot="button"],
+  [data-slot="menu-trigger"],
+  [data-slot="popover-trigger"],
+  [data-slot="combobox-trigger"]
+):hover {
+  background: var(--agy-tint-strong) !important;
+}
 [data-thread-panel-toggle] > button[aria-pressed="true"],
 [data-thread-panel-toggle] > button[data-popup-open],
 [data-right-panel-toggle][aria-pressed="true"] {
@@ -895,7 +929,7 @@
   [data-slot="toggle"],
   [data-slot="badge"],
   button[aria-haspopup="listbox"]
-):not([data-settings-section]):not([data-theme-library-card]):not([data-thread-item] *):not([data-work-entry-id] *):not([data-model-picker-content] [data-slot="button"]),
+):not([data-settings-section]):not([data-theme-library-card]):not([data-thread-item] *):not([data-work-entry-id] *):not([data-model-picker-content] [data-slot="button"]):not([data-thread-details-card] *):not([role="group"] *):not([data-slot="group"] *),
 :root [data-slot="settings-row"] button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]),
 :root [data-slot="settings-row"] a[class*="border"] {
   border-radius: 9999px !important;
@@ -913,7 +947,7 @@
   [data-slot="alert-dialog-close"],
   [data-slot="toast-action"],
   [data-slot="toggle"]
-):not([data-settings-section]):not([data-theme-library-card]):not([data-thread-item] *):not([data-work-entry-id] *):not([data-model-picker-content] [data-slot="button"])::before,
+):not([data-settings-section]):not([data-theme-library-card]):not([data-thread-item] *):not([data-work-entry-id] *):not([data-model-picker-content] [data-slot="button"]):not([data-thread-details-card] *):not([role="group"] *):not([data-slot="group"] *)::before,
 :root [data-slot="settings-row"] button:not([role="switch"]):not([role="checkbox"]):not([role="radio"])::before {
   border-radius: 9999px !important;
 }
@@ -946,12 +980,13 @@
   --tw-ring-shadow: 0 0 #0000 !important;
 }
 
-/* Antigravity dropdowns: every select / combobox / listbox trigger is a soft pill globally. */
+/* Antigravity dropdowns: every select / combobox / listbox trigger is a soft pill globally
+   (excluding flat menu-style rows inside the thread details card). */
 :root [data-slot="select-trigger"],
-:root [data-slot="combobox-trigger"],
+:root [data-slot="combobox-trigger"]:not([data-thread-details-card] *),
 :root [data-slot="input-group"]:has([data-slot="combobox-trigger"]),
 :root [data-slot="input-group"]:has([data-slot="combobox-input"]),
-:root button[aria-haspopup="listbox"],
+:root button[aria-haspopup="listbox"]:not([data-thread-details-card] *),
 :root [data-settings-page-scroll] button[aria-haspopup="menu"] {
   border-color: transparent;
   background: var(--agy-tint);
