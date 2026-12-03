@@ -245,22 +245,23 @@
         color: var(--muted-foreground);
       }
     }
-    /* Attached files (the chips that carry a size) become Antigravity's file cards, with T3's
-       own file-type icon framed as the type badge. */
+    /* Inline attached files inside the T3 prompt stream stay compact (22px) so they flow
+       naturally alongside typed prose while keeping a soft-tinted file-type icon badge. */
     &:has(.text-3xs) {
-      height: 34px;
-      margin-block: 2px;
-      padding: 0 8px;
-      gap: 6px;
-      font-size: 10px;
+      height: 22px;
+      padding: 0 6px 0 4px;
+      gap: 5px;
+      font-size: 12px;
+      vertical-align: middle;
       & > [data-slot="context-chip-label"] {
         align-self: center;
       }
       & > svg[data-pierre-icon] {
-        width: 24px;
-        height: 16px;
-        border-radius: 4px;
-        background: color-mix(in srgb, currentColor 18%, transparent);
+        width: 16px;
+        height: 14px;
+        padding: 1px;
+        border-radius: 3px;
+        background: color-mix(in srgb, currentColor 16%, transparent);
       }
     }
   }

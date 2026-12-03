@@ -447,7 +447,7 @@ class CssCompactionTests(unittest.TestCase):
             "& .snap-start>.right-1>button,",
             "width:16px!important;height:16px!important;",
             ".node-composer-context-reference{--context-chip-file:var(--agy-fg);& [data-slot=context-chip]",
-            "&:has(.text-3xs){height:34px;",
+            "&:has(.text-3xs){height:22px;",
             '[data-chat-composer-actions=right] button:is([class~=bg-message-action],'
             '[class~="bg-destructive/90"])[class~="sm:w-8"]{width:28px!important;height:28px!important}',
             'button[class~=bg-message-action]>svg[viewBox="0 0 14 14"]:not(.animate-spin){',

@@ -23,7 +23,7 @@ Cada componente principal customizado pelo **Antigravity for T3 Code** é aprese
 ![Compositor de prompts, aviso e scrollbar](../../assets/component-composer.svg)
 
 - Uma moldura externa concêntrica de `20px` com recuo de `4px` envolve o cartão interno de `16px`; o aviso fica anexado ao compositor.
-- Anexos de todos os tipos usam cartões compactos com borda de `34px` e botão de remover de `16px` sempre visível; o editor repousa em uma linha, com controles de contexto e rodapé de `28px`.
+- A faixa superior de anexos usa cartões compactos com borda de `34px` e botão de remover de `16px` sempre visível (replicando o Antigravity), enquanto arquivos referenciados inline no fluxo textual do prompt usam chips Onyx compactos de `22px` com ícone de tipo suavemente destacado; o editor repousa em uma linha, com controles de contexto e rodapé de `28px`.
 - `[data-chat-composer-overlay="true"]` mascara a scrollbar em 100% da largura na borda superior atual do compositor, inclusive quando anexos ou prompts de várias linhas o expandem. O botão circular Scroll to end continua disponível.
 - Módulos: [03-composer.css](../../src/styles/03-composer.css), [04-chat.css](../../src/styles/04-chat.css).
 
