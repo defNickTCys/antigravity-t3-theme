@@ -18,9 +18,9 @@
 
 **ALWAYS**
 - Operate silently during autonomous execution rounds; interrupt the user only for `HUMAN_GATE`, architectural decisions, or final consolidated delivery.
-- Write all operator-facing text in **Brazilian Portuguese (pt-BR)** — including T3 Code project script labels, Issue titles/descriptions/comments, and PR descriptions (`## Resumo`, `## O que mudou`, `## Verificação`, with Conventional Commit PR titles) — preserving technical terms and commands. When updating an open PR after review rounds, update the PR title/body (`gh pr edit`) to match the final diff instead of closing/recreating the PR.
+- Write all operator-facing text, issues, and PRs (`## Resumo`, `## O que mudou`, `## Verificação`, Conventional Commit titles) in **Brazilian Portuguese (pt-BR)**, preserving technical terms/commands; on review rounds, update the open PR via `gh pr edit` instead of closing/recreating it.
 - Inspect worker output via `git diff` and require an independent cross-family verifier before opening/updating a PR.
-- In PowerShell (`pwsh`), use direct literal paths in single commands and avoid variable assignment + dynamic path expansion (`$var = "..."; cmd "$var\..."`) or unnecessary `;` chaining so commands pass automated auditing cleanly.
+- In any shell (`Bash`/`pwsh`), prefer native `Read`/`Grep`/`Glob` over `sed`/`head`/`grep`/`cat`, and run single literal commands without `;`/`&&` chaining, multiline `python -c`, complex `--jq`, or dynamic `$var` path expansion so commands pass automated auditing cleanly.
 - After a PR merges, do not auto-call `t3_thread_organize` (settle) before offering/running `session-learn` first.
 
 ## Design principle: T3 Code × Antigravity
@@ -28,6 +28,7 @@
 - Treat this as a T3 Code theme inspired by Antigravity Onyx.
 - **T3 Code brand exclusivity:** apply Antigravity Onyx visual language while preserving **exclusively T3 Code's own brand identity/emblem** — never insert Google Antigravity's logo alongside or replacing `T3 Code`.
 - **Web × Electron Desktop parity:** avoid Web-only route selectors (e.g., `a[href="/"]`) whenever Electron Desktop uses protocol/hash routes (`t3code://`), and match real 1:1 proportions and compactness (heights, paddings, gaps, control sizes, and attachment variants) in addition to colors, radii, and shadows.
+- **Systemic category-first styling:** style native surfaces by their broad functional category across **Main Chat + Side Chat** — treat named examples in issues/reviews as functional references, never hardcoded exclusive targets.
 - Harmonize native T3 Code elements that have no Antigravity equivalent with Onyx:
   use its palette, `8/12/16/20/9999px` radius scale, `1px` hairlines, `6%/11%` dark (`5%/9%` light) tints, `--agy-well`/`--agy-key` raised pills, and Material Symbols.
 - Apply this to ThreadDetailsCard drag handles and repository sections, the Git/Worktree composer context strip, Diff segmented toggle groups, Composer Permissions, subagent group cards, approval banners, timeline minimap, and the terminal drawer.
@@ -42,13 +43,13 @@
 - Never stack container `--agy-tint` beneath a hovered segment's `--agy-tint-strong`.
 - Keep `--agy-focus-ring` opaque and at least `3.0:1` against plain and tinted overlays; preserve `forced-colors: active` and `prefers-reduced-motion: reduce`.
 - In `scripts/generate_icons.py`, remember Material Symbols `dock-to-right-outline` has its bar on the LEFT (`panel-left`) and `dock-to-left-outline` has its bar on the RIGHT (`panel-right`); keep `svg.lucide.lucide-check.stroke-primary-foreground { color: var(--primary-foreground); }`.
-- Stay within the T3 Code CSS contract: hard limit `100,000` UTF-16 code units (target `<= 80,000` after compiler optimization for headroom), zero external URLs, and no `@import`, `image-set()`, or `src()`.
+- Stay within the T3 Code CSS contract: hard limit `100,000` UTF-16 code units, zero external URLs, and no `@import`, `image-set()`, or `src()`. Never rename/obfuscate `--agy-*` tokens, unescape `<`/`>` in SVG data URIs, or drop `-webkit-mask-*`; reclaim headroom cleanly via shared inheritance and deduplication.
 
 ## Live verification & browser debugging
 
 - **Browser-first code source of truth:** prioritize live DOM/CSS/SVG extraction via `chrome-devtools` MCP (`http://127.0.0.1:9222`) from the open **Google Antigravity Web** (iframe `antigravity.static.usercontent.goog`) and **T3 Code** tabs; use local `app.asar` only as a fallback. Never rely on native preview tabs while Chrome `9222` is running.
 - **Authorized live interaction for 1:1 parity:** both the Lead and delegated UI workers are explicitly authorized to **toggle Dark ↔ Light** on both open tabs and **open existing Antigravity conversations** (beyond the static home screen) to inspect **all type/state variants** (e.g., image, `.md`, `.json` attachments, *New Thread* and active conversations) and capture real proportions/compactness. Restore the tabs cleanly after inspection.
-- **Visual inspection is for validation only:** use screenshots and live browser views strictly to audit rendered results after applying code, confirming `0` theme-induced console/network errors (`list_console_messages`, `list_network_requests`).
+- **Visual inspection is for post-sync validation only:** before opening or updating any UI PR, verify rendered results in the real T3 Code tab (`chrome-devtools` `9222`) **after** `publish_local.py` + `sync_web_theme.py --if-open` (screenshots / live DOM measurements), confirming `0` theme-induced console/network errors (`list_console_messages`, `list_network_requests`); `about:blank` mockups or read-only checks never replace live post-sync QA.
 - **Propagate to worker briefs:** when delegating UI work via `delegate_task`, include these browser-first permissions, 1:1 dimension targets, and Web × Desktop parity constraints directly in the worker brief.
 - To sync freshly built themes into Desktop/local server and an open `app.t3.codes` Chrome `9222` tab for immediate visual QA, run `python -I -X utf8 scripts/publish_local.py --theme antigravity --set`, `python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast`, and `python -I -X utf8 scripts/sync_web_theme.py --if-open`.
 - Verify auto-focused popover/modal search fields (e.g., Model Picker, Find-in-Thread) against live Antigravity behavior so they stay calm (neutral border vs accent ring) when opened automatically.
@@ -63,7 +64,7 @@
 
 - Keep threads scoped and short: **1 GitHub Issue = 1 focused thread = 1 PR (`Closes #N`)**, so new threads need only a short human prompt naming the issue and any delivery-specific constraints.
 - **Lead-first when running on Gemini/Antigravity (quota preservation):** act as **Lead/Orchestrator** by default — keep lean preflight, quota check (`ai-usage`), scoping/architecture decisions, delegation, `git diff` review, final gates, commit/PR, and small integration/review fixes on the Lead; delegate broad reads/DOM inspection and non-trivial implementation (even single-front) to cross-provider workers via `delegate_task`.
-- **Pragmatic topology (respecting `ADR-031` sequential `AV`/`AT`):** choose a single sequential worker for shared resources (Chrome `9222`, coupled CSS) or disjoint-ownership parallel workers (isolated worktrees / `Alethe`) for independent fronts — no artificial parallelism. Always run an independent cross-family adversarial verifier (different family from the implementer) before opening or updating a PR.
+- **Pragmatic topology (respecting `ADR-031` sequential `AV`/`AT`):** split UI deliveries or reviews touching `>= 4` surfaces into disjoint CSS-file fronts with a per-item evidence checklist; use a single sequential worker only for shared resources (Chrome `9222`, coupled CSS) and no artificial parallelism. Run 1 independent cross-family adversarial verifier (`Sol` or `Opus`) by default, dual `Sol + Opus` only for large multi-surface PRs, and `Codex Terra` for quick re-checks before opening or updating a PR.
 - Match task tier across active subscriptions (never waste frontier models on routine reads or execution):
   - **Explore / broad read / DOM collection:** `Haiku` (Claude) · `Luna` (Codex) · `Flash` / `Hydrogen Low/Medium` (Antigravity fallback only if cross-provider unavailable).
   - **Implementation (single-front or multi-front):** `Sonnet` (Claude — UI/CSS/docs) · `Terra` (`gpt-6.1-terra`, Codex — scripts/tests/refactors). Reserve Gemini (`Neon`/`Hydrogen`) for clear SVG/visual advantage or when other providers lack quota.
