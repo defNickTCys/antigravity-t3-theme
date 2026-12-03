@@ -13,10 +13,6 @@
   :root {
     --agy-forced-focus-color: Highlight;
   }
-  a[href="/"]:has(> span > svg[aria-label="T3"])::before {
-    forced-color-adjust: none;
-    background-color: CanvasText;
-  }
   [data-chat-column]:has(.messages-timeline-scroll) [data-chat-composer-overlay="true"] {
     background-color: Canvas;
   }
@@ -41,7 +37,7 @@
   [data-sidebar-row][aria-current]:not([aria-current="false"]),
   [data-thread-item] [aria-current]:not([aria-current="false"]),
   .node-composer-context-reference [data-slot="context-chip"],
-  [data-chat-composer-expanded-image="true"],
+  [data-chat-composer-body] :is(.snap-start, .mb-3.flex-col > div),
   .chat-markdown-codeblock,
   .chat-markdown :not(pre) > code,
   :root [data-slot="dialog-popup"]:not([class*="bg-transparent"]):not(:has([data-variant="media-close"])),

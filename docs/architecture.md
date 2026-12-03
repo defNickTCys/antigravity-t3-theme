@@ -10,8 +10,8 @@ Both palettes inherit `DEFAULT_CSS_MODULES` from [scripts/build.py](../scripts/b
 |---|---|---|
 | 1 | [00-tokens.css](../src/styles/00-tokens.css) | Onyx colors, Light and High Contrast overrides, radii, elevation, focus, motion |
 | 2 | [01-diff-colors.css](../src/styles/01-diff-colors.css) | Semantic diff and file-tree colors in the red-green scheme |
-| 3 | [02-workspace.css](../src/styles/02-workspace.css) | Chrome strip, workspace cards, sidebar, shared split divider, panel tabs and clipping |
-| 4 | [03-composer.css](../src/styles/03-composer.css) | Composer bezel, overlay scrollbar mask, scroll-to-end control, caret and selection |
+| 3 | [02-workspace.css](../src/styles/02-workspace.css) | Chrome strip, workspace cards, header brand, sidebar, shared split divider, panel tabs and clipping |
+| 4 | [03-composer.css](../src/styles/03-composer.css) | Composer bezel, context row, attachment cards, compact footer, overlay scrollbar mask, scroll-to-end control, caret and selection |
 | 5 | [04-chat.css](../src/styles/04-chat.css) | User messages, Markdown, work and reasoning rows, approval and subagent cards |
 | 6 | [05-controls.css](../src/styles/05-controls.css) | Standalone controls, split rows, search fields, focus owners and paint transitions |
 | 7 | [06-overlays.css](../src/styles/06-overlays.css) | Dialogs, sheets, popovers, menus, pickers, toasts, tooltips and Thread Details frame |
@@ -39,6 +39,7 @@ Both palettes inherit `DEFAULT_CSS_MODULES` from [scripts/build.py](../scripts/b
 | Modal dialogs | 16px |
 | Inner composer surface | 20px |
 | Composer bezel | 21px (1px inset + 4px outer frame around the 20px inner surface) |
+| Composer attachment cards and file chips | 6px |
 | Standalone triggers, text-field groups, tab shells and compact icon controls | Full pill |
 
 User bubbles, keycaps, tooltip frames, chat artifacts and native segmented groups keep their own geometry. Shared controls use 120ms ease for color, background color, border color and box shadow. Reduced motion disables these transitions. The live work animation runs only when reduced motion is off.
@@ -46,7 +47,9 @@ User bubbles, keycaps, tooltip frames, chat artifacts and native segmented group
 ## Retained layout exceptions
 
 - The shell frame and its single inline divider sit below the top chrome strip. The Windows and WCO modules move the right-panel tabbar below the caption buttons and keep the native resize gutter. Tab selection paints inside the right-panel tabbar. The nested title and close controls carry focus while T3 controls drag transforms and overflow navigation.
-- The composer bezel and attachments use scoped padding and radius. The floating composer paints its scroll mask across the full width as its height changes. The main timeline retains capped scrollbar track margins, and Side Chat keeps its compact composer lane.
+- The composer follows Antigravity's measured proportions with scoped padding inside the measured `[data-chat-composer-form]`, whose own box is untouched: a 36px context row with 28px controls, 34px attachment cards (image and video thumbnails, file rows and attached-file chips) with a visible 16px remove button, a one-line resting editor and 28px footer actions. Wider snapshot cards keep T3's size, and T3 keeps its placement and order for every control.
+- The floating composer paints its scroll mask across the full width as its height changes. The main timeline retains capped scrollbar track margins (110px, or 146px with a context row), and Side Chat keeps its compact composer lane.
+- The header brand is T3 Code's own mark. Its selector matches the mark itself, so Web and Electron routes behave the same.
 - Thread Details keeps its own card frame and its measured placement. Image lightboxes and panel popovers keep their transparent shells. Model picker columns and providers use the existing compact sizes. T3 and Base UI handle overlay positioning and measured chat layout.
 
 ## Artifact contract

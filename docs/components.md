@@ -23,6 +23,7 @@ Each major UI component customized by **Antigravity for T3 Code** is documented 
 ![Prompt Composer, warning banner and scrollbar](../assets/component-composer.svg)
 
 - A concentric `20px` outer bezel with a `4px` inset frames the `16px` composer card; the warning banner attaches to the composer.
+- Attachments of every type use compact `34px` bordered cards with an always-visible `16px` remove button; the editor rests at one line, with `28px` context and footer controls.
 - `[data-chat-composer-overlay="true"]` masks the scrollbar across 100% of the width at the composer’s live top edge, including when attachments or multiline prompts expand it. The circular Scroll to end button remains available.
 - Module: [03-composer.css](../src/styles/03-composer.css), [04-chat.css](../src/styles/04-chat.css).
 

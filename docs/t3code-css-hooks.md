@@ -54,7 +54,7 @@ Portaled descendants such as a branch picker menu mount under the document body.
 | `[data-timeline-row-kind="work"]` | `color`, `background` (scoped), `border-color` | `display`, `height`, `padding`, `margin` |
 | `[data-chat-composer-form]` | inner styling only | `padding`, `height` (reserved measurement) |
 | `[data-slot="composer-host"]` | `border-color`, `border-radius`, `box-shadow`, `background` | layout-affecting `margin`/`outline` |
-| `.composer-tiptap` | `color`, `caret-color`, `::selection` | letter/word spacing, font-feature-settings (glyph layout) |
+| `.composer-tiptap` | `color`, `caret-color`, `::selection`, one-line resting `min-height` | letter/word spacing, font-feature-settings (glyph layout) |
 | Overlays (`dialog/popover/menu/tooltip-popup`) | `background`, `border`, `box-shadow`, `border-radius`, `backdrop-filter` | `position`, `inset`, `transform` on the popup root |
 | Measured hooks in general | colors, borders, radii, shadows | `display`, `block-size`/`height`, layout-shifting padding/margin, external `background-image` URLs |
 
@@ -62,6 +62,7 @@ The [architecture guide](architecture.md) records the layout exceptions and modu
 
 - `[data-chat-composer-overlay="true"]` uses a pure CSS `linear-gradient(...)` fade mask (no external URL).
 - `[data-slot="composer-shell"]` uses `padding: 4px` to create Antigravity's concentric double-border bezel around `[data-slot="composer-host"]` (the measured `[data-chat-composer-form]` is untouched).
+- `[data-chat-composer-body]`, `[data-chat-composer-footer]` and `[data-slot="composer-context-strip"]` set compact padding and control sizes inside the composer form, which T3 measures as a whole, so the new height is picked up naturally.
 - `[data-slot="kbd"]` and `.chat-markdown kbd` set a compact 22px height.
 - Workspace and platform modules place the right-panel tabbar around titlebar controls. Its nested buttons own focus, and the app keeps the tab shell's drag transform and transition.
 

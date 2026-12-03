@@ -14,24 +14,65 @@
   border-color: var(--agy-line);
 }
 
-.chat-markdown h1,
-.chat-markdown h2,
-.chat-markdown h3,
-.chat-markdown h4,
-.chat-markdown h5,
-.chat-markdown h6 {
-  color: var(--agy-fg);
-}
-.chat-markdown blockquote {
-  border-left: 3px solid var(--agy-line-strong);
-  padding-left: 16px;
-  color: color-mix(in srgb, var(--agy-fg) 86%, transparent);
-  background: transparent;
-}
-.chat-markdown :not(pre) > code {
-  box-shadow: none;
-  border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--agy-accent) 16%, transparent);
+.chat-markdown {
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6 {
+    color: var(--agy-fg);
+  }
+  & blockquote {
+    border-left: 3px solid var(--agy-line-strong);
+    padding-left: 16px;
+    color: color-mix(in srgb, var(--agy-fg) 86%, transparent);
+    background: transparent;
+  }
+  & :not(pre) > code {
+    box-shadow: none;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--agy-accent) 16%, transparent);
+  }
+  & table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--agy-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  & th,
+  & td {
+    border: 0;
+    border-bottom: 1px solid var(--agy-line-subtle);
+    border-right: 1px solid var(--agy-line-subtle);
+  }
+  & th:last-child,
+  & td:last-child {
+    border-right: 0;
+  }
+  & tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  & th {
+    background: var(--agy-inner);
+    border-bottom-color: var(--agy-line);
+    font-weight: 500;
+  }
+  & td {
+    background: var(--agy-card);
+  }
+  & hr {
+    border-color: var(--agy-line);
+  }
+  & a:not(.chat-markdown-file-link):not(:has([data-slot="context-chip-label"])) {
+    color: var(--app-theme-update-foreground, var(--agy-focus));
+    text-decoration-color: color-mix(in srgb, var(--app-theme-update-foreground, var(--agy-focus)) 45%, transparent);
+    text-underline-offset: 2px;
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
 }
 :root.dark .chat-markdown :not(pre) > code {
   background: color-mix(in srgb, var(--agy-accent) 12%, var(--agy-inner));
@@ -42,47 +83,8 @@
   border-color: color-mix(in srgb, var(--agy-accent) 14%, transparent);
   color: var(--app-theme-code-foreground, inherit);
 }
-.chat-markdown table {
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--agy-line);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.chat-markdown th,
-.chat-markdown td {
-  border: 0;
-  border-bottom: 1px solid var(--agy-line-subtle);
-  border-right: 1px solid var(--agy-line-subtle);
-}
-.chat-markdown th:last-child,
-.chat-markdown td:last-child {
-  border-right: 0;
-}
-.chat-markdown tbody tr:last-child td {
-  border-bottom: 0;
-}
-.chat-markdown th {
-  background: var(--agy-inner);
-  border-bottom-color: var(--agy-line);
-  font-weight: 500;
-}
 :root:not(.dark) .chat-markdown th {
   background: var(--agy-tint);
-}
-.chat-markdown td {
-  background: var(--agy-card);
-}
-.chat-markdown hr {
-  border-color: var(--agy-line);
-}
-.chat-markdown a:not(.chat-markdown-file-link):not(:has([data-slot="context-chip-label"])) {
-  color: var(--app-theme-update-foreground, var(--agy-focus));
-  text-decoration-color: color-mix(in srgb, var(--app-theme-update-foreground, var(--agy-focus)) 45%, transparent);
-  text-underline-offset: 2px;
-}
-.chat-markdown a:not(.chat-markdown-file-link):not(:has([data-slot="context-chip-label"])):hover {
-  text-decoration-color: currentColor;
 }
 
 .chat-markdown-codeblock {
@@ -157,9 +159,7 @@
     color: var(--agy-fg) !important;
   }
 }
-[data-v2-item-type="command_execution"] > div[id]:not(:empty) pre,
-[data-v2-item-type="dynamic_tool"] > div[id]:not(:empty) pre,
-[data-v2-item-type="file_change"] > div[id]:not(:empty) pre {
+:is([data-v2-item-type="command_execution"], [data-v2-item-type="dynamic_tool"], [data-v2-item-type="file_change"]) > div[id]:not(:empty) pre {
   border: 1px solid var(--agy-line-subtle);
   border-radius: 12px;
   background: var(--agy-code);
@@ -186,13 +186,11 @@
 [data-v2-item-type="reasoning"] > div[id] .chat-markdown {
   color: color-mix(in srgb, var(--agy-fg) 62%, transparent) !important;
 }
-[data-work-entry-id] > [role="button"],
-[data-work-entry-id][role="button"] {
+:is([data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"]) {
   border-radius: var(--agy-radius-row) !important;
-}
-[data-work-entry-id] > [role="button"]:hover,
-[data-work-entry-id][role="button"]:hover {
-  background: var(--agy-tint) !important;
+  &:hover {
+    background: var(--agy-tint) !important;
+  }
 }
 [data-timeline-row-kind="work"] img {
   border-radius: 10px;
@@ -231,16 +229,16 @@
   --tw-scale-y: 1 !important;
   scale: 1 !important;
   background-color: color-mix(in srgb, var(--agy-fg) 26%, transparent) !important;
-}
-[data-minimap-strip][class~="scale-x-100"] {
-  --tw-scale-x: 1.45 !important;
-  --tw-scale-y: 1.45 !important;
-  scale: 1.45 !important;
-  background-color: color-mix(in srgb, var(--agy-fg) 68%, transparent) !important;
-}
-[data-minimap-strip]::after {
-  border-radius: var(--agy-radius-pill) !important;
-  background-color: var(--agy-fg) !important;
+  &[class~="scale-x-100"] {
+    --tw-scale-x: 1.45 !important;
+    --tw-scale-y: 1.45 !important;
+    scale: 1.45 !important;
+    background-color: color-mix(in srgb, var(--agy-fg) 68%, transparent) !important;
+  }
+  &::after {
+    border-radius: var(--agy-radius-pill) !important;
+    background-color: var(--agy-fg) !important;
+  }
 }
 [class~="group/minimap"] .dropdown-glass {
   background: var(--agy-overlay) !important;

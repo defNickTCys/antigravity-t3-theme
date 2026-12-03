@@ -431,23 +431,43 @@ class CssCompactionTests(unittest.TestCase):
             found = hex_re.findall(raw)
             self.assertEqual(found, [], f"unexpected hardcoded hex color(s) in {module}.css: {found}")
 
-        # Verify FR-2.1 (header emblem + forced-colors), FR-2.2 (composer 21px/20px, focus-within,
-        # attachment strip & chips, send shadow), and FR-2.3 (grouped-by-project sidebar).
+        # Verify FR-2.1 (T3 Code's own brand mark), FR-2.2 (composer 21px/20px, focus,
+        # 34px attachment cards of every type, one-line editor, 28px send, context row),
+        # and FR-2.3 (grouped-by-project sidebar).
         for snippet in (
-            'a[href="/"]',
-            "--agy-mark:url(",
-            "forced-color-adjust:none",
+            # Route-agnostic brand selector: Web and Electron use different home hrefs.
+            "a:has(>span>svg[aria-label=T3]){",
             "--agy-radius-composer:21px",
             "--agy-radius-composer-inner:20px",
-            "[data-slot=composer-shell]:focus-within [data-chat-composer-main-surface]",
-            "[data-chat-composer-expanded-image=true]",
+            "&:focus-within [data-chat-composer-main-surface]",
+            "[data-chat-composer-body]{padding:11px 11px 10px!important;",
+            "& .composer-tiptap{min-height:calc(1lh + 8px)}",
+            "&.h-16{width:34px!important;height:34px!important;",
+            "&>.mb-3.flex-col{flex-flow:row wrap;&>div{position:relative;height:34px;",
+            "& .snap-start>.right-1>button,",
+            "width:16px!important;height:16px!important;",
             ".node-composer-context-reference{--context-chip-file:var(--agy-fg);& [data-slot=context-chip]",
+            "&:has(.text-3xs){height:34px;",
+            '[data-chat-composer-actions=right] button:is([class~=bg-message-action],'
+            '[class~="bg-destructive/90"])[class~="sm:w-8"]{width:28px!important;height:28px!important}',
+            'button[class~=bg-message-action]>svg[viewBox="0 0 14 14"]:not(.animate-spin){',
+            "[data-slot=composer-shell] [data-slot=composer-context-strip]{background:transparent!important;",
+            "gap:2px;color:color-mix(in srgb,var(--agy-fg) 72%,transparent);",
+            "& button{height:28px;font-size:14px;",
             "[data-testid=sidebar-project-folder]",
             "[data-sidebar-row][aria-current]:not([aria-current=false])",
             "&:is([data-workspace-area=panel])::after{z-index:40}",
         ):
             with self.subTest(snippet=snippet):
                 self.assertIn(snippet, css)
+
+        # The Antigravity header emblem is gone and no selector depends on Web-only link targets.
+        for snippet in ("--agy-mark", 'a[href="/"]', "a[href=", "forced-color-adjust:none"):
+            with self.subTest(absent=snippet):
+                self.assertNotIn(snippet, css)
+
+        # The measured composer form keeps T3's own box.
+        self.assertNotRegex(css, r"\[data-chat-composer-form\][^{}]*\{[^{}]*(?<![-\w])(?:padding|height)\s*:")
 
         # Ensure :root:not(.dark) does not clobber High Contrast --agy-row-selected-shadow.
         tokens_css = build.compact_css((build.STYLES / "00-tokens.css").read_text(encoding="utf-8"))
