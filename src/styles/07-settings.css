@@ -59,20 +59,21 @@
 /* Settings nav: gently tighter spacing so every section fits the desktop dialog. Short
    viewports still scroll, with no visible track. */
 :root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) {
-  & div:has(> svg + [data-slot^="input"]) {
-    position: sticky;
-    top: 2px;
-    z-index: 2;
-    margin-block: 2px;
-  }
-  & div:not(:has([role="group"], [data-settings-section])):has(> div > svg + [data-slot^="input"]) {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    padding-block: 4px;
-    background: var(--agy-inner);
-    :root:not(.dark) & {
-      background: var(--agy-chrome);
+  /* The search stays pinned and only the section list under it scrolls. (Sticky cannot work
+     here: T3's overflow-x:hidden content box is itself a scrollport that never moves.) */
+  & [data-slot="sidebar-content"]:has(input) {
+    height: 100%;
+    & > div,
+    & > div > div {
+      min-height: 0;
+    }
+    /* position keeps the sr-only group headings inside the scroller. */
+    & > div > div > :last-child {
+      position: relative;
+      overflow-y: auto;
+      scrollbar-width: none;
+      margin: -4px;
+      padding: 4px;
     }
   }
   & div:has(> div > [role="group"]) {
@@ -81,7 +82,7 @@
   & [role="group"] > [data-slot="sidebar-menu"] {
     gap: 2px;
   }
-  & :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"]) {
+  & [data-slot="scroll-area-viewport"] {
     scrollbar-width: none !important;
     &::-webkit-scrollbar {
       width: 0;

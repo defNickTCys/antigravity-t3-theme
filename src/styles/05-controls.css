@@ -291,6 +291,10 @@
 ):has(input:focus:placeholder-shown) {
   border-color: color-mix(in srgb, var(--agy-fg) 48%, transparent) !important;
   box-shadow: none !important;
+  /* The placeholder steps back so it never competes with the blinking caret. */
+  & input::placeholder {
+    opacity: 0.45;
+  }
 }
 
 :root :is([data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]) {

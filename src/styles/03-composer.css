@@ -151,11 +151,35 @@
     &.h-28 {
       width: 168px !important;
       height: 34px !important;
+      border-color: var(--agy-line-subtle) !important;
       /* SnapShot's caption becomes one centred row on T3's own scrim, clear of remove. */
       & > .bg-linear-to-t {
         inset: 0;
-        padding: 0 22px 0 4px;
+        padding: 0 24px 0 5px;
         --tw-gradient-to: var(--tw-gradient-via);
+        & > :first-child {
+          width: 22px;
+          height: 22px;
+        }
+        & div {
+          line-height: 12px;
+        }
+        & button {
+          width: 12px;
+          height: 12px;
+        }
+      }
+      /* Remove rests quietly, centred at the end of the caption. */
+      & > .right-1 {
+        top: 8px;
+        & > button {
+          background: transparent;
+          border: 0;
+          color: var(--agy-stage-fg);
+          &:hover {
+            background: var(--agy-stage-line) !important;
+          }
+        }
       }
     }
     &:is(.h-16, .h-28) {
@@ -430,23 +454,16 @@
 }
 
 /* ---------- Status, progress and waiting strips above the composer ----------
-   One compact card with tabular timers. The paint lives on ::before inside T3's own bottom
-   spacing, so the strip keeps its measured flow. */
+   One compact card with tabular timers. It reclaims part of the timeline's trailing spacer
+   so it sits close to the composer. */
 :is([data-thread-now-line], [data-chat-thread-status-line]) {
-  position: relative;
-  isolation: isolate;
-  padding: 6px 10px 14px 12px !important;
+  padding: 5px 9px 5px 11px !important;
+  margin-bottom: -12px;
   font-variant-numeric: tabular-nums;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 8px;
-    z-index: -1;
-    border: 1px solid var(--agy-line-subtle);
-    border-radius: var(--agy-radius-dialog);
-    background: var(--agy-inner);
-    box-shadow: var(--agy-depth-card);
-  }
+  border: 1px solid var(--agy-line-subtle);
+  border-radius: var(--agy-radius-dialog);
+  background: var(--agy-inner);
+  box-shadow: var(--agy-depth-card);
 }
 /* Composer banners (waiting, usage, approvals...) share the strip's solid Onyx surface; warning
    and error keep T3's semantic outline and tint. Queued messages sit in the same quiet well. */

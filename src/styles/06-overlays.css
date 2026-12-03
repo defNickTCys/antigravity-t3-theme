@@ -193,6 +193,16 @@
       background-color: color-mix(in srgb, var(--agy-stage-fg) 20%, transparent) !important;
     }
   }
+  /* Close hugs the media frame's top-right corner, staying inside when the media fills the
+     stage. Engines without anchor positioning keep T3's window corner. */
+  & > .isolate {
+    anchor-name: --agy-media;
+  }
+  & > button:first-of-type {
+    z-index: 20;
+    top: max(0px, anchor(--agy-media top) - 44px);
+    right: anchor(--agy-media right);
+  }
   & div:has(> span[aria-atomic="true"]) {
     width: fit-content;
     max-width: 100%;
