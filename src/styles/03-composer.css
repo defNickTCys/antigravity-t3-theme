@@ -1,6 +1,6 @@
-/* ---------- Composer: concentric double border ----------
-   Outer shell 20px = inner card 16px + 4px pad (main chat AND side chat); context strip rides
-   on top. Logos and the T3 model picker stay intact.
+/* ---------- Composer: Antigravity Onyx concentric 21px/20px frame ----------
+   Outer shell 21px (1px pad + 4px --agy-composer-frame bezel) around inner 20px raised card
+   with specular top rim that brightens on :focus-within; context strip rides on top.
    The overlay floats at bottom:0 with a transparent background, so while a timeline is
    present it gets an opaque bottom mask (hero / new-thread screens are untouched). */
 [data-slot="composer-shell"]::before {
@@ -22,56 +22,271 @@
 [data-slot="composer-shell"] {
   display: flex;
   flex-direction: column;
-  background: var(--app-theme-surface, var(--agy-chrome));
+  background: var(--agy-composer-frame);
   border-radius: var(--agy-radius-composer);
-  padding: 4px;
-  box-shadow: 0 0 0 1px var(--agy-line), var(--agy-shadow-composer);
+  padding: 1px;
+  box-shadow: var(--agy-shadow-composer);
+  transition: var(--agy-composer-transition);
 }
 /* T3's .chat-composer-lane adds +3rem of inline padding per side from the WINDOW width, which
    squeezes the composer inside the narrow Side Chat pane by 96px: fill the pane (12px margins). */
 [data-side-chat-pane] .chat-composer-lane {
   padding-inline: 12px !important;
 }
-[data-slot="composer-shell"][data-context-row]:has([data-composer-context-control]) {
-  padding-top: 0;
-}
-[data-slot="composer-shell"][data-context-row] > :has([data-slot="composer-context-strip"]) {
-  order: -1;
+[data-slot="composer-shell"][data-context-row] {
+  &:has([data-composer-context-control]) {
+    padding-top: 0;
+  }
+  & > :has([data-slot="composer-context-strip"]) {
+    order: -1;
+  }
+  & [data-slot="composer-context-strip"] {
+    padding: 0;
+    min-height: 0;
+    &:has([data-composer-context-control]) {
+      padding: 4px 8px;
+    }
+  }
 }
 [data-slot="composer-shell"] [data-slot="composer-context-strip"] {
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-radius: var(--agy-radius-dialog) 16px 0 0;
-}
-[data-slot="composer-shell"][data-context-row] [data-slot="composer-context-strip"]:has([data-composer-context-control]) {
-  padding: 5px 10px 6px;
-}
-[data-slot="composer-shell"][data-context-row] [data-slot="composer-context-strip"]:not(:has([data-composer-context-control])) {
-  padding: 0;
-  min-height: 0;
+  border-radius: var(--agy-radius-composer-inner) var(--agy-radius-composer-inner) 0 0;
+  gap: 2px;
+  color: color-mix(in srgb, var(--agy-fg) 72%, transparent);
+  & > div {
+    gap: 2px;
+  }
+  & :is(button, [data-composer-context-control]):not(.text-warning, .text-destructive) {
+    color: inherit;
+    &:is(:hover, [data-popup-open]) {
+      color: var(--agy-fg);
+    }
+  }
+  /* Antigravity's 36px context row: 28px pills, 14px labels and icons. T3 keeps its own
+     item placement, which it measures to collapse labels. */
+  & button {
+    height: 28px;
+    font-size: 14px;
+    & > svg.lucide {
+      width: 14px;
+      height: 14px;
+    }
+  }
 }
 [data-slot="composer-host"] {
   background: var(--agy-inner);
 }
-[data-slot="composer-shell"] [data-slot="composer-host"] {
-  border-radius: var(--agy-radius-dialog) !important;
-  box-shadow: none !important;
-}
 /* The main surface sits inside a position:relative wrapper, so `inherit` resolved to 0px
-   (square corners on the attached banner): give it the concentric inner radius explicitly. */
-[data-slot="composer-shell"] [data-chat-composer-main-surface] {
-  border-radius: var(--agy-radius-dialog) !important;
-  box-shadow: var(--agy-depth-card) !important;
+   (square corners on the attached banner): give it the concentric inner 20px radius + specular rim. */
+[data-slot="composer-shell"] {
+  & [data-slot="composer-host"] {
+    border-radius: var(--agy-radius-composer-inner) !important;
+    box-shadow: none !important;
+  }
+  & [data-chat-composer-main-surface] {
+    border-radius: var(--agy-radius-composer-inner) !important;
+    box-shadow: var(--agy-composer-card-shadow) !important;
+    transition: var(--agy-composer-transition);
+    &::after {
+      border-radius: var(--agy-radius-composer-inner) !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+  &:focus-within [data-chat-composer-main-surface] {
+    box-shadow: var(--agy-composer-card-shadow-focus) !important;
+  }
 }
-[data-slot="composer-shell"] [data-chat-composer-main-surface]::after {
-  border-radius: var(--agy-radius-dialog) !important;
-  border-color: var(--agy-line) !important;
-  box-shadow: none !important;
+/* Compact inner composer (the measured composer form keeps T3's own box) and its attachments of
+   every type, matched to Antigravity: 34px bordered cards for image/video thumbnails and file
+   rows, 4px gaps, a corner remove button and a 1px hairline above a one-line editor. Cards sit
+   8px from the card edge, text 12px; the strip's padding leaves room for the corner button in
+   T3's scrolling variant. */
+[data-chat-composer-body] {
+  padding: 11px 11px 10px !important;
+  &:has(.snap-start, > .mb-3.flex-col) {
+    padding-top: 7px !important;
+  }
+  & .composer-tiptap {
+    min-height: calc(1lh + 8px);
+  }
+  & > div:is(:has(> .snap-start), .mb-3.flex-col) {
+    gap: 4px !important;
+    max-width: none;
+    margin: -4px -8px 8px !important;
+    padding: 4px;
+    border-bottom: 1px solid var(--agy-line-subtle);
+  }
+  /* Media followed by files reads as one attachment area. */
+  & > div:has(> .snap-start):has(+ .mb-3.flex-col) {
+    margin-bottom: 0 !important;
+    border-bottom: 0;
+  }
+  & .snap-start {
+    border-radius: 6px !important;
+    border-color: var(--agy-line) !important;
+    &[data-chat-composer-expanded-image="true"] {
+      background: var(--agy-tint) !important;
+    }
+    & > button:first-child {
+      transition: var(--agy-fade-transition);
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+    /* T3's square h-16 thumbnails shrink to 34px; wider snapshot cards keep their own size.
+       Remove sits on the top-right corner, upload retry bottom-left, draft warning top-left. */
+    &.h-16 {
+      width: 34px !important;
+      height: 34px !important;
+      overflow: visible;
+      & > :first-child {
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+      }
+      & > button:first-child:focus-visible {
+        outline: 2px solid var(--agy-focus-ring);
+        outline-offset: -2px;
+      }
+      & > .right-1 {
+        top: -4px;
+        right: -4px;
+      }
+      & > span.left-1 {
+        top: 1px;
+        left: 1px;
+        padding: 0;
+      }
+      & > button.left-1 {
+        bottom: 2px;
+        left: 2px;
+      }
+      & > span.bottom-0 {
+        padding: 0;
+        border-radius: 0 0 5px 5px;
+        font-size: 8px;
+        line-height: 10px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+  }
+  /* Non-image files: T3's stacked list becomes the same wrapping cards, keeping its file icon,
+     name, size/upload status and actions. */
+  & > .mb-3.flex-col {
+    flex-flow: row wrap;
+    & > div {
+      position: relative;
+      height: 34px;
+      max-width: 100%;
+      padding: 0 8px;
+      gap: 6px;
+      border: 1px solid var(--agy-line);
+      border-radius: 6px;
+      background: var(--agy-tint);
+      font-size: 10px;
+      font-weight: 500;
+      & > button:not([data-slot]) {
+        flex: 0 1 auto;
+        max-width: 96px;
+      }
+      & > .text-xs {
+        font-size: 10px;
+        font-weight: 400;
+      }
+      & > button[data-slot]:last-child {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+      }
+    }
+  }
+  /* Native attachment actions stay visible at Antigravity's 16px corner size. */
+  & .snap-start > button:is(.right-1, .left-1),
+  & .snap-start > .right-1 > button,
+  & > .mb-3.flex-col > div > button[data-slot]:last-child {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 0;
+    padding: 0 !important;
+    background: var(--agy-key);
+    border-color: var(--agy-line);
+    color: var(--agy-fg);
+    --tw-ring-shadow: 0 0 transparent;
+    &:hover {
+      background: var(--agy-inner);
+    }
+    & svg {
+      width: 12px !important;
+      height: 12px !important;
+      margin: 0;
+    }
+  }
 }
-[data-side-chat-pane] [data-slot="composer-shell"] [data-slot="composer-host"],
-[data-side-chat-pane] [data-slot="composer-shell"] [data-chat-composer-main-surface] {
-  border-radius: var(--agy-radius-dialog) !important;
+.node-composer-context-reference {
+  --context-chip-file: var(--agy-fg);
+  & [data-slot="context-chip"] {
+    background: var(--agy-tint);
+    border: 1px solid var(--agy-line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    gap: 4px;
+    transition: var(--agy-control-transition);
+    &:hover {
+      background: var(--agy-tint-strong);
+      border-color: var(--agy-line-strong);
+    }
+    & [data-slot="context-chip-label"] {
+      text-decoration: none !important;
+      & > span:last-child {
+        color: var(--muted-foreground);
+      }
+    }
+    /* Inline attached files inside the T3 prompt stream stay compact (22px) so they flow
+       naturally alongside typed prose while keeping a soft-tinted file-type icon badge. */
+    &:has(.text-3xs) {
+      height: 22px;
+      padding: 0 6px 0 4px;
+      gap: 5px;
+      font-size: 12px;
+      vertical-align: middle;
+      & > [data-slot="context-chip-label"] {
+        align-self: center;
+      }
+      & > svg[data-pierre-icon] {
+        width: 16px;
+        height: 14px;
+        padding: 1px;
+        border-radius: 3px;
+        background: color-mix(in srgb, currentColor 16%, transparent);
+      }
+    }
+  }
+}
+/* Inline and bottom padding only, so the extra top space T3 adds above pending-question
+   actions survives. */
+[data-chat-composer-footer="true"] {
+  padding-inline: 5px;
+  padding-bottom: 5px !important;
+  & > .me-2 {
+    margin-inline-end: 4px;
+  }
+  /* 28px footer actions; the circular send/stop button matches Antigravity (text actions such
+     as question "Submit" keep their own width). */
+  & button[class~="sm:size-7"],
+  & [data-chat-composer-actions="right"] button:is([class~="bg-message-action"], [class~="bg-destructive/90"])[class~="sm:w-8"] {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  /* Antigravity's send arrow points forward. */
+  & button[class~="bg-message-action"] > svg[viewBox="0 0 14 14"]:not(.animate-spin) {
+    width: 16px;
+    height: 16px;
+    rotate: 90deg;
+  }
 }
 [data-chat-composer-footer-controls="true"] {
   justify-content: flex-start !important;
@@ -79,28 +294,33 @@
 /* Raw footer buttons use the same standalone pill shape as slotted controls. */
 [data-chat-composer-footer-controls="true"] button:not(:where(
   [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
-)),
-[data-chat-composer-footer-controls="true"] button:not(:where(
-  [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
-))::before {
-  border-radius: var(--agy-radius-pill) !important;
+)) {
+  &,
+  &::before {
+    border-radius: var(--agy-radius-pill) !important;
+  }
+}
+[data-chat-composer-actions="right"] button[class~="bg-message-action"]:not(:disabled) {
+  box-shadow: var(--agy-send-shadow) !important;
 }
 /* Attached composer banners (e.g. "Usage limit reached"): sit flush inside the concentric
    composer shell with a clean 4px gap above the input card — zero overlap, zero bottom mask clip. */
-[data-slot="composer-shell"] [data-slot="composer-banner-attachment"] {
-  width: 100% !important;
-  margin-inline: 0 !important;
-  margin-bottom: 4px !important;
-}
-[data-slot="composer-shell"] [data-composer-banner-surface="attached"] {
-  --chat-composer-attachment-overlap: 0px !important;
-  border-radius: var(--agy-radius-dialog) !important;
-}
-[data-slot="composer-shell"] [data-composer-banner-surface="attached"]::before {
-  border-radius: var(--agy-radius-dialog) !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-  box-shadow: none !important;
+[data-slot="composer-shell"] {
+  & [data-slot="composer-banner-attachment"] {
+    width: 100% !important;
+    margin-inline: 0 !important;
+    margin-bottom: 4px !important;
+  }
+  & [data-composer-banner-surface="attached"] {
+    --chat-composer-attachment-overlap: 0px !important;
+    border-radius: var(--agy-radius-composer-inner) !important;
+    &::before {
+      border-radius: var(--agy-radius-composer-inner) !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      box-shadow: none !important;
+    }
+  }
 }
 /* On narrow composers (e.g. Side Chat / split pane), keep wrapped banner actions neatly
    left-aligned under the title instead of floating awkwardly on the bottom-right. */
@@ -137,39 +357,39 @@
   color: color-mix(in srgb, var(--agy-fg) 82%, transparent) !important;
   backdrop-filter: none !important;
   box-shadow: var(--agy-shadow-sm);
-}
-:root [data-scroll-to-end]:hover {
-  background: color-mix(in srgb, var(--agy-tint-strong), var(--agy-overlay)) !important;
-  border-color: var(--agy-line-strong) !important;
-  color: var(--agy-fg) !important;
-}
-:root [data-scroll-to-end] > svg {
-  width: 16px !important;
-  height: 16px !important;
-  flex-shrink: 0;
-}
-:root [data-scroll-to-end]:not(:has(> span)) {
-  width: 32px !important;
-  min-width: 32px !important;
-  padding: 0 !important;
-  gap: 0 !important;
-}
-:root [data-scroll-to-end]:has(> span) {
-  width: auto !important;
-  padding: 0 11px 0 9px !important;
-  gap: 5px !important;
-}
-:root [data-scroll-to-end] > span {
-  font-size: 12px !important;
-  line-height: 1;
-  font-weight: 500;
-  color: var(--agy-fg) !important;
-}
-:root [data-scroll-to-end] > span > span[aria-hidden="true"] {
-  display: none !important;
-}
-:root [data-scroll-to-end]::before {
-  display: none !important;
+  &:hover {
+    background: color-mix(in srgb, var(--agy-tint-strong), var(--agy-overlay)) !important;
+    border-color: var(--agy-line-strong) !important;
+    color: var(--agy-fg) !important;
+  }
+  & > svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
+  }
+  &:not(:has(> span)) {
+    width: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  &:has(> span) {
+    width: auto !important;
+    padding: 0 11px 0 9px !important;
+    gap: 5px !important;
+  }
+  & > span {
+    font-size: 12px !important;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--agy-fg) !important;
+    & > span[aria-hidden="true"] {
+      display: none !important;
+    }
+  }
+  &::before {
+    display: none !important;
+  }
 }
 /* The app's decorative layers inherit the radius (no corner "teeth") and the inner border
    is a single clean hairline (no inner glow). */
@@ -184,17 +404,19 @@
 }
 .composer-tiptap {
   caret-color: var(--agy-accent);
-}
-.composer-tiptap ::selection {
-  background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
+  & ::selection {
+    background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
+  }
 }
 
 /* Stop the main chat timeline scrollbar cleanly above the floating composer with a crisp pill cap,
    bounded by viewport height so short panes never collapse the track. */
-[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]) .messages-timeline-scroll::-webkit-scrollbar-track {
-  margin-top: 6px;
-  margin-bottom: min(136px, 28vh);
-}
-[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]):has([data-slot="composer-shell"][data-context-row] [data-composer-context-control]) .messages-timeline-scroll::-webkit-scrollbar-track {
-  margin-bottom: min(168px, 34vh);
+[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]) {
+  & .messages-timeline-scroll::-webkit-scrollbar-track {
+    margin-top: 6px;
+    margin-bottom: min(110px, 28vh);
+  }
+  &:has([data-slot="composer-shell"][data-context-row] [data-composer-context-control]) .messages-timeline-scroll::-webkit-scrollbar-track {
+    margin-bottom: min(146px, 34vh);
+  }
 }

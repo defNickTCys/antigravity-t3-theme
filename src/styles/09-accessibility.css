@@ -4,6 +4,8 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --agy-control-transition: none;
+    --agy-composer-transition: none;
+    --agy-fade-transition: none;
   }
 }
 
@@ -18,7 +20,7 @@
   [data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after,
   [data-workspace-area="panel"]::after {
     border: 1px solid CanvasText;
-    box-shadow: none;
+    box-shadow: none !important;
   }
   /* Single divider: the chat card drops its right edge next to the open inline panel. */
   [data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has(~ [data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"]))::after {
@@ -32,7 +34,10 @@
   [data-theme-library-card],
   [data-v2-item-type="todo_list"] > div[id]:not(:empty),
   [data-thread-panel-toggle] > button[aria-pressed="true"],
+  [data-sidebar-row][aria-current]:not([aria-current="false"]),
   [data-thread-item] [aria-current]:not([aria-current="false"]),
+  .node-composer-context-reference [data-slot="context-chip"],
+  [data-chat-composer-body] :is(.snap-start, .mb-3.flex-col > div),
   .chat-markdown-codeblock,
   .chat-markdown :not(pre) > code,
   :root [data-slot="dialog-popup"]:not([class*="bg-transparent"]):not(:has([data-variant="media-close"])),

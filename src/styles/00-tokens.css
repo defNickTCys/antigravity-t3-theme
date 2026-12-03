@@ -21,27 +21,40 @@
   --agy-tint-strong: color-mix(in srgb, var(--agy-fg) 11%, transparent);
   --agy-well: color-mix(in srgb, var(--agy-chrome) 70%, var(--agy-card));
   --agy-key: color-mix(in srgb, var(--agy-fg) 10%, var(--agy-inner));
+  --agy-composer-frame: var(--app-theme-surface, var(--agy-chrome));
+  --agy-row-selected: var(--sidebar-row-active, color-mix(in srgb, var(--agy-fg) 7.5%, var(--agy-chrome)));
   --agy-focus-ring: color-mix(in srgb, var(--agy-focus) 72%, var(--agy-fg));
 
   --agy-radius-row: 8px;
   --agy-radius-card: 12px;
   --agy-radius-dialog: 16px;
-  --agy-radius-composer: 20px;
+  --agy-radius-composer-inner: 20px;
+  --agy-radius-composer: 21px;
   --agy-radius-pill: 9999px;
 
   /* Only paint properties transition. Accessibility overrides this list with none. */
   --agy-control-transition: color 120ms ease, background-color 120ms ease,
     border-color 120ms ease, box-shadow 120ms ease;
+  --agy-composer-transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --agy-fade-transition: opacity 120ms ease;
   --agy-shadow-ink: black;
 
   /* Antigravity tactile depth: subtle 1px top specular rim + soft ambient elevation. */
   --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 5.5%, transparent);
+  --agy-rim-row: inset 0 1px 0 color-mix(in srgb, white 6.7%, transparent);
   --agy-shadow-sm: 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 24%, transparent);
   --agy-key-shadow: var(--agy-rim-top), inset 0 0 0 1px var(--agy-line-subtle), var(--agy-shadow-sm);
   --agy-well-inset: inset 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 22%, transparent);
   --agy-depth-card: var(--agy-rim-top), 0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 32%, transparent);
-  --agy-shadow-composer: 0 4px 18px -4px color-mix(in srgb, var(--agy-shadow-ink) 48%, transparent),
-    0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 28%, transparent);
+  --agy-shadow-composer: var(--agy-well-inset), 0 0 0 4px var(--agy-composer-frame), 0 0 0 5px var(--agy-line),
+    0 18px 40px -12px color-mix(in srgb, var(--agy-shadow-ink) 36%, transparent);
+  --agy-composer-card-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), 0 0 0 1px var(--agy-line),
+    0 3px 10px -2px color-mix(in srgb, var(--agy-shadow-ink) 28%, transparent);
+  --agy-composer-card-shadow-focus: inset 0 1px 0 color-mix(in srgb, white 11%, transparent), 0 0 0 1px var(--agy-line-strong),
+    0 6px 16px -3px color-mix(in srgb, var(--agy-shadow-ink) 34%, transparent);
+  --agy-send-shadow: inset 0 1px 0 color-mix(in srgb, white 28%, transparent),
+    inset 0 -1.5px 0 color-mix(in srgb, var(--agy-shadow-ink) 12%, transparent), var(--agy-shadow-sm);
+  --agy-row-selected-shadow: var(--agy-rim-row), inset 0 0 0 1px var(--agy-line-subtle);
   --agy-shadow-pop: var(--agy-rim-top),
     0 10px 28px -6px color-mix(in srgb, var(--agy-shadow-ink) 46%, transparent),
     0 2px 6px color-mix(in srgb, var(--agy-shadow-ink) 26%, transparent);
@@ -58,6 +71,7 @@
 }
 :root[data-theme-id="antigravity-high-contrast"] {
   --agy-key-shadow: var(--agy-rim-top), inset 0 0 0 1px var(--agy-line-strong), var(--agy-shadow-sm);
+  --agy-row-selected-shadow: var(--agy-rim-row), inset 0 0 0 1px var(--agy-line-strong);
   --agy-scroll-thumb: color-mix(in srgb, var(--agy-fg) 50%, transparent);
   --agy-scroll-thumb-hover: color-mix(in srgb, var(--agy-fg) 72%, transparent);
 }
@@ -66,6 +80,7 @@
   --agy-shadow-ink: var(--agy-fg);
   --agy-focus-ring: var(--agy-focus);
   --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 85%, transparent);
+  --agy-rim-row: inset 0 1px 0 color-mix(in srgb, white 92%, transparent);
   --agy-tint: color-mix(in srgb, var(--agy-fg) 5%, transparent);
   --agy-tint-strong: color-mix(in srgb, var(--agy-fg) 9%, transparent);
   --agy-well: color-mix(in srgb, var(--agy-fg) 5.5%, var(--agy-card));
@@ -73,8 +88,13 @@
   --agy-well-inset: inset 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 4%, transparent);
   --agy-shadow-sm: 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 5%, transparent);
   --agy-depth-card: var(--agy-rim-top), 0 1px 2px color-mix(in srgb, var(--agy-shadow-ink) 6%, transparent);
-  --agy-shadow-composer: 0 3px 14px -4px color-mix(in srgb, var(--agy-shadow-ink) 10%, transparent),
-    0 1px 3px color-mix(in srgb, var(--agy-shadow-ink) 5%, transparent);
+  --agy-shadow-composer: var(--agy-well-inset), 0 0 0 4px var(--agy-composer-frame), 0 0 0 5px var(--agy-line),
+    0 12px 28px -10px color-mix(in srgb, var(--agy-shadow-ink) 4%, transparent);
+  --agy-composer-card-shadow: inset 0 1px 0 white, 0 0 0 1px var(--agy-line), var(--agy-shadow-sm);
+  --agy-composer-card-shadow-focus: inset 0 1px 0 white, 0 0 0 1px var(--agy-line-strong),
+    0 4px 12px -2px color-mix(in srgb, var(--agy-shadow-ink) 5%, transparent);
+  --agy-send-shadow: inset 0 1px 0 color-mix(in srgb, white 32%, transparent),
+    inset 0 -1.5px 0 color-mix(in srgb, var(--agy-shadow-ink) 12%, transparent), var(--agy-shadow-sm);
   --agy-shadow-pop: var(--agy-rim-top),
     0 10px 28px -6px color-mix(in srgb, var(--agy-shadow-ink) 12%, transparent),
     0 2px 6px color-mix(in srgb, var(--agy-shadow-ink) 6%, transparent);
