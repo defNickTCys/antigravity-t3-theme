@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Sync built dist/<id>.t3-theme.json themes into an open T3 Code Web tab via local CDP.
 
-Dev-only helper (Python 3 stdlib only, loopback 127.0.0.1 only) that updates
-`localStorage["t3code:themes:v1"]` in an open `https://app.t3.codes/` tab exposed
-by Chrome's remote debugging port (`--remote-debugging-port=9222`) and reloads
-the tab for immediate visual QA without manual JSON re-import.
+Dev-only helper (Python 3.10+ stdlib only, loopback 127.0.0.1 only) that reads,
+validates, merges in Python, and writes `localStorage["t3code:themes:v1"]` in
+matching `https://app.t3.codes/` tabs exposed by Chrome's remote debugging port
+(`--remote-debugging-port=9222`), reloading them for immediate visual QA.
 
 Usage:
   python -I -X utf8 scripts/sync_web_theme.py [--if-open] [--dry-run]
@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import http.client
 import json
 import math
 import os
@@ -30,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 DEFAULT_THEMES = ("antigravity", "antigravity-high-contrast")
 DEFAULT_PORT = 9222
-DEFAULT_ORIGIN = "https://app.t3.codes/"
+DEFAULT_ORIGIN = "https://app.t3.codes"
 STORAGE_THEMES_KEY = "t3code:themes:v1"
 STORAGE_ACTIVE_KEY = "t3code:theme"
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost"})
@@ -46,9 +47,18 @@ class SyncError(Exception):
     pass
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise SyncError(f"refusing unexpected HTTP redirect ({code}) from local CDP endpoint")
+
+
 def _format_num(value: float, places: int) -> str:
     text = f"{value:.{places}f}".rstrip("0").rstrip(".")
     return "0" if text in ("", "-0") else text
+
+
+def _cbrt(value: float) -> float:
+    return math.copysign(abs(value) ** (1.0 / 3.0), value)
 
 
 def _srgb_to_linear(channel: int) -> float:
@@ -74,7 +84,7 @@ def hex_to_oklch(value: str) -> str:
     l_cone = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b
     m_cone = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b
     s_cone = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b
-    l_c, m_c, s_c = math.cbrt(l_cone), math.cbrt(m_cone), math.cbrt(s_cone)
+    l_c, m_c, s_c = _cbrt(l_cone), _cbrt(m_cone), _cbrt(s_cone)
 
     lightness = 0.2104542553 * l_c + 0.7936177850 * m_c - 0.0040720468 * s_c
     a_axis = 1.9779984951 * l_c - 2.4285922050 * m_c + 0.4505937099 * s_c
@@ -154,6 +164,22 @@ def load_web_entry(theme_id: str, dist_dir: Path | None = None) -> dict:
     return theme_to_web_entry(data)
 
 
+def parse_stored_themes(raw: str | None) -> list[dict]:
+    """Parse existing localStorage['t3code:themes:v1'] strictly (fail closed on corruption)."""
+    if raw is None or raw == "":
+        return []
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise SyncError(f"refusing to overwrite corrupted {STORAGE_THEMES_KEY}: {exc}") from exc
+    if not isinstance(parsed, list):
+        raise SyncError(
+            f"refusing to overwrite unexpected {STORAGE_THEMES_KEY} schema "
+            f"(expected JSON array, got {type(parsed).__name__})"
+        )
+    return parsed
+
+
 def merge_web_themes(existing: list[dict], updates: list[dict]) -> list[dict]:
     """Replace matching theme IDs in place while preserving unrelated user themes."""
     by_id = {entry["id"]: entry for entry in updates}
@@ -172,6 +198,29 @@ def merge_web_themes(existing: list[dict], updates: list[dict]) -> list[dict]:
             merged.append(entry)
             seen.add(entry["id"])
     return merged
+
+
+def normalize_origin(url: str) -> tuple[str, str, int]:
+    """Return canonical (scheme, hostname, port) for exact origin matching."""
+    parsed = urllib.parse.urlparse(url)
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise SyncError(f"invalid URL port in '{url}'") from exc
+    scheme = parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    if scheme not in ("http", "https") or not host:
+        raise SyncError(f"invalid origin URL: '{url}'")
+    if port is None:
+        port = 443 if scheme == "https" else 80
+    return scheme, host, port
+
+
+def url_matches_origin(target_url: str, expected_origin: tuple[str, str, int]) -> bool:
+    try:
+        return normalize_origin(target_url) == expected_origin
+    except SyncError:
+        return False
 
 
 # ---------- Minimal loopback-only RFC 6455 WebSocket + CDP client ----------
@@ -225,12 +274,16 @@ def _decode_ws_frame(sock: socket.socket, buf: bytearray | None = None) -> tuple
 
 def validate_loopback_ws_url(ws_url: str) -> tuple[str, int, str]:
     parsed = urllib.parse.urlparse(ws_url)
-    if parsed.scheme != "ws" or parsed.hostname not in LOOPBACK_HOSTS or parsed.port is None:
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise SyncError(f"invalid CDP WebSocket port in URL: {ws_url}") from exc
+    if parsed.scheme != "ws" or parsed.hostname not in LOOPBACK_HOSTS or port is None or not (1 <= port <= 65535):
         raise SyncError(f"refusing non-loopback CDP WebSocket URL: {ws_url}")
     path = parsed.path or "/"
     if parsed.query:
         path += f"?{parsed.query}"
-    return parsed.hostname, parsed.port, path
+    return parsed.hostname, port, path
 
 
 class LoopbackCdpClient:
@@ -285,7 +338,10 @@ class LoopbackCdpClient:
             if opcode in (0x1, 0x2, 0x0):
                 fragments.append(payload)
                 if fin:
-                    return b"".join(fragments).decode("utf-8")
+                    try:
+                        return b"".join(fragments).decode("utf-8")
+                    except UnicodeDecodeError as exc:
+                        raise SyncError(f"invalid UTF-8 in CDP WebSocket frame: {exc}") from exc
 
     def send(self, method: str, params: dict | None = None) -> dict:
         call_id = self._next_id
@@ -293,8 +349,12 @@ class LoopbackCdpClient:
         body = json.dumps({"id": call_id, "method": method, "params": params or {}}, ensure_ascii=False)
         self._sock.sendall(_encode_ws_frame(body.encode("utf-8")))
         while True:
-            msg = json.loads(self._recv_message())
-            if msg.get("id") == call_id:
+            raw_msg = self._recv_message()
+            try:
+                msg = json.loads(raw_msg)
+            except json.JSONDecodeError as exc:
+                raise SyncError(f"invalid JSON from CDP: {exc}") from exc
+            if isinstance(msg, dict) and msg.get("id") == call_id:
                 if "error" in msg:
                     raise SyncError(f"CDP {method} error: {msg['error']}")
                 return msg.get("result", {})
@@ -314,49 +374,64 @@ class LoopbackCdpClient:
         self.close()
 
 
-def discover_web_targets(port: int = DEFAULT_PORT, origin_prefix: str = DEFAULT_ORIGIN, timeout: float = 3.0) -> list[dict]:
+def _loopback_opener() -> urllib.request.OpenerDirector:
+    # Bypass HTTP_PROXY/HTTPS_PROXY and reject redirects so CDP requests stay strictly on 127.0.0.1.
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirectHandler())
+
+
+def discover_web_targets(port: int = DEFAULT_PORT, origin: str = DEFAULT_ORIGIN, timeout: float = 3.0) -> list[dict]:
+    if not (1 <= port <= 65535):
+        raise SyncError(f"invalid CDP port: {port}")
+    expected_origin = normalize_origin(origin)
     url = f"http://127.0.0.1:{port}/json/list"
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as resp:
+        with _loopback_opener().open(url, timeout=timeout) as resp:
             targets = json.loads(resp.read().decode("utf-8"))
-    except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
+    except SyncError:
+        raise
+    except (OSError, http.client.HTTPException, urllib.error.URLError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         raise SyncError(f"cannot reach Chrome CDP on 127.0.0.1:{port} ({exc})") from exc
+    if not isinstance(targets, list):
+        raise SyncError(f"unexpected CDP target list on 127.0.0.1:{port}")
     return [
         t for t in targets
         if isinstance(t, dict)
         and t.get("type") == "page"
         and isinstance(t.get("url"), str)
-        and t["url"].startswith(origin_prefix)
+        and url_matches_origin(t["url"], expected_origin)
         and isinstance(t.get("webSocketDebuggerUrl"), str)
     ]
 
 
-def build_sync_expression(entries: list[dict], active_theme: str | None) -> str:
-    entries_json = json.dumps(entries, ensure_ascii=False)
-    active_json = json.dumps(active_theme, ensure_ascii=False)
-    return (
-        "(() => {"
-        f" const key = {json.dumps(STORAGE_THEMES_KEY)};"
-        f" const updates = {entries_json};"
-        f" const activeId = {active_json};"
-        " let existing = [];"
-        " try { const raw = localStorage.getItem(key); if (raw) existing = JSON.parse(raw); } catch { existing = []; }"
-        " if (!Array.isArray(existing)) existing = [];"
-        " const byId = new Map(updates.map(t => [t.id, t]));"
-        " const seen = new Set();"
-        " const merged = [];"
-        " for (const item of existing) {"
-        "   if (item && typeof item === 'object' && typeof item.id === 'string' && byId.has(item.id)) {"
-        "     if (!seen.has(item.id)) { merged.push(byId.get(item.id)); seen.add(item.id); }"
-        "   } else { merged.push(item); }"
-        " }"
-        " for (const entry of updates) { if (!seen.has(entry.id)) { merged.push(entry); seen.add(entry.id); } }"
-        " localStorage.setItem(key, JSON.stringify(merged));"
-        f" if (activeId) localStorage.setItem({json.dumps(STORAGE_ACTIVE_KEY)}, activeId);"
-        " return { synced: updates.map(t => t.id), totalStored: merged.length, active: localStorage.getItem("
-        f"{json.dumps(STORAGE_ACTIVE_KEY)}) }};"
-        "})()"
-    )
+def _eval_value(cdp: LoopbackCdpClient, expression: str):
+    result = cdp.send("Runtime.evaluate", {"expression": expression, "returnByValue": True})
+    if "exceptionDetails" in result:
+        raise SyncError(f"Runtime.evaluate failed: {result['exceptionDetails']}")
+    return result.get("result", {}).get("value")
+
+
+def sync_target(cdp: LoopbackCdpClient, entries: list[dict], active_theme: str | None, reload_page: bool) -> int:
+    """Read, strictly parse, merge in Python, write back localStorage, and optionally reload."""
+    read_expr = f"localStorage.getItem({json.dumps(STORAGE_THEMES_KEY)})"
+    raw_stored = _eval_value(cdp, read_expr)
+    if raw_stored is not None and not isinstance(raw_stored, str):
+        raise SyncError(f"unexpected {STORAGE_THEMES_KEY} value type from browser")
+    existing = parse_stored_themes(raw_stored)
+    merged = merge_web_themes(existing, entries)
+
+    merged_json = json.dumps(merged, ensure_ascii=False)
+    write_parts = [
+        f"localStorage.setItem({json.dumps(STORAGE_THEMES_KEY)}, {json.dumps(merged_json, ensure_ascii=False)});"
+    ]
+    if active_theme is not None:
+        write_parts.append(
+            f"localStorage.setItem({json.dumps(STORAGE_ACTIVE_KEY)}, {json.dumps(active_theme, ensure_ascii=False)});"
+        )
+    write_expr = "(() => { " + " ".join(write_parts) + " return true; })()"
+    _eval_value(cdp, write_expr)
+    if reload_page:
+        cdp.send("Page.reload", {"ignoreCache": False})
+    return len(merged)
 
 
 def main() -> int:
@@ -364,7 +439,7 @@ def main() -> int:
     ap.add_argument("--themes", nargs="+", default=list(DEFAULT_THEMES), help="theme ids from dist/<id>.t3-theme.json")
     ap.add_argument("--set", dest="active_theme", default=None, help="also set active web theme id")
     ap.add_argument("--port", type=int, default=DEFAULT_PORT, help="local Chrome remote debugging port (default 9222)")
-    ap.add_argument("--origin", default=DEFAULT_ORIGIN, help="target URL prefix (default https://app.t3.codes/)")
+    ap.add_argument("--origin", default=DEFAULT_ORIGIN, help="exact target origin (default https://app.t3.codes)")
     ap.add_argument("--no-reload", action="store_true", help="update localStorage without reloading the tab")
     ap.add_argument("--if-open", action="store_true", help="exit 0 silently if CDP or a matching tab is not open")
     ap.add_argument("--dry-run", action="store_true", help="validate and report targets without writing or reloading")
@@ -378,12 +453,13 @@ def main() -> int:
                 raise SyncError(id_error)
             if args.active_theme not in args.themes:
                 raise SyncError(f"--set '{args.active_theme}' must be included in --themes")
+        normalize_origin(args.origin)
     except SyncError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
     try:
-        targets = discover_web_targets(port=args.port, origin_prefix=args.origin)
+        targets = discover_web_targets(port=args.port, origin=args.origin)
     except SyncError as exc:
         if args.if_open:
             print(f"note: skipped web sync ({exc})")
@@ -404,16 +480,10 @@ def main() -> int:
         print(f"[dry-run] would sync [{ids}] to {len(targets)} tab(s) on 127.0.0.1:{args.port}")
         return 0
 
-    expression = build_sync_expression(entries, args.active_theme)
     try:
-        for idx, target in enumerate(targets):
+        for target in targets:
             with LoopbackCdpClient(target["webSocketDebuggerUrl"]) as cdp:
-                if idx == 0:
-                    result = cdp.send("Runtime.evaluate", {"expression": expression, "returnByValue": True})
-                    if "exceptionDetails" in result:
-                        raise SyncError(f"Runtime.evaluate failed: {result['exceptionDetails']}")
-                if not args.no_reload:
-                    cdp.send("Page.reload", {"ignoreCache": False})
+                sync_target(cdp, entries, args.active_theme, reload_page=not args.no_reload)
     except (OSError, SyncError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

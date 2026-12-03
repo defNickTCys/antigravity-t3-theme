@@ -8,8 +8,8 @@
 **NEVER**
 - Push directly to `main`, force-push, bypass Git hooks (`--no-verify`, `git commit -n`), or run `gh pr merge` / `git merge` into `main` (`Protect main` ruleset + Opção B: approval and merge belong exclusively to the human operator).
 - Allow ephemeral workers or subagents to run `git commit`, `git push`, or `git merge` (only the Lead commits on a feature branch and opens a PR after inspecting `git diff`, gates, and cross-family verification).
-- Run consumer Antigravity profiles (`antigravity` / `AV` and `antigravity_2` / `AT`) in parallel on the same host, or read/extract OAuth tokens outside the official runtime (`ADR-031`: `AV`/`AT` usage is strictly sequential; parallelize cross-provider instead).
-- Create or enable global `hooks.json` in Agy ACP profiles or `~/.gemini/config/` (`ADR-030`: Antigravity hooks live exclusively in workspace `.agents/hooks.json`).
+- Run consumer Antigravity profiles (`antigravity` / `AV` and `antigravity_2` / `AT`) in parallel on the same host, or read/extract OAuth tokens outside the official runtime (`ecossistema-agentes` `ADR-031`: `AV`/`AT` usage is strictly sequential; parallelize cross-provider instead).
+- Create or enable global `hooks.json` in Agy ACP profiles or `~/.gemini/config/` (`ecossistema-agentes` `ADR-030`: Antigravity hooks live exclusively in workspace `.agents/hooks.json`).
 - Remove, hide, or discard native T3 Code features or icons, or hardcode hex colors inside `src/styles/*.css`.
 
 **ASK**
@@ -46,7 +46,7 @@
 - **Visual inspection is for validation only:** Use screenshots and live browser views strictly to audit and verify rendered results after applying code—never as raw reference to eyeball or recreate static snapshots.
 - For live inspection and debugging, use the **`chrome-devtools` MCP server** connected to `http://127.0.0.1:9222` (do not rely on native preview tabs when the external Chrome debugging instance is running).
 - List open pages first (`list_pages`), inspect console errors (`list_console_messages`), network errors (`list_network_requests`), and live DOM/computed styles directly against both **Google Antigravity** and **T3 Code Web** (`app.t3.codes`) side by side.
-- To sync freshly built themes into Desktop/local server and an open `app.t3.codes` Chrome `9222` tab for immediate visual QA, run `scripts/publish_local.py` followed by `python -I -X utf8 scripts/sync_web_theme.py --if-open`.
+- To sync freshly built themes into Desktop/local server and an open `app.t3.codes` Chrome `9222` tab for immediate visual QA, run `python -I -X utf8 scripts/publish_local.py --theme antigravity --set`, `python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast`, and `python -I -X utf8 scripts/sync_web_theme.py --if-open`.
 - Verify auto-focused popover/modal search fields (e.g., Model Picker, Find-in-Thread) against live Antigravity behavior so they stay calm (neutral border vs accent ring) when opened automatically.
 
 ## Documentation, SVGs & Spec-Driven Workflow
@@ -64,7 +64,7 @@
   - **Execution / implementation / UI / SVGs:** `Neon` / `Hydrogen High/XHigh` (Antigravity — SVG/visual) · `Sonnet` (Claude direct — UI/CSS) · `Terra` (`gpt-6.1-terra`, Codex).
   - **Architecture / deep audit / loop-breaker (>2 rounds):** `Carbon` / `Neon High` (Antigravity) · `Opus` (Claude direct) · `Astra` (`gpt-6.2-astra`) / `Sol` (Codex — heavy reasoning/review only, never routine executor).
 
-## Required gates before PR
+## Required gates before PR or merge
 
 - Run `python -I -X utf8 scripts/build.py --strict` and `python -I -X utf8 scripts/build.py --check --strict` (0 contrast warnings, UTF-16 within budget).
 - Run `python -I -X utf8 -m unittest discover -s tests -v` (all tests green).
