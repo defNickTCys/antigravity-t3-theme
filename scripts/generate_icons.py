@@ -96,6 +96,13 @@ LUCIDE_TO_MATERIAL: dict[str, str] = {
     "sun": "light-mode-outline-rounded",
     "moon": "dark-mode-outline-rounded",
     "sliders-horizontal": "tune-rounded",
+    "grip-vertical": "drag-indicator",
+    "git-branch": "alt-route-rounded",
+    "git-merge": "call-merge-rounded",
+    "git-pull-request-arrow": "fork-right-rounded",
+    "folder-git-2": "folder-code-outline-rounded",
+    "bot": "smart-toy-outline-rounded",
+    "hammer": "hardware-outline-rounded",
 }
 
 # Context-specific overrides where Antigravity intentionally uses a different glyph

@@ -420,7 +420,11 @@ class CssCompactionTests(unittest.TestCase):
     def test_issue_8_parity_selectors_budget_and_zero_hex_colors(self):
         css = build.load_css(build.DEFAULT_CSS_MODULES)
         units = len(css.encode("utf-16-le")) // 2
-        self.assertLessEqual(units, 85_000, f"compiled CSS exceeded 85,000 UTF-16 budget: {units}")
+        self.assertLessEqual(
+            units,
+            build.MAX_CSS,
+            f"compiled CSS exceeded T3 Code {build.MAX_CSS:,} UTF-16 contract: {units}",
+        )
 
         # No hardcoded hex colors in UI CSS modules (01-diff-colors owns semantic diff hexes).
         hex_re = re.compile(r"#[0-9a-fA-F]{3,8}\b")

@@ -1,7 +1,11 @@
-/* ---------- Terminal drawer ---------- */
-[data-thread-terminal-drawer] {
+/* ---------- Terminal: the drawer owns a divider, the panel surface is already framed ---------- */
+[data-thread-terminal-drawer]:not([data-terminal-owner="right-panel"]) {
   border-top-color: var(--agy-line-strong);
   box-shadow: inset 0 1px 0 var(--agy-line);
+}
+[data-thread-terminal-drawer][data-terminal-owner="right-panel"] {
+  border-top-color: transparent;
+  box-shadow: none;
 }
 [data-thread-terminal-drawer] > div.absolute.right-2.top-2 > div {
   border-radius: var(--agy-radius-pill) !important;

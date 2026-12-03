@@ -173,6 +173,37 @@
   }
 }
 
+/* Panel surfaces: calm preview address and find bars, quiet diff chrome. */
+[data-preview-view] {
+  & [data-surface-subheader] {
+    border-color: var(--agy-line-subtle);
+  }
+  & [data-slot="input-group"]:has([data-preview-url-input]) {
+    border-color: var(--agy-line-subtle);
+    background: var(--agy-tint);
+  }
+  & [role="search"] {
+    border-color: var(--agy-line);
+    border-radius: var(--agy-radius-card);
+    background: var(--agy-overlay);
+    box-shadow: var(--agy-shadow-pop);
+  }
+}
+button[data-diff-file-key]:hover,
+[data-diff-copy-path] > button:hover {
+  background-color: var(--agy-tint);
+}
+button[data-resolved-threads] {
+  font-variant-numeric: tabular-nums;
+  &[aria-expanded="true"] {
+    background-color: var(--agy-tint-strong);
+    box-shadow: inset 0 0 0 1px var(--agy-line);
+  }
+}
+[data-diffs-code-view-footer] {
+  border-color: var(--agy-line-subtle);
+}
+
 /* Header brand: T3 Code's own mark only, in calm Onyx contrast (crisp T3, quiet "Code").
    Route-agnostic: the home link's href differs between Web and Electron. Over a sidebar
    backdrop T3 paints the brand white, so the Onyx colors apply only to the plain variant. */

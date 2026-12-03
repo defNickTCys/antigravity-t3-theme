@@ -41,6 +41,14 @@ Distilled from `THEME_CSS_HOOKS`, `THEME_GUIDE` and the shipped styles and compo
 | Right-panel tabs | `[data-right-panel-tabbar]` scopes `[data-active-tab]` and `[data-selected-tab="true"]`. Nested buttons carry keyboard focus. |
 | Search | `[data-thread-find-bar]` contains an input group. Sidebar and `[data-workspace-area="settings-nav"]` own their search wrappers. Menu and combobox search wrappers are matched by the contained input. |
 | Menus and toasts | `[data-slot="menu-sub-trigger"]`, `[data-slot="toast-popup"]`, `[data-slot="toast-viewport"] > [data-position]` |
+| Thread timeline | `[data-thread-now-line]`, `[data-chat-thread-status-line]`, `[data-minimap-strip]` |
+| Composer | `[data-composer-banner-row]`, `[data-slot="composer-banner-actions"]`, `[data-slot="voice-input-pill"]` |
+| Sortable items | `[aria-roledescription="sortable"]` |
+| Preview and media | `[data-preview-url-input]`, `[data-preview-view]`, `--media-width` |
+| Diff files | `[data-diff-file-key]`, `[data-diff-copy-path]`, `[data-resolved-threads]` |
+| Terminal | `[data-terminal-owner]` |
+| Command menu | `[data-slot="command-group-label"]`, `[data-slot="command-shortcut"]`, `[data-slot="command-footer"]` |
+| Scheduled tasks | `#scheduled-task-prompt` |
 
 Portaled descendants such as a branch picker menu mount under the document body. Style the trigger through the Thread Details card and the menu through its own popup slot.
 

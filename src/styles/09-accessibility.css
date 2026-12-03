@@ -40,20 +40,15 @@
   [data-chat-composer-body] :is(.snap-start, .mb-3.flex-col > div),
   .chat-markdown-codeblock,
   .chat-markdown :not(pre) > code,
-  :root [data-slot="dialog-popup"]:not([class*="bg-transparent"]):not(:has([data-variant="media-close"])),
-  :root [data-slot="alert-dialog-popup"],
-  :root [data-slot="command-dialog-popup"],
-  :root [data-slot="sheet-popup"],
-  :root [data-slot="popover-popup"]:not(:has([data-thread-details-card])):not([data-variant="panel"]),
-  :root [data-slot="menu-popup"],
-  :root [data-slot="select-popup"],
-  :root [data-slot="combobox-popup"],
-  :root [data-slot="autocomplete-popup"],
-  :root [data-slot="preview-card-popup"],
-  :root [data-slot="toast-popup"],
-  :root [data-slot="toast-viewport"] > [data-position]:not(:has(> [data-slot="toast-popup"])),
-  :root [data-slot="tooltip-popup"],
-  :root [data-slot="group"] {
+  :root :is(
+    [data-slot="dialog-popup"]:not([class*="bg-transparent"]):not(:has([data-variant="media-close"])),
+    [data-slot="alert-dialog-popup"], [data-slot="command-dialog-popup"], [data-slot="sheet-popup"],
+    [data-slot="popover-popup"]:not(:has([data-thread-details-card])):not([data-variant="panel"]),
+    [data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="combobox-popup"],
+    [data-slot="autocomplete-popup"], [data-slot="preview-card-popup"], [data-slot="toast-popup"],
+    [data-slot="toast-viewport"] > [data-position]:not(:has(> [data-slot="toast-popup"])),
+    [data-slot="tooltip-popup"], [data-slot="group"]
+  ) {
     outline: 1px solid CanvasText;
   }
   [data-thread-details-card],
@@ -61,14 +56,21 @@
   :root [data-slot="alert-dialog-popup"] {
     outline-width: 2px;
   }
-  [data-thread-terminal-drawer] {
+  [data-thread-terminal-drawer]:not([data-terminal-owner="right-panel"]) {
     border-top: 1px solid CanvasText;
+  }
+  [data-chat-composer-stack] > [class~="bottom-full"]:has(h1)::before {
+    display: none !important;
+  }
+  :root [data-slot="dialog-popup"] div:has(> span[aria-atomic="true"]) button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
   [data-right-panel-tabbar] :is([data-active-tab="true"], [data-selected-tab="true"]) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
-  :root :is([data-slot="toggle"][data-pressed], [data-slot="toggle-group"] [data-slot="toggle"][data-pressed]) {
+  :root:root [data-slot="toggle"][data-pressed] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
