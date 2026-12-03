@@ -27,11 +27,42 @@
   padding: 1px;
   box-shadow: var(--agy-shadow-composer);
   transition: var(--agy-composer-transition);
-}
-/* T3's .chat-composer-lane adds +3rem of inline padding per side from the WINDOW width, which
-   squeezes the composer inside the narrow Side Chat pane by 96px: fill the pane (12px margins). */
-[data-side-chat-pane] .chat-composer-lane {
-  padding-inline: 12px !important;
+  /* The main surface sits inside a position:relative wrapper, so `inherit` resolved to 0px
+     (square corners on the attached banner): give it the concentric inner 20px radius + specular rim. */
+  & [data-slot="composer-host"] {
+    border-radius: var(--agy-radius-composer-inner) !important;
+    box-shadow: none !important;
+  }
+  & [data-chat-composer-main-surface] {
+    border-radius: var(--agy-radius-composer-inner) !important;
+    box-shadow: var(--agy-composer-card-shadow) !important;
+    transition: var(--agy-composer-transition);
+    &::after {
+      border-radius: var(--agy-radius-composer-inner) !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+  &:focus-within [data-chat-composer-main-surface] {
+    box-shadow: var(--agy-composer-card-shadow-focus) !important;
+  }
+  /* Attached composer banners (e.g. "Usage limit reached"): sit flush inside the concentric
+     composer shell with a clean 4px gap above the input card — zero overlap, zero bottom mask clip. */
+  & [data-slot="composer-banner-attachment"] {
+    width: 100% !important;
+    margin-inline: 0 !important;
+    margin-bottom: 4px !important;
+  }
+  & [data-composer-banner-surface="attached"] {
+    --chat-composer-attachment-overlap: 0px !important;
+    border-radius: var(--agy-radius-composer-inner) !important;
+    &::before {
+      border-radius: var(--agy-radius-composer-inner) !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      box-shadow: none !important;
+    }
+  }
 }
 [data-slot="composer-shell"][data-context-row] {
   &:has([data-composer-context-control]) {
@@ -78,27 +109,6 @@
 [data-slot="composer-host"] {
   background: var(--agy-inner);
 }
-/* The main surface sits inside a position:relative wrapper, so `inherit` resolved to 0px
-   (square corners on the attached banner): give it the concentric inner 20px radius + specular rim. */
-[data-slot="composer-shell"] {
-  & [data-slot="composer-host"] {
-    border-radius: var(--agy-radius-composer-inner) !important;
-    box-shadow: none !important;
-  }
-  & [data-chat-composer-main-surface] {
-    border-radius: var(--agy-radius-composer-inner) !important;
-    box-shadow: var(--agy-composer-card-shadow) !important;
-    transition: var(--agy-composer-transition);
-    &::after {
-      border-radius: var(--agy-radius-composer-inner) !important;
-      border-color: transparent !important;
-      box-shadow: none !important;
-    }
-  }
-  &:focus-within [data-chat-composer-main-surface] {
-    box-shadow: var(--agy-composer-card-shadow-focus) !important;
-  }
-}
 /* Compact inner composer (the measured composer form keeps T3's own box) and its attachments of
    every type, matched to Antigravity: 34px bordered cards for image/video thumbnails and file
    rows, 4px gaps, a corner remove button and a 1px hairline above a one-line editor. Cards sit
@@ -136,25 +146,43 @@
         opacity: 0.85;
       }
     }
-    /* T3's square h-16 thumbnails shrink to 34px; wider snapshot cards keep their own size.
+    /* T3's square h-16 thumbnails and 112px SnapShot cards (h-28) share the 34px strip.
        Remove sits on the top-right corner, upload retry bottom-left, draft warning top-left. */
-    &.h-16 {
-      width: 34px !important;
+    &.h-28 {
+      width: 168px !important;
       height: 34px !important;
-      overflow: visible;
-      & > :first-child {
-        position: relative;
-        overflow: hidden;
-        border-radius: 5px;
+      border-color: var(--agy-line-subtle) !important;
+      /* SnapShot's caption becomes one centred row on T3's own scrim, clear of remove. */
+      & > .bg-linear-to-t {
+        inset: 0;
+        padding: 0 24px 0 5px;
+        --tw-gradient-to: var(--tw-gradient-via);
+        & > :first-child {
+          width: 22px;
+          height: 22px;
+        }
+        & div {
+          line-height: 12px;
+        }
+        & button {
+          width: 12px;
+          height: 12px;
+        }
       }
-      & > button:first-child:focus-visible {
-        outline: 2px solid var(--agy-focus-ring);
-        outline-offset: -2px;
-      }
+      /* Remove rests quietly, centred at the end of the caption. */
       & > .right-1 {
-        top: -4px;
-        right: -4px;
+        top: 8px;
+        & > button {
+          background: transparent;
+          border: 0;
+          color: var(--agy-stage-fg);
+          &:hover {
+            background: var(--agy-stage-line) !important;
+          }
+        }
       }
+    }
+    &:is(.h-16, .h-28) {
       & > span.left-1 {
         top: 1px;
         left: 1px;
@@ -171,6 +199,25 @@
         line-height: 10px;
         overflow: hidden;
         white-space: nowrap;
+      }
+    }
+    &.h-16 {
+      width: 34px !important;
+      height: 34px !important;
+      overflow: visible;
+      & > :first-child {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+      }
+      & > button:first-child:focus-visible {
+        outline: 2px solid var(--agy-focus-ring);
+        outline-offset: -2px;
+      }
+      & > .right-1 {
+        top: -4px;
+        right: -4px;
       }
     }
   }
@@ -290,37 +337,22 @@
 }
 [data-chat-composer-footer-controls="true"] {
   justify-content: flex-start !important;
-}
-/* Raw footer buttons use the same standalone pill shape as slotted controls. */
-[data-chat-composer-footer-controls="true"] button:not(:where(
-  [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
-)) {
-  &,
-  &::before {
-    border-radius: var(--agy-radius-pill) !important;
+  /* Raw footer buttons use the same standalone pill shape as slotted controls. */
+  & button:not(:where(
+    [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
+  )) {
+    &,
+    &::before {
+      border-radius: var(--agy-radius-pill) !important;
+    }
+  }
+  /* Model selector label at Antigravity's 12px. */
+  & [data-chat-provider-model-picker] {
+    font-size: 12px !important;
   }
 }
 [data-chat-composer-actions="right"] button[class~="bg-message-action"]:not(:disabled) {
   box-shadow: var(--agy-send-shadow) !important;
-}
-/* Attached composer banners (e.g. "Usage limit reached"): sit flush inside the concentric
-   composer shell with a clean 4px gap above the input card — zero overlap, zero bottom mask clip. */
-[data-slot="composer-shell"] {
-  & [data-slot="composer-banner-attachment"] {
-    width: 100% !important;
-    margin-inline: 0 !important;
-    margin-bottom: 4px !important;
-  }
-  & [data-composer-banner-surface="attached"] {
-    --chat-composer-attachment-overlap: 0px !important;
-    border-radius: var(--agy-radius-composer-inner) !important;
-    &::before {
-      border-radius: var(--agy-radius-composer-inner) !important;
-      -webkit-mask-image: none !important;
-      mask-image: none !important;
-      box-shadow: none !important;
-    }
-  }
 }
 /* On narrow composers (e.g. Side Chat / split pane), keep wrapped banner actions neatly
    left-aligned under the title instead of floating awkwardly on the bottom-right. */
@@ -328,13 +360,13 @@
   [data-slot="composer-shell"] [data-composer-banner-row] {
     flex-wrap: wrap !important;
     row-gap: 4px !important;
-  }
-  [data-slot="composer-shell"] [data-composer-banner-row] > [data-slot="composer-banner-actions"] {
-    width: 100% !important;
-    margin-left: 0 !important;
-    padding-left: var(--composer-banner-icon-column, 24px) !important;
-    justify-content: flex-start !important;
-    gap: 8px !important;
+    & > [data-slot="composer-banner-actions"] {
+      width: 100% !important;
+      margin-left: 0 !important;
+      padding-left: var(--composer-banner-icon-column, 24px) !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+    }
   }
 }
 :root:not(.dark) [data-slot="composer-shell"] [data-composer-banner-surface="attached"][data-variant="warning"] {
@@ -409,14 +441,136 @@
   }
 }
 
-/* Stop the main chat timeline scrollbar cleanly above the floating composer with a crisp pill cap,
-   bounded by viewport height so short panes never collapse the track. */
-[data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has([data-chat-composer-overlay="true"]) {
+/* Stop each chat timeline scrollbar (Main and Side Chat) cleanly above its floating composer with
+   a crisp pill cap, bounded by viewport height so short panes never collapse the track. */
+[data-chat-column]:has([data-chat-composer-overlay="true"]) {
   & .messages-timeline-scroll::-webkit-scrollbar-track {
     margin-top: 6px;
     margin-bottom: min(110px, 28vh);
   }
   &:has([data-slot="composer-shell"][data-context-row] [data-composer-context-control]) .messages-timeline-scroll::-webkit-scrollbar-track {
     margin-bottom: min(146px, 34vh);
+  }
+}
+
+/* ---------- Status, progress and waiting strips above the composer ----------
+   One compact card with tabular timers. It reclaims part of the timeline's trailing spacer
+   so it sits close to the composer. */
+:is([data-thread-now-line], [data-chat-thread-status-line]) {
+  padding: 5px 9px 5px 11px !important;
+  margin-bottom: -12px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--agy-line-subtle);
+  border-radius: var(--agy-radius-dialog);
+  background: var(--agy-inner);
+  box-shadow: var(--agy-depth-card);
+}
+/* Composer banners (waiting, usage, approvals...) share the strip's solid Onyx surface; warning
+   and error keep T3's semantic outline and tint. Queued messages sit in the same quiet well. */
+[data-thread-queue],
+[data-composer-banner-surface] {
+  font-variant-numeric: tabular-nums;
+}
+[data-composer-banner-surface] {
+  &:not([data-variant="warning"], [data-variant="error"]) {
+    --chat-composer-attached-outline: var(--agy-line-subtle);
+  }
+  &::before {
+    background-color: var(--agy-inner) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+[data-thread-queue] ol [class~="border-dashed"] {
+  background-color: var(--agy-well);
+  &[class~="border-muted-foreground/40"] {
+    border-color: var(--agy-line-strong);
+  }
+}
+/* Inline actions in strips, banners, the queue and approval requests read as compact quiet pills. */
+:root :is(
+  [data-thread-now-line], [data-chat-thread-status-line], [data-thread-queue], [data-composer-banner-row],
+  [data-v2-item-type="approval_request"], section[class~="bg-background"]:has([data-approval-detail])
+) :is([data-slot="inline-button"], [data-slot="dialog-trigger"]) {
+  padding: 0 8px !important;
+  line-height: 20px;
+  border-radius: var(--agy-radius-pill) !important;
+  text-decoration: none !important;
+  &:not(:focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--agy-line-strong);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
+    box-shadow: 0 0 0 2px var(--agy-focus-ring) !important;
+  }
+  &:hover:not(:disabled) {
+    background-color: var(--agy-tint) !important;
+    color: var(--agy-fg) !important;
+  }
+}
+/* Stop / destructive actions get a restrained semantic highlight on hover only. */
+:root :is([data-thread-now-line], [data-chat-thread-status-line], [data-thread-queue], [data-composer-banner-row])
+  :is([data-slot="inline-button"], [data-slot="button"]):is([class*="text-destructive"], :has(svg.lucide-square, svg.lucide-circle-stop)):hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--app-theme-error, var(--destructive)) 12%, transparent) !important;
+  color: var(--app-theme-error-foreground, var(--destructive-foreground, var(--agy-fg))) !important;
+}
+[data-slot="voice-input-pill"]:not([class*="destructive"]) {
+  background-color: var(--agy-inner);
+  --tw-ring-color: var(--agy-line);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- New thread: composer anchored to the bottom, greeting and a quiet T3 mark centred ----------
+   T3's greeting wrapper (project, scratch and no-project headings; only drafts render it) fills
+   exactly the space above the live composer through CSS anchoring, so a tall composer never
+   collides with it and T3's measured stack, tab order and popover anchors stay untouched. The mark
+   shrinks first when space runs out. Short windows and older engines keep T3's centred layout. */
+@media (min-height: 561px) {
+  @supports (anchor-name: --a) {
+    [data-chat-composer-overlay="true"]:has([data-chat-composer-stack] > [class~="bottom-full"] h1) {
+      &::before {
+        flex: 1 0 0 !important;
+      }
+      & [data-chat-composer-stack] {
+        position: static;
+        & > :not([class~="bottom-full"]) {
+          anchor-name: --agy-hero-composer;
+        }
+      }
+      /* Items T3 hangs below a hero composer join the flow instead of leaving the window. */
+      & [class~="top-full"][class~="pt-4"] {
+        position: static;
+      }
+      & [data-chat-composer-stack] > [class~="bottom-full"] {
+        top: 0;
+        bottom: anchor(--agy-hero-composer top);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-inline: 12px;
+        pointer-events: none;
+        & > * {
+          pointer-events: auto;
+        }
+        &::before {
+          content: "";
+          flex: 0 1 68px;
+          min-height: 0;
+          width: 112px;
+          margin: 0 auto 24px;
+          background: var(--agy-fg);
+          opacity: var(--agy-hero-opacity, 0.15);
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='15.5 37 94.4 57'%3E%3Cpath d='M33.5 93V47.6H15.5V37H64.3V47.6H46.4V93ZM86.7 94C82.8 94 79 93.5 75.1 92.4 71.3 91.4 68 89.9 65.4 88L70.4 78C72.5 79.6 75 80.8 77.8 81.7 80.7 82.6 83.5 83.1 86.4 83.1 89.7 83.1 92.2 82.4 94.1 81.2 96 79.9 96.9 78.1 96.9 75.9 96.9 73.7 96.1 72.1 94.4 70.8 92.8 69.6 90.1 69 86.4 69H80.5V60.4L96.1 42.8 97.5 47.4H68.2V37H107.4V45.4L91.8 63.1 85.3 59.3H89C95.9 59.3 101.1 60.9 104.6 64 108.2 67.1 109.9 71 109.9 75.9 109.9 79 109.1 82 107.4 84.8 105.8 87.5 103.3 89.7 99.8 91.4 96.4 93.1 92.1 94 86.7 94Z'/%3E%3C/svg%3E") center / contain no-repeat,
+            linear-gradient(black 40%, transparent);
+          mask-composite: intersect;
+        }
+      }
+    }
+    :root:not(.dark) {
+      --agy-hero-opacity: 0.2;
+    }
+    :root[data-theme-id="antigravity-high-contrast"] {
+      --agy-hero-opacity: 0.35;
+    }
   }
 }

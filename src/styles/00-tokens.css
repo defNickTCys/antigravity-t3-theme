@@ -38,6 +38,10 @@
   --agy-composer-transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
   --agy-fade-transition: opacity 120ms ease;
   --agy-shadow-ink: black;
+  /* The expanded media viewer is a dark stage in every appearance. */
+  --agy-stage-scrim: black;
+  --agy-stage-fg: white;
+  --agy-stage-line: color-mix(in srgb, var(--agy-stage-fg) 14%, transparent);
 
   /* Antigravity tactile depth: subtle 1px top specular rim + soft ambient elevation. */
   --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 5.5%, transparent);

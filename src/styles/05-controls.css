@@ -113,19 +113,18 @@
 }
 
 /* Thread Details splits (including PR rows without role="group") use native flow and a single
-   divider. Repository disclosure groups have their own geometry. Avoid stacking container tint
-   under segment strong tint. */
+   divider. Repository disclosure groups have their own geometry. Only the segments paint: a faint
+   wash on the idle half and one soft tint on the hovered half, never a container tint below. */
 [data-thread-details-card] [class~="group/details-split"] {
   border-radius: var(--agy-radius-row);
-  background-color: transparent;
   overflow: visible;
   &:is(:hover, :has(> [data-popup-open])) > :is(button, a, [role="button"]):not(:hover):not([data-popup-open]) {
-    background-color: var(--agy-tint);
+    background-color: color-mix(in srgb, var(--agy-tint) 55%, transparent);
   }
   & > :is(button, a, [role="button"]) {
     background-color: transparent;
     &:is(:hover, [data-popup-open]) {
-      background-color: var(--agy-tint-strong) !important;
+      background-color: var(--agy-tint) !important;
     }
     &:first-child {
       &, &::before {
@@ -143,9 +142,33 @@
         border-end-end-radius: var(--agy-radius-row) !important;
       }
     }
+    /* A keyboard-focused half closes its own outline on all four corners. */
+    &:focus-visible {
+      position: relative;
+      z-index: 1;
+      &, &::before {
+        border-radius: var(--agy-radius-row) !important;
+      }
+    }
   }
   & > span[aria-hidden="true"] {
     background-color: var(--agy-line-strong);
+  }
+}
+/* T3 tints the split container with layered !important utilities; only an earlier layer wins. */
+@layer base {
+  [data-thread-details-card] [class~="group/details-split"] {
+    background-color: transparent !important;
+  }
+}
+/* The reorder grip sits fully inside the card's clipped frame. */
+[data-thread-details-card] button[aria-roledescription="sortable"] {
+  inset-inline-start: 0 !important;
+  width: 12px !important;
+  & svg {
+    width: 12px !important;
+    height: 12px !important;
+    flex-shrink: 0;
   }
 }
 
@@ -163,7 +186,7 @@
   :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
   label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
   [data-slot="menu-popup"] label > div.border-b:has(input),
-  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+  div:has(> [data-slot$="-start-addon"])
 ) {
   background: var(--agy-tint) !important;
   border: 1px solid var(--agy-line-subtle) !important;
@@ -186,11 +209,10 @@
     padding-inline-start: 24px !important;
   }
 }
-:root :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]) {
+:root [data-slot$="-start-addon"] {
   padding-inline-start: 12px !important;
 }
-:root div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
-  :is([data-slot="combobox-input"], [data-slot="autocomplete-input"]) {
+:root div:has(> [data-slot$="-start-addon"]) :is([data-slot="combobox-input"], [data-slot="autocomplete-input"]) {
   padding-inline-start: 34px !important;
 }
 :root [data-slot="input-group"]:has(:is([data-slot="combobox-input"], [data-slot="combobox-trigger"])) {
@@ -210,7 +232,7 @@
   :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
   label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
   [data-slot="menu-popup"] label > div.border-b:has(input),
-  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+  div:has(> [data-slot$="-start-addon"])
 ):is(:is(input, textarea):focus, :has(:is(input, textarea):focus)) {
   border-color: var(--agy-focus-ring) !important;
   outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
@@ -237,7 +259,7 @@
   :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
   label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
   [data-slot="menu-popup"] label > div.border-b:has(input),
-  div:has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"]))
+  div:has(> [data-slot$="-start-addon"])
 ) :is(
   input, textarea, [data-slot="input"], [data-slot="input-control"], [data-slot="number-field-input"],
   [data-slot="textarea"], [data-slot="textarea-control"], [data-slot="combobox-input"],
@@ -250,15 +272,29 @@
   --tw-ring-shadow: 0 0 transparent !important;
   &:is(:focus, :focus-visible, :focus-within) {
     border: 0 !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    outline: none !important;
-    --tw-ring-shadow: 0 0 transparent !important;
   }
 }
 :root :is([data-slot="popover-popup"], [data-slot="combobox-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"])
-  div.border-b:not([data-slot]):not(:where(label > div, :has(> :is([data-slot="combobox-start-addon"], [data-slot="autocomplete-start-addon"])))):has(input) {
+  div.border-b:not([data-slot]):not(:where(label > div, :has(> [data-slot$="-start-addon"]))):has(input) {
   border-bottom-color: var(--agy-line-subtle) !important;
+}
+
+/* Search fields that take focus by merely opening a popover, dialog or find bar stay calm while
+   empty (a neutral edge, still 3:1); typing brings the accent ring back. High Contrast keeps the
+   full ring and forced colors keep their outline. */
+:root:not([data-theme-id="antigravity-high-contrast"]) :is(
+  [data-slot$="-popup"]:not(:has([data-settings-page-scroll]))
+    :is(label > div.border-b, div:has(> [data-slot$="-start-addon"]), [data-slot="input-group"]:has([type="search"], [role="searchbox"], .lucide-search)),
+  [data-workspace-area="settings-nav"] div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
+  :is([data-thread-find-bar], [data-find-bar], [data-preview-view] [role="search"]) [data-slot="input-group"],
+  [data-preview-view] [role="search"][data-slot="input-group"]
+):has(input:focus:placeholder-shown) {
+  border-color: color-mix(in srgb, var(--agy-fg) 48%, transparent) !important;
+  box-shadow: none !important;
+  /* The placeholder steps back so it never competes with the blinking caret. */
+  & input::placeholder {
+    opacity: 0.45;
+  }
 }
 
 :root :is([data-slot="switch"], [data-slot="checkbox"], [data-slot="radio"]) {
@@ -307,6 +343,13 @@
     --tw-ring-shadow: 0 0 transparent !important;
   }
 }
+/* Dropdown menu rows use a finer ring: the highlight tint already marks the row, and menus that
+   focus their first row after keyboard use should not shout. */
+:root:root:not([data-theme-id="antigravity-high-contrast"]) :is(
+  [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"]
+):focus-visible {
+  box-shadow: inset 0 0 0 1px var(--agy-focus-ring) !important;
+}
 :root :is(
   [data-sidebar-row],
   [data-slot="group"] > :is(button, a, [data-slot="button"], [data-slot="menu-trigger"], [data-slot="popover-trigger"]),
@@ -331,9 +374,6 @@
    height inflation. @layer base so !important beats T3's `rounded-lg! p-1!` utilities
    (CSS Cascade 5 reverses layer order for !important). Keyboard focus keeps the theme ring. */
 @layer base {
-  .cl-userButton-root button.cl-userButtonTrigger,
-  [data-slot="sidebar-footer"] .cl-userButtonTrigger,
-  [data-slot="dialog-popup"] .cl-userButtonTrigger,
   button.cl-userButtonTrigger,
   .cl-userButtonBox,
   .cl-userButtonAvatarBox {

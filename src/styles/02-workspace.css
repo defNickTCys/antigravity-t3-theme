@@ -56,18 +56,6 @@
 [data-workspace-area="panel"] > header {
   background: transparent !important;
 }
-/* The Side Chat embeds a [data-chat-column] inside the secondary panel: it is NOT a card
-   (the panel is already framed and Side Chat has no window top bar). */
-[data-side-chat-pane] [data-chat-column] {
-  background: transparent !important;
-  outline: none;
-  border-radius: 0;
-  &::before,
-  &::after {
-    content: none !important;
-    display: none !important;
-  }
-}
 
 /* Secondary panel (Browser, Terminal, Files, Diff...): shares the chrome top strip and 12px card
    below --workspace-topbar-height. On Web & non-WCO Linux (no native caption buttons in top-right),
@@ -161,16 +149,41 @@
   }
 }
 [data-side-chat-pane] > div:first-child:has(> h2) {
-  padding-inline: 12px 10px !important;
-  border-bottom-color: var(--agy-line-subtle) !important;
-  gap: 4px;
+  padding-inline-end: 10px;
   & > h2 {
     color: var(--muted-foreground);
-    font-weight: 500;
   }
-  & :is(button, [data-slot="button"]) {
-    border-radius: var(--agy-radius-pill) !important;
+}
+
+/* Panel surfaces: calm preview address and find bars, quiet diff chrome. */
+[data-preview-view] {
+  & [data-surface-subheader] {
+    border-color: var(--agy-line-subtle);
   }
+  & [data-slot="input-group"]:has([data-preview-url-input]) {
+    border-color: var(--agy-line-subtle);
+    background: var(--agy-tint);
+  }
+  & [role="search"] {
+    border-color: var(--agy-line);
+    border-radius: var(--agy-radius-card);
+    background: var(--agy-overlay);
+    box-shadow: var(--agy-shadow-pop);
+  }
+}
+button[data-diff-file-key]:hover,
+[data-diff-copy-path] > button:hover {
+  background-color: var(--agy-tint);
+}
+button[data-resolved-threads] {
+  font-variant-numeric: tabular-nums;
+  &[aria-expanded="true"] {
+    background-color: var(--agy-tint-strong);
+    box-shadow: inset 0 0 0 1px var(--agy-line);
+  }
+}
+[data-diffs-code-view-footer] {
+  border-color: var(--agy-line-subtle);
 }
 
 /* Header brand: T3 Code's own mark only, in calm Onyx contrast (crisp T3, quiet "Code").

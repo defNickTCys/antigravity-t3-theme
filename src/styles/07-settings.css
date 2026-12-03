@@ -11,11 +11,36 @@
     border-bottom-color: var(--agy-line-subtle);
   }
   & [data-workspace-area="settings-nav"] [data-settings-section] {
-    border-radius: 10px;
+    height: auto;
+    min-height: 30px;
+    border-radius: var(--agy-radius-row);
+  }
+  /* Antigravity rhythm: a centred reading column, 54px rows and quiet section titles. */
+  & [data-settings-page-scroll] [class~="max-w-4xl"] {
+    max-width: 44rem;
+  }
+  & [data-settings-scroll-target] h2 {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  & [data-slot="settings-row"] {
+    padding-block: 10px;
+    padding-inline: 12px;
   }
   & .border-border:not([aria-checked="true"], [aria-pressed="true"], [data-checked], [data-selected="true"], [data-state="checked"]),
   & .divide-border > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--agy-line-subtle);
+  }
+}
+@media (min-width: 640px) {
+  :root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) {
+    max-width: 66rem;
+    max-height: 50rem;
+  }
+}
+@media (min-width: 768px) {
+  :root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
+    width: 13rem;
   }
 }
 :root.dark [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
@@ -34,13 +59,30 @@
 /* Settings nav: gently tighter spacing so every section fits the desktop dialog. Short
    viewports still scroll, with no visible track. */
 :root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) {
+  /* The search stays pinned and only the section list under it scrolls. (Sticky cannot work
+     here: T3's overflow-x:hidden content box is itself a scrollport that never moves.) */
+  & [data-slot="sidebar-content"]:has(input) {
+    height: 100%;
+    & > div,
+    & > div > div {
+      min-height: 0;
+    }
+    /* position keeps the sr-only group headings inside the scroller. */
+    & > div > div > :last-child {
+      position: relative;
+      overflow-y: auto;
+      scrollbar-width: none;
+      margin: -4px;
+      padding: 4px;
+    }
+  }
   & div:has(> div > [role="group"]) {
     gap: 12px;
   }
   & [role="group"] > [data-slot="sidebar-menu"] {
     gap: 2px;
   }
-  & :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"]) {
+  & [data-slot="scroll-area-viewport"] {
     scrollbar-width: none !important;
     &::-webkit-scrollbar {
       width: 0;

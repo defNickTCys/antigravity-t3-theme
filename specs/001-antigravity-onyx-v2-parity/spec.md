@@ -71,7 +71,7 @@ Track and close sequentially via **1 Issue = 1 short thread = 1 PR (`Closes #N`)
 - **Issue #11 (P2):** Community distribution (`t3themes.com` / `SunkenInTime/t3-themes` & X launch post when approved).
 
 ## Success Criteria
-- `scripts/build.py --check --strict`: `0` contrast warnings, compiled CSS `<= 85,000` UTF-16 code units.
+- `scripts/build.py --check --strict`: `0` contrast warnings, compiled CSS `<= 100,000` UTF-16 code units. Keep CSS clean and non-duplicated; do not obfuscate `--agy-*` tokens or drop SVG escaping or `-webkit-mask-*` compatibility to chase an artificial cap.
 - `unittest`: all existing + new compiler tests green.
 - Live Chrome (`9222`) visual sign-off on T3 Code Web + Desktop parity against live Antigravity (`0` console/network errors).
 - `gitleaks` & privacy scan `0` findings; CI `Verify theme build, tests & docs` green on PR.

@@ -46,6 +46,10 @@
     border: 0;
     border-bottom: 1px solid var(--agy-line-subtle);
     border-right: 1px solid var(--agy-line-subtle);
+    padding: 8px 12px !important;
+  }
+  & tbody tr:hover td {
+    background: color-mix(in srgb, var(--agy-fg) 3%, var(--agy-card));
   }
   & th:last-child,
   & td:last-child {
@@ -94,9 +98,16 @@
   box-shadow: var(--agy-depth-card);
   overflow: hidden;
 }
+/* One header for every code, text and composer block: T3's pt-1.5 / pb-0 sat the actions on the
+   hairline, so they are centred, and a pressed toggle reads as a tinted peer of copy. */
 .chat-markdown-codeblock-header {
   background: transparent !important;
   box-shadow: inset 0 -1px 0 var(--agy-line);
+  padding-block: 4px;
+  & [aria-pressed="true"] {
+    background: var(--agy-tint-strong);
+    color: var(--agy-fg);
+  }
 }
 
 /* Markdown artifact cards, plan / render frames, todo lists, approvals. */
@@ -166,8 +177,7 @@
   padding: 10px 12px;
 }
 /* Intermediate turn artifacts stay calm and muted: only the final answer is bright. */
-[data-work-entry-id] .text-secondary-label,
-[data-timeline-row-kind="work"] .text-secondary-label {
+:is([data-work-entry-id], [data-timeline-row-kind="work"]) .text-secondary-label {
   color: color-mix(in srgb, var(--agy-fg) 64%, transparent) !important;
 }
 [data-work-entry-id]:hover .text-secondary-label {
@@ -196,16 +206,56 @@
   border-radius: 10px;
   border: 1px solid var(--agy-line);
 }
-[data-v2-item-type="approval_request"] {
-  border-radius: 14px;
-  border-color: var(--agy-line);
+/* Sent image / video tiles and file cards share the composer's hairline card language. */
+[data-message-role="user"] :is([class~="border-border/80"], [class~="w-64"][class~="bg-message"]) {
+  border: 1px solid var(--agy-line);
+  border-radius: var(--agy-radius-card);
+}
+[data-message-role="user"] .grid > [class~="bg-background/70"] {
+  background-color: var(--agy-tint);
+}
+/* Expanded reasoning hangs from one calm hairline. */
+[data-v2-item-type="reasoning"] > div[id]:not(:empty) {
+  border-inline-start: 1px solid var(--agy-line);
+  padding-inline-start: 12px;
+}
+/* Approval / permission requests, inline or from a child thread: one quiet card with the command
+   in a code well. Composer and dialog approvals take their banner / overlay surfaces. */
+:is([data-v2-item-type="approval_request"], section[class~="bg-background"]:has([data-approval-detail])) {
+  border: 1px solid var(--agy-line);
+  border-radius: var(--agy-radius-card);
+  background: var(--agy-inner);
+  box-shadow: var(--agy-depth-card);
+  padding: 8px 10px;
+}
+:root:not(.dark) :is([data-v2-item-type="approval_request"], section[class~="bg-background"]:has([data-approval-detail])) {
+  background: var(--agy-tint);
+}
+[data-approval-detail] {
+  border: 1px solid var(--agy-line);
+  border-radius: var(--agy-radius-row);
+  background: var(--agy-code);
+  padding: 8px 10px;
 }
 
 /* Sub-agent group cards. */
 [data-subagent-group] {
-  border-radius: 14px;
+  border-radius: var(--agy-radius-card);
   border-color: var(--agy-line);
   background: var(--agy-inner);
+  box-shadow: var(--agy-depth-card);
+  font-variant-numeric: tabular-nums;
+}
+/* The waiting glyph turns slowly while the thread is still working. */
+@keyframes agy-wait-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-thread-now-line] svg:is(.lucide-circle-dashed, .lucide-circle-dot-dashed) {
+    animation: agy-wait-turn 8s linear infinite;
+  }
 }
 
 /* Work / tool rows: colour and border accents only. */
@@ -218,11 +268,16 @@
   background: color-mix(in srgb, var(--agy-accent) 30%, transparent);
 }
 
-/* Side conversation timeline minimap: Antigravity circular dots + solid Onyx preview card. */
+/* Timeline minimap (Main and Side Chat): Antigravity circular dots + solid Onyx preview card.
+   T3 measures the hit strip from the free gutter, so its left / width stay native; the dots sit
+   inside even the narrowest 8px strip, and rows keep a little air beside tables and cards. */
+.messages-timeline-row-frame {
+  padding-inline: 4px;
+}
 [data-minimap-strip] {
   width: 5px !important;
   height: 5px !important;
-  left: 2px;
+  left: 1.5px;
   border-radius: var(--agy-radius-pill) !important;
   transform-origin: center !important;
   --tw-scale-x: 1 !important;
@@ -239,6 +294,11 @@
     border-radius: var(--agy-radius-pill) !important;
     background-color: var(--agy-fg) !important;
   }
+}
+/* Like Antigravity's Side Question, the narrow Side Chat rests without a side minimap: T3's stays
+   available on hover and keyboard focus. */
+[data-side-chat-pane] [data-testid="timeline-minimap"]:not(:hover, :focus-within) {
+  opacity: 0;
 }
 [class~="group/minimap"] .dropdown-glass {
   background: var(--agy-overlay) !important;

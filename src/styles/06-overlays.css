@@ -1,9 +1,6 @@
 /* ---------- Overlays, Modals, Sheets, Command Palette & Toasts (ALL overlay primitives) ----------
    Solid flat surface, 1px hairline, Onyx shadow — zero blurred glass. */
-:root [data-slot="dialog-backdrop"],
-:root [data-slot="alert-dialog-backdrop"],
-:root [data-slot="command-dialog-backdrop"],
-:root [data-slot="sheet-backdrop"] {
+:root :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"], [data-slot="command-dialog-backdrop"], [data-slot="sheet-backdrop"]) {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -50,6 +47,11 @@
   border-radius: var(--agy-radius-row);
   box-shadow: var(--agy-shadow-sm);
 }
+/* Search popups own their outer frame; their list must not draw a second one. */
+:root :is([data-slot="combobox-popup"], [data-slot="autocomplete-popup"], [data-slot="popover-popup"]:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"]))) :is([data-slot="combobox-list"], [data-slot="autocomplete-list"], [data-slot="command"], [cmdk-root], [role="listbox"]) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
 /* Unified list/menu items across all popups: clean 8px rows, calm Antigravity hover tint. */
 :root :is(
   [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
@@ -67,10 +69,12 @@
 
 /* ---------- Model Picker Popover: clean Antigravity distribution & spacing ---------- */
 :root [data-slot="popover-popup"]:has([data-model-picker-content]) {
+  background: var(--agy-overlay);
   border-radius: var(--agy-radius-dialog);
   overflow: hidden;
 }
 :root [data-model-picker-sidebar] {
+  background: var(--agy-inner);
   width: 48px !important;
   min-width: 48px !important;
   padding: 0;
@@ -93,11 +97,19 @@
   right: 2px !important;
 }
 :root [data-model-picker-content] {
-  background: transparent;
+  background: var(--agy-surface);
   border-color: var(--agy-line-subtle);
+}
+:root [data-model-picker-content] > div:has(label > div.border-b input) {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--agy-line-subtle);
+}
+:root [data-model-picker-content] :is([role="listbox"], [data-slot="command-list"], [cmdk-list]) {
+  align-content: safe center;
 }
 
 :root [data-model-picker-effort] {
+  background: var(--agy-surface);
   padding: 6px;
   border-color: var(--agy-line-subtle);
 }
@@ -119,6 +131,107 @@
   border-radius: var(--agy-radius-card) !important;
   backdrop-filter: none !important;
   box-shadow: var(--agy-shadow-pop);
+}
+
+/* ---------- Command palette typography ---------- */
+:root [data-slot="command-group-label"] {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+:root [data-slot="command-shortcut"] {
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+:root [data-slot="command-footer"] {
+  border-top-color: var(--agy-line-subtle);
+  background: transparent;
+  font-size: 12px;
+}
+
+/* ---------- Dialog forms: drop zones, code / prompt wells and floating editor panels ---------- */
+:root :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"], [data-slot="sheet-footer"]) {
+  border-color: var(--agy-line-subtle);
+}
+/* Resting drop zones only: T3's drag-over state (border-ring + accent wash) stays native. */
+:root [data-slot="dialog-popup"] [class~="border-dashed"]:not([class~="border-ring"]) {
+  border-color: var(--agy-line-strong);
+  border-radius: var(--agy-radius-card);
+  background-color: var(--agy-tint);
+}
+:root [data-slot="dialog-popup"] :is([data-slot="textarea-control"], [class~="rounded-xl"][class~="border-input"]:has(textarea)) {
+  border-radius: var(--agy-radius-card);
+  background: var(--agy-code);
+}
+:root [data-theme-editor-panel="true"] {
+  background: var(--agy-overlay) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--agy-line) !important;
+  border-radius: var(--agy-radius-dialog) !important;
+  box-shadow: var(--agy-shadow-dialog) !important;
+  & [class~="border-b"],
+  & [class~="border-t"] {
+    border-color: var(--agy-line-subtle);
+  }
+}
+
+/* ---------- Expanded media / snapshot viewer: deep neutral stage, pill chrome ----------
+   Only the viewer's own sibling backdrop darkens; other open dialogs keep theirs. */
+[data-slot="dialog-backdrop"]:has(+ [data-slot="dialog-viewport"] [class~="max-w-[var(--media-width)]"]) {
+  background-color: color-mix(in srgb, var(--agy-stage-scrim) 86%, transparent) !important;
+}
+:root [data-slot="dialog-popup"]:has([class~="max-w-[var(--media-width)]"]) {
+  /* Close and previous / next sit directly on the stage; media actions share one bottom pill. */
+  & > button {
+    min-width: 36px;
+    min-height: 36px;
+    color: var(--agy-stage-fg);
+    background-color: color-mix(in srgb, var(--agy-stage-fg) 10%, transparent) !important;
+    border-color: var(--agy-stage-line) !important;
+    &:hover {
+      background-color: color-mix(in srgb, var(--agy-stage-fg) 20%, transparent) !important;
+    }
+  }
+  /* Close hugs the media frame's top-right corner, staying inside when the media fills the
+     stage. Engines without anchor positioning keep T3's window corner. */
+  & > .isolate {
+    anchor-name: --agy-media;
+  }
+  & > button:first-of-type {
+    z-index: 20;
+    top: max(0px, anchor(--agy-media top) - 44px);
+    right: anchor(--agy-media right);
+  }
+  & div:has(> span[aria-atomic="true"]) {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    gap: 6px;
+    padding: 5px 8px 5px 14px;
+    color: var(--agy-stage-fg);
+    font-size: 13px;
+    border-radius: var(--agy-radius-pill);
+    border: 1px solid var(--agy-stage-line);
+    background: color-mix(in srgb, var(--agy-stage-scrim) 62%, transparent);
+    & button {
+      min-width: 32px;
+      min-height: 32px;
+      color: var(--agy-stage-fg);
+      background-color: transparent !important;
+      &:hover {
+        background-color: var(--agy-stage-line) !important;
+      }
+      &[aria-pressed="true"] {
+        background-color: color-mix(in srgb, var(--agy-stage-fg) 24%, transparent) !important;
+      }
+    }
+  }
+  & [class~="bg-background"][class~="border"] {
+    border-color: var(--agy-line);
+    border-radius: var(--agy-radius-card);
+    background: var(--agy-overlay);
+  }
 }
 
 .cl-userButtonPopoverCard {

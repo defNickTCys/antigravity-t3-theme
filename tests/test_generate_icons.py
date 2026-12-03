@@ -111,7 +111,7 @@ class GenerateIconsTests(unittest.TestCase):
                 )
 
     def test_panel_mappings_and_checkmark_rule_preserved(self):
-        self.assertEqual(len(generate_icons.LUCIDE_TO_MATERIAL), 64)
+        self.assertEqual(len(generate_icons.LUCIDE_TO_MATERIAL), 71)
         self.assertEqual(generate_icons.LUCIDE_TO_MATERIAL["panel-left"], "dock-to-right-outline")
         self.assertEqual(generate_icons.LUCIDE_TO_MATERIAL["panel-right"], "dock-to-left-outline")
 
