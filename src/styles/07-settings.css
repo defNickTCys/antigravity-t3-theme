@@ -3,6 +3,20 @@
   background: var(--agy-card);
   border-color: var(--agy-line-strong);
   overflow: clip;
+  & :is([data-workspace-area="settings-nav"], header, [data-theme-library-card]) {
+    border-color: var(--agy-line-subtle);
+  }
+  & :is(:has(> div [data-settings-page-scroll]), :has(> [data-settings-page-scroll])) > header {
+    background: var(--agy-card);
+    border-bottom-color: var(--agy-line-subtle);
+  }
+  & [data-workspace-area="settings-nav"] [data-settings-section] {
+    border-radius: 10px;
+  }
+  & .border-border:not([aria-checked="true"], [aria-pressed="true"], [data-checked], [data-selected="true"], [data-state="checked"]),
+  & .divide-border > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--agy-line-subtle);
+  }
 }
 :root.dark [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
   background: var(--agy-inner);
@@ -10,45 +24,36 @@
 :root:not(.dark) [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
   background: var(--agy-chrome);
 }
-/* Seamless right pane: the page header shares the page (card) surface, and the scroll area
-   drops T3's topbar-scroll-fade mask (which let the dialog backdrop bleed through as a light
-   glow at the top of Settings in Dark mode). */
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) :has(> div [data-settings-page-scroll]) > header,
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) :has(> [data-settings-page-scroll]) > header {
-  background: var(--agy-card);
-  border-bottom-color: var(--agy-line-subtle);
-}
 [data-settings-page-scroll] {
   background: var(--agy-card);
-}
-[data-settings-page-scroll].topbar-scroll-fade {
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-}
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] [data-settings-section] {
-  border-radius: 10px;
+  &.topbar-scroll-fade {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
 }
 /* Settings nav: gently tighter spacing so every section fits the desktop dialog. Short
    viewports still scroll, with no visible track. */
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) div:has(> div > [role="group"]) {
-  gap: 12px;
-}
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) [role="group"] > [data-slot="sidebar-menu"] {
-  gap: 2px;
-}
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"]) {
-  scrollbar-width: none !important;
-}
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"])::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) [data-slot="scroll-area-scrollbar"] {
-  display: none;
-}
-/* Align the profile avatar with the nav icon column. */
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) button.cl-userButtonTrigger {
-  margin-inline-start: 4px;
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section])) {
+  & div:has(> div > [role="group"]) {
+    gap: 12px;
+  }
+  & [role="group"] > [data-slot="sidebar-menu"] {
+    gap: 2px;
+  }
+  & :is([data-slot="sidebar-content"], [data-slot="scroll-area-viewport"]) {
+    scrollbar-width: none !important;
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+  }
+  & [data-slot="scroll-area-scrollbar"] {
+    display: none;
+  }
+  /* Align the profile avatar with the nav icon column. */
+  & button.cl-userButtonTrigger {
+    margin-inline-start: 4px;
+  }
 }
 :root [data-theme-library-card] {
   border-radius: 12px;
@@ -66,8 +71,7 @@
 }
 /* Inside a pill shortcut button (e.g. "Atalho de captura: Ctrl Up"), drop the redundant
    inner keycap border so keys sit cleanly inside the single outer pill. */
-:root button:has([data-slot="kbd-group"]) [data-slot="kbd"],
-:root button:has(> [data-slot="kbd"]) [data-slot="kbd"] {
+:root button:is(:has([data-slot="kbd-group"]), :has(> [data-slot="kbd"])) [data-slot="kbd"] {
   border-color: transparent;
   background: var(--agy-tint-strong);
   height: 20px;
@@ -83,17 +87,5 @@
   box-shadow: var(--agy-depth-card);
 }
 :root [data-slot="settings-row"] {
-  border-color: var(--agy-line-subtle);
-}
-
-/* Settings: every internal border inherits Antigravity's whisper hairlines (cascade, no
-   per-item hacks). The selected colour-scheme card keeps its focus ring. */
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"],
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) header,
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-theme-library-card] {
-  border-color: var(--agy-line-subtle);
-}
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) .border-border:not([aria-checked="true"]):not([aria-pressed="true"]):not([data-checked]):not([data-selected="true"]):not([data-state="checked"]),
-:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) .divide-border > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--agy-line-subtle);
 }

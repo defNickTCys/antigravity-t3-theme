@@ -52,29 +52,15 @@
 }
 /* Unified list/menu items across all popups: clean 8px rows, calm Antigravity hover tint. */
 :root :is(
-  [data-slot="menu-item"],
-  [data-slot="menu-sub-trigger"],
-  [data-slot="menu-checkbox-item"],
-  [data-slot="menu-radio-item"],
-  [data-slot="select-item"],
-  [data-slot="combobox-item"],
-  [data-slot="autocomplete-item"],
-  [data-slot="command-item"],
-  [data-effort-row]
+  [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"], [data-slot="select-item"], [data-slot="combobox-item"],
+  [data-slot="autocomplete-item"], [data-slot="command-item"], [data-effort-row]
 ) {
   border-radius: var(--agy-radius-row);
+  &[data-highlighted] {
+    background-color: var(--agy-tint-strong);
+  }
 }
-:root :is(
-  [data-slot="menu-item"],
-  [data-slot="menu-sub-trigger"],
-  [data-slot="menu-checkbox-item"],
-  [data-slot="menu-radio-item"],
-  [data-slot="select-item"],
-  [data-slot="combobox-item"],
-  [data-slot="autocomplete-item"],
-  [data-slot="command-item"],
-  [data-effort-row]
-)[data-highlighted],
 :root [data-slot="menu-sub-trigger"]:is([data-popup-open], :hover):not([data-disabled]) {
   background-color: var(--agy-tint-strong);
 }
@@ -89,19 +75,19 @@
   min-width: 48px !important;
   padding: 0;
   border-color: var(--agy-line-subtle);
-}
-:root [data-model-picker-sidebar] [data-model-picker-provider] {
-  display: flex;
-  justify-content: center;
-}
-:root [data-model-picker-sidebar] [data-model-picker-provider] button {
-  width: 32px !important;
-  height: 32px !important;
-  padding: 0 !important;
-  border-radius: var(--agy-radius-pill) !important;
-}
-:root [data-model-picker-sidebar] [data-model-picker-provider] button:hover {
-  background: var(--agy-tint-strong) !important;
+  & [data-model-picker-provider] {
+    display: flex;
+    justify-content: center;
+    & button {
+      width: 32px !important;
+      height: 32px !important;
+      padding: 0 !important;
+      border-radius: var(--agy-radius-pill) !important;
+      &:hover {
+        background: var(--agy-tint-strong) !important;
+      }
+    }
+  }
 }
 :root [data-model-picker-selected-indicator] {
   right: 2px !important;

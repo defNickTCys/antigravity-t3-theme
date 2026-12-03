@@ -4,30 +4,9 @@
   [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
   [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
   [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="toggle"],
-  [data-slot="badge"], [data-slot="sidebar-menu-button"][data-size="icon"],
-  [data-slot="sidebar-trigger"],
+  [data-slot="sidebar-menu-button"][data-size="icon"], [data-slot="sidebar-trigger"],
   [data-thread-panel-toggle] > button, [data-right-panel-toggle],
   [data-composer-shortcut], [data-composer-context-control],
-  button[data-slot="tooltip-trigger"], button[aria-haspopup="listbox"],
-  button:has(> [data-slot="kbd"]), button:has(> [data-slot="kbd-group"]),
-  [data-slot="settings-row"] a[class~="border"]
-):not(:where(
-  [data-sidebar="menu-button"]:not([data-size="icon"]),
-  [data-settings-section], [data-theme-library-card], [data-thread-item] *,
-  [data-work-entry-id] *, [data-model-picker-content] [data-slot="button"],
-  [data-thread-details-card] *,
-  [data-slot="group"] > *, [class~="group/details-split"] > *
-)) {
-  border-radius: var(--agy-radius-pill) !important;
-}
-:root :is(
-  [data-slot="button"], [data-slot="inline-button"], [data-slot="menu-trigger"],
-  [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
-  [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
-  [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="toggle"],
-  [data-slot="sidebar-menu-button"][data-size="icon"], [data-slot="sidebar-trigger"],
-  [data-thread-panel-toggle] > button,
-  [data-right-panel-toggle], [data-composer-shortcut], [data-composer-context-control],
   button[data-slot="tooltip-trigger"], button[aria-haspopup="listbox"],
   button:has(> [data-slot="kbd"]), button:has(> [data-slot="kbd-group"])
 ):not(:where(
@@ -36,7 +15,16 @@
   [data-work-entry-id] *, [data-model-picker-content] [data-slot="button"],
   [data-thread-details-card] *,
   [data-slot="group"] > *, [class~="group/details-split"] > *
-))::before {
+)) {
+  &,
+  &::before {
+    border-radius: var(--agy-radius-pill) !important;
+  }
+}
+:root :is([data-slot="badge"], [data-slot="settings-row"] a[class~="border"]):not(:where(
+  [data-thread-item] *, [data-work-entry-id] *, [data-thread-details-card] *,
+  [data-slot="group"] > *, [class~="group/details-split"] > *
+)) {
   border-radius: var(--agy-radius-pill) !important;
 }
 
@@ -61,7 +49,8 @@
   border-color: var(--agy-line);
 }
 :root :is([data-slot="select-trigger"], [data-slot="combobox-trigger"], button[aria-haspopup="listbox"]):not(:where(
-  [data-thread-details-card] *, [data-composer-context-control], [data-composer-context-control] *,
+  [data-thread-details-card] *, [data-slot="composer-context-strip"] *,
+  [data-composer-context-control], [data-composer-context-control] *,
   [data-slot="group"] *, [role="group"] *, [data-slot="toggle-group"] *
 )) {
   border-color: transparent;
@@ -80,12 +69,14 @@
 }
 :root :is(
   [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]),
+  [data-slot="composer-context-strip"] :is(button, [data-composer-context-control]),
   [data-composer-context-control]
 ) {
   background-color: transparent;
 }
 :root :is(
   [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]),
+  [data-slot="composer-context-strip"] button,
   button[data-composer-context-control]
 ):is(:hover, [data-popup-open]) {
   background-color: var(--agy-tint);
@@ -177,7 +168,7 @@
   background: var(--agy-tint) !important;
   border: 1px solid var(--agy-line-subtle) !important;
   border-radius: var(--agy-radius-pill) !important;
-  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 transparent;
   transition: var(--agy-control-transition);
 }
 :root :is(
@@ -225,7 +216,7 @@
   outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
   outline-offset: 2px;
   box-shadow: 0 0 0 1px var(--agy-focus-ring) !important;
-  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-shadow: 0 0 transparent !important;
 }
 /* Sidebar + Settings search: magnifier, field and "/" chip share one pill. */
 :root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])) {
@@ -256,13 +247,13 @@
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
-  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-shadow: 0 0 transparent !important;
   &:is(:focus, :focus-visible, :focus-within) {
     border: 0 !important;
     border-color: transparent !important;
     box-shadow: none !important;
     outline: none !important;
-    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-ring-shadow: 0 0 transparent !important;
   }
 }
 :root :is([data-slot="popover-popup"], [data-slot="combobox-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"])
@@ -285,7 +276,7 @@
   [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
   [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
   [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="sidebar-menu-button"],
-  [data-slot="sidebar-trigger"],
+  [data-slot="sidebar-trigger"], [data-sidebar-row],
   [data-slot="switch"], [data-slot="toggle"], [data-slot="checkbox"], [data-slot="radio"],
   [data-right-panel-tabbar] [data-active-tab] :is(button, input),
   [data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]),
@@ -294,36 +285,32 @@
   button[data-composer-context-control], button[aria-haspopup="listbox"], .cl-userButtonTrigger
 ) {
   transition: var(--agy-control-transition);
-}
-:root :is(
-  [data-slot="button"], [data-slot="inline-button"], [data-slot="menu-trigger"],
-  [data-slot="popover-trigger"], [data-slot="select-trigger"], [data-slot="combobox-trigger"],
-  [data-slot="autocomplete-trigger"], [data-slot="dialog-action"], [data-slot="dialog-close"],
-  [data-slot="alert-dialog-close"], [data-slot="toast-action"], [data-slot="sidebar-menu-button"],
-  [data-slot="sidebar-trigger"],
-  [data-slot="switch"], [data-slot="toggle"], [data-slot="checkbox"], [data-slot="radio"],
-  [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
-  [data-slot="menu-radio-item"], [data-slot="select-item"], [data-slot="combobox-item"],
-  [data-slot="autocomplete-item"], [data-slot="command-item"], [data-effort-row],
-  [data-composer-permissions] [role="menuitemradio"],
-  [data-right-panel-tabbar] [data-active-tab] :is(button, input),
-  [data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]),
-  [data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"],
-  [data-thread-panel-toggle] > button, [data-right-panel-toggle], [data-scroll-to-end],
-  button[data-composer-context-control], button[aria-haspopup="listbox"], .cl-userButtonTrigger
-):focus-visible {
-  outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
-  outline-offset: var(--agy-control-focus-offset, 2px) !important;
-  box-shadow: var(--agy-control-focus-shadow, 0 0 0 2px) var(--agy-focus-ring) !important;
-  --tw-ring-shadow: 0 0 #0000 !important;
+  &:focus-visible {
+    outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
+    outline-offset: var(--agy-control-focus-offset, 2px) !important;
+    box-shadow: var(--agy-control-focus-shadow, 0 0 0 2px) var(--agy-focus-ring) !important;
+    --tw-ring-shadow: 0 0 transparent !important;
+  }
 }
 :root :is(
   [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
   [data-slot="menu-radio-item"], [data-slot="select-item"], [data-slot="combobox-item"],
   [data-slot="autocomplete-item"], [data-slot="command-item"], [data-effort-row],
+  [data-composer-permissions] [role="menuitemradio"]
+) {
+  --agy-control-focus-offset: -2px;
+  --agy-control-focus-shadow: inset 0 0 0 2px;
+  &:focus-visible {
+    outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
+    outline-offset: -2px !important;
+    box-shadow: inset 0 0 0 2px var(--agy-focus-ring) !important;
+    --tw-ring-shadow: 0 0 transparent !important;
+  }
+}
+:root :is(
+  [data-sidebar-row],
   [data-slot="group"] > :is(button, a, [data-slot="button"], [data-slot="menu-trigger"], [data-slot="popover-trigger"]),
   [data-slot="toggle-group"] > [data-slot="toggle"],
-  [data-composer-permissions] [role="menuitemradio"],
   [data-right-panel-tabbar] [data-active-tab] :is(button, input),
   [data-thread-details-card] [role="group"][class~="group/details-split"] > :is(button, a, [role="button"]),
   [data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"]

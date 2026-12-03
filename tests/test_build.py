@@ -416,3 +416,40 @@ class CssCompactionTests(unittest.TestCase):
                 found = re.findall(pattern, sources)
                 self.assertTrue(found)
                 self.assertEqual(re.findall(pattern, css), found)
+
+    def test_issue_8_parity_selectors_budget_and_zero_hex_colors(self):
+        css = build.load_css(build.DEFAULT_CSS_MODULES)
+        units = len(css.encode("utf-16-le")) // 2
+        self.assertLessEqual(units, 85_000, f"compiled CSS exceeded 85,000 UTF-16 budget: {units}")
+
+        # No hardcoded hex colors in UI CSS modules (01-diff-colors owns semantic diff hexes).
+        hex_re = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+        for module in build.DEFAULT_CSS_MODULES:
+            if module == "01-diff-colors":
+                continue
+            raw = build.strip_css_comments((build.STYLES / f"{module}.css").read_text(encoding="utf-8"))
+            found = hex_re.findall(raw)
+            self.assertEqual(found, [], f"unexpected hardcoded hex color(s) in {module}.css: {found}")
+
+        # Verify FR-2.1 (header emblem + forced-colors), FR-2.2 (composer 21px/20px, focus-within,
+        # attachment strip & chips, send shadow), and FR-2.3 (grouped-by-project sidebar).
+        for snippet in (
+            'a[href="/"]',
+            "--agy-mark:url(",
+            "forced-color-adjust:none",
+            "--agy-radius-composer:21px",
+            "--agy-radius-composer-inner:20px",
+            "[data-slot=composer-shell]:focus-within [data-chat-composer-main-surface]",
+            "[data-chat-composer-expanded-image=true]",
+            ".node-composer-context-reference{--context-chip-file:var(--agy-fg);& [data-slot=context-chip]",
+            "[data-testid=sidebar-project-folder]",
+            "[data-sidebar-row][aria-current]:not([aria-current=false])",
+            "&:is([data-workspace-area=panel])::after{z-index:40}",
+        ):
+            with self.subTest(snippet=snippet):
+                self.assertIn(snippet, css)
+
+        # Ensure :root:not(.dark) does not clobber High Contrast --agy-row-selected-shadow.
+        tokens_css = build.compact_css((build.STYLES / "00-tokens.css").read_text(encoding="utf-8"))
+        light_block = tokens_css.split(":root:not(.dark){", 1)[1]
+        self.assertNotIn("--agy-row-selected-shadow", light_block)

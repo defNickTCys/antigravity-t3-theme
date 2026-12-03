@@ -36,8 +36,9 @@ Both palettes inherit `DEFAULT_CSS_MODULES` from [scripts/build.py](../scripts/b
 |---|---|
 | Menu rows, Thread Details split rows, composer context rows | 8px |
 | Workspace cards, popovers, toast frames | 12px |
-| Modal dialogs, inner composer surface | 16px |
-| Composer bezel | 20px with 4px padding around the inner surface |
+| Modal dialogs | 16px |
+| Inner composer surface | 20px |
+| Composer bezel | 21px (1px inset + 4px outer frame around the 20px inner surface) |
 | Standalone triggers, text-field groups, tab shells and compact icon controls | Full pill |
 
 User bubbles, keycaps, tooltip frames, chat artifacts and native segmented groups keep their own geometry. Shared controls use 120ms ease for color, background color, border color and box shadow. Reduced motion disables these transitions. The live work animation runs only when reduced motion is off.
