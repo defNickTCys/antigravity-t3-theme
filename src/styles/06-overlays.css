@@ -47,6 +47,11 @@
   border-radius: var(--agy-radius-row);
   box-shadow: var(--agy-shadow-sm);
 }
+/* Search popups own their outer frame; their list must not draw a second one. */
+:root :is([data-slot="combobox-popup"], [data-slot="autocomplete-popup"], [data-slot="popover-popup"]:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"]))) :is([data-slot="combobox-list"], [data-slot="autocomplete-list"], [data-slot="command"], [cmdk-root], [role="listbox"]) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
 /* Unified list/menu items across all popups: clean 8px rows, calm Antigravity hover tint. */
 :root :is(
   [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"],
@@ -64,10 +69,12 @@
 
 /* ---------- Model Picker Popover: clean Antigravity distribution & spacing ---------- */
 :root [data-slot="popover-popup"]:has([data-model-picker-content]) {
+  background: var(--agy-overlay);
   border-radius: var(--agy-radius-dialog);
   overflow: hidden;
 }
 :root [data-model-picker-sidebar] {
+  background: var(--agy-inner);
   width: 48px !important;
   min-width: 48px !important;
   padding: 0;
@@ -90,11 +97,19 @@
   right: 2px !important;
 }
 :root [data-model-picker-content] {
-  background: transparent;
+  background: var(--agy-surface);
   border-color: var(--agy-line-subtle);
+}
+:root [data-model-picker-content] > div:has(label > div.border-b input) {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--agy-line-subtle);
+}
+:root [data-model-picker-content] :is([role="listbox"], [data-slot="command-list"], [cmdk-list]) {
+  align-content: safe center;
 }
 
 :root [data-model-picker-effort] {
+  background: var(--agy-surface);
   padding: 6px;
   border-color: var(--agy-line-subtle);
 }
@@ -169,6 +184,9 @@
 :root [data-slot="dialog-popup"]:has([class~="max-w-[var(--media-width)]"]) {
   /* Close and previous / next sit directly on the stage; media actions share one bottom pill. */
   & > button {
+    min-width: 36px;
+    min-height: 36px;
+    color: var(--agy-stage-fg);
     background-color: color-mix(in srgb, var(--agy-stage-fg) 10%, transparent) !important;
     border-color: var(--agy-stage-line) !important;
     &:hover {
@@ -179,14 +197,17 @@
     width: fit-content;
     max-width: 100%;
     margin-inline: auto;
-    gap: 8px;
-    padding: 4px 6px 4px 14px;
+    gap: 6px;
+    padding: 5px 8px 5px 14px;
+    color: var(--agy-stage-fg);
+    font-size: 13px;
     border-radius: var(--agy-radius-pill);
     border: 1px solid var(--agy-stage-line);
     background: color-mix(in srgb, var(--agy-stage-scrim) 62%, transparent);
     & button {
-      min-width: 24px;
-      min-height: 24px;
+      min-width: 32px;
+      min-height: 32px;
+      color: var(--agy-stage-fg);
       background-color: transparent !important;
       &:hover {
         background-color: var(--agy-stage-line) !important;

@@ -64,11 +64,6 @@
     }
   }
 }
-/* T3's .chat-composer-lane adds +3rem of inline padding per side from the WINDOW width, which
-   squeezes the composer inside the narrow Side Chat pane by 96px: fill the pane (12px margins). */
-[data-side-chat-pane] .chat-composer-lane {
-  padding-inline: 12px !important;
-}
 [data-slot="composer-shell"][data-context-row] {
   &:has([data-composer-context-control]) {
     padding-top: 0;
@@ -151,25 +146,19 @@
         opacity: 0.85;
       }
     }
-    /* T3's square h-16 thumbnails shrink to 34px; wider snapshot cards keep their own size.
+    /* T3's square h-16 thumbnails and 112px SnapShot cards (h-28) share the 34px strip.
        Remove sits on the top-right corner, upload retry bottom-left, draft warning top-left. */
-    &.h-16 {
-      width: 34px !important;
+    &.h-28 {
+      width: 168px !important;
       height: 34px !important;
-      overflow: visible;
-      & > :first-child {
-        position: relative;
-        overflow: hidden;
-        border-radius: 5px;
+      /* SnapShot's caption becomes one centred row on T3's own scrim, clear of remove. */
+      & > .bg-linear-to-t {
+        inset: 0;
+        padding: 0 22px 0 4px;
+        --tw-gradient-to: var(--tw-gradient-via);
       }
-      & > button:first-child:focus-visible {
-        outline: 2px solid var(--agy-focus-ring);
-        outline-offset: -2px;
-      }
-      & > .right-1 {
-        top: -4px;
-        right: -4px;
-      }
+    }
+    &:is(.h-16, .h-28) {
       & > span.left-1 {
         top: 1px;
         left: 1px;
@@ -186,6 +175,25 @@
         line-height: 10px;
         overflow: hidden;
         white-space: nowrap;
+      }
+    }
+    &.h-16 {
+      width: 34px !important;
+      height: 34px !important;
+      overflow: visible;
+      & > :first-child {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+      }
+      & > button:first-child:focus-visible {
+        outline: 2px solid var(--agy-focus-ring);
+        outline-offset: -2px;
+      }
+      & > .right-1 {
+        top: -4px;
+        right: -4px;
       }
     }
   }

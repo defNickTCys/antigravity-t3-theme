@@ -163,7 +163,7 @@
 }
 /* The reorder grip sits fully inside the card's clipped frame. */
 [data-thread-details-card] button[aria-roledescription="sortable"] {
-  inset-inline-start: -7px !important;
+  inset-inline-start: 0 !important;
   width: 12px !important;
   & svg {
     width: 12px !important;
@@ -285,6 +285,7 @@
 :root:not([data-theme-id="antigravity-high-contrast"]) :is(
   [data-slot$="-popup"]:not(:has([data-settings-page-scroll]))
     :is(label > div.border-b, div:has(> [data-slot$="-start-addon"]), [data-slot="input-group"]:has([type="search"], [role="searchbox"], .lucide-search)),
+  [data-workspace-area="settings-nav"] div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
   :is([data-thread-find-bar], [data-find-bar], [data-preview-view] [role="search"]) [data-slot="input-group"],
   [data-preview-view] [role="search"][data-slot="input-group"]
 ):has(input:focus:placeholder-shown) {

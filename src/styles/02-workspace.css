@@ -56,18 +56,6 @@
 [data-workspace-area="panel"] > header {
   background: transparent !important;
 }
-/* The Side Chat embeds a [data-chat-column] inside the secondary panel: it is NOT a card
-   (the panel is already framed and Side Chat has no window top bar). */
-[data-side-chat-pane] [data-chat-column] {
-  background: transparent !important;
-  outline: none;
-  border-radius: 0;
-  &::before,
-  &::after {
-    content: none !important;
-    display: none !important;
-  }
-}
 
 /* Secondary panel (Browser, Terminal, Files, Diff...): shares the chrome top strip and 12px card
    below --workspace-topbar-height. On Web & non-WCO Linux (no native caption buttons in top-right),
@@ -161,15 +149,9 @@
   }
 }
 [data-side-chat-pane] > div:first-child:has(> h2) {
-  padding-inline: 12px 10px !important;
-  border-bottom-color: var(--agy-line-subtle) !important;
-  gap: 4px;
+  padding-inline-end: 10px;
   & > h2 {
     color: var(--muted-foreground);
-    font-weight: 500;
-  }
-  & :is(button, [data-slot="button"]) {
-    border-radius: var(--agy-radius-pill) !important;
   }
 }
 
