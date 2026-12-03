@@ -1,12 +1,32 @@
 # Agent instructions
 
+> **Project:** `antigravity-t3-theme` — T3 Code theme inspired by Antigravity Onyx (Dark, Light, High Contrast, Material Symbols, WCAG-verified palettes, zero hardcoded CSS hexes).
+> **Core constraint:** *Zero Context Bleed* — never commit personal paths, usernames, hostnames, `.local`/`.ts.net` domains, private emails, or secrets into tracked files, PRs, or artifacts.
+
+## Judgment Boundaries
+
+**NEVER**
+- Push directly to `main`, force-push, bypass Git hooks (`--no-verify`, `git commit -n`), or run `gh pr merge` / `git merge` into `main` (`Protect main` ruleset + Opção B: approval and merge belong exclusively to the human operator).
+- Allow ephemeral workers or subagents to run `git commit`, `git push`, or `git merge` (only the Lead commits on a feature branch and opens a PR after inspecting `git diff`, gates, and cross-family verification).
+- Run consumer Antigravity profiles (`antigravity` / `AV` and `antigravity_2` / `AT`) in parallel on the same host, or read/extract OAuth tokens outside the official runtime (`ecossistema-agentes` `ADR-031`: `AV`/`AT` usage is strictly sequential; parallelize cross-provider instead).
+- Create or enable global `hooks.json` in Agy ACP profiles or `~/.gemini/config/` (`ecossistema-agentes` `ADR-030`: Antigravity hooks live exclusively in workspace `.agents/hooks.json`).
+- Remove, hide, or discard native T3 Code features or icons, or hardcode hex colors inside `src/styles/*.css`.
+
+**ASK**
+- Before modifying global user/T3 Code/CLI configuration, executing irreversible deletions, or launching paid overage/API waves.
+- Before opening or updating PRs outside an explicitly authorized feature front (Opção B).
+
+**ALWAYS**
+- Operate silently during autonomous execution rounds; interrupt the user only for `HUMAN_GATE`, architectural decisions, or final consolidated delivery.
+- Write PR titles using Conventional Commits and PR descriptions in **Brazilian Portuguese (pt-BR)** with `## Resumo`, `## O que mudou`, and `## Verificação` (aligned with global `sourceControlWritingStyle`); delegate Git/PR text generation to a lightweight writer model when configured.
+- Inspect worker output via `git diff` and require an independent cross-family verifier before opening/updating a PR.
+
 ## Design principle: T3 Code × Antigravity
 
 - Treat this as a T3 Code theme inspired by Antigravity Onyx.
 - Harmonize native T3 Code elements that have no Antigravity equivalent with Onyx:
   use its palette, `8/12/16/20/9999px` radius scale, `1px` hairlines, `6%/11%` dark (`5%/9%` light) tints, `--agy-well`/`--agy-key` raised pills, and Material Symbols.
 - Apply this to ThreadDetailsCard drag handles and repository sections, the Git/Worktree composer context strip, Diff segmented toggle groups, Composer Permissions, subagent group cards, approval banners, timeline minimap, and the terminal drawer.
-- Never remove, hide, or discard native T3 Code features or icons.
 - Do not modify equivalent elements that already match cleanly.
 
 ## CSS architecture and selector discipline
@@ -26,6 +46,7 @@
 - **Visual inspection is for validation only:** Use screenshots and live browser views strictly to audit and verify rendered results after applying code—never as raw reference to eyeball or recreate static snapshots.
 - For live inspection and debugging, use the **`chrome-devtools` MCP server** connected to `http://127.0.0.1:9222` (do not rely on native preview tabs when the external Chrome debugging instance is running).
 - List open pages first (`list_pages`), inspect console errors (`list_console_messages`), network errors (`list_network_requests`), and live DOM/computed styles directly against both **Google Antigravity** and **T3 Code Web** (`app.t3.codes`) side by side.
+- To sync freshly built themes into Desktop/local server and an open `app.t3.codes` Chrome `9222` tab for immediate visual QA, run `python -I -X utf8 scripts/publish_local.py --theme antigravity --set`, `python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast`, and `python -I -X utf8 scripts/sync_web_theme.py --if-open`.
 - Verify auto-focused popover/modal search fields (e.g., Model Picker, Find-in-Thread) against live Antigravity behavior so they stay calm (neutral border vs accent ring) when opened automatically.
 
 ## Documentation, SVGs & Spec-Driven Workflow
@@ -37,9 +58,9 @@
 ## Orchestration & cross-provider tier routing
 
 - Keep threads scoped and short: **1 GitHub Issue = 1 focused thread = 1 PR (`Closes #N`)**, handing off between issues instead of growing megathreads.
-- Split multi-front work into bounded, disjoint-ownership workers (`Alethe`, `delegate_task` in isolated worktrees, or `/swarm` when homogeneous) and require an independent verifier before merge.
+- Split multi-front work into bounded, disjoint-ownership workers (`delegate_task` in isolated worktrees or `Alethe` for formal multi-CLI waves), always cross-provider when parallelizing (respecting `ADR-031` sequential `AV`/`AT`), and require an independent cross-family verifier before PR.
 - Match task tier to the equivalent model tier across active subscriptions (never waste frontier models on lightweight reads or routine execution):
-  - **Explore / read / fast collection:** `Hydrogen Low/Medium` / `Flash` (Antigravity) · `Haiku` (Claude) · `Luna` (Codex) · `Flash`/`Free` tiers (OpenCode).
+  - **Explore / read / fast collection:** `Hydrogen Low/Medium` / `Flash` (Antigravity) · `Haiku` (Claude) · `Luna` (Codex) · `opencode-go` Flash tiers (OpenCode).
   - **Execution / implementation / UI / SVGs:** `Neon` / `Hydrogen High/XHigh` (Antigravity — SVG/visual) · `Sonnet` (Claude direct — UI/CSS) · `Terra` (`gpt-6.1-terra`, Codex).
   - **Architecture / deep audit / loop-breaker (>2 rounds):** `Carbon` / `Neon High` (Antigravity) · `Opus` (Claude direct) · `Astra` (`gpt-6.2-astra`) / `Sol` (Codex — heavy reasoning/review only, never routine executor).
 
@@ -49,4 +70,4 @@
 - Run `python -I -X utf8 -m unittest discover -s tests -v` (all tests green).
 - Validate all SVGs as well-formed XML and verify all relative Markdown links across root + `docs/`.
 - Run `gitleaks dir --redact -v` and a privacy scan for personal paths, usernames, hostnames, and emails (0 findings).
-- Publish through a feature branch and PR with green CI (`Verify theme build, tests & docs`); never push directly to `main` (`Protect main` ruleset is active).
+- Publish through a feature branch and PR in PT-BR with green CI (`Verify theme build, tests & docs`); the human operator approves and merges into `main`.
