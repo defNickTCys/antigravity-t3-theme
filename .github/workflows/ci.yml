@@ -9,42 +9,122 @@ on:
 permissions:
   contents: read
 
+# Superseded runs of the same PR/branch are cancelled automatically.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  verify:
-    name: Verify theme build, tests & docs
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    outputs:
+      docs-only: ${{ steps.classify.outputs.docs-only }}
+    steps:
+      - name: Checkout (including the PR base)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Classify changed paths
+        id: classify
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          # Pushes to main always get the full pipeline (no path filtering).
+          if [ "${EVENT_NAME}" != "pull_request" ]; then
+            echo "Push event: running the full pipeline."
+            echo "docs-only=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          # Compare the checked-out PR merge commit to its first parent (base).
+          # Renames are listed as separate additions and deletions.
+          changed="$(git -c core.quotepath=false diff --name-only --no-renames HEAD^1 HEAD --)"
+
+          # A here-string lets the loop stop early without SIGPIPE.
+          docs_only=true
+          while IFS= read -r file; do
+            [ -n "${file}" ] || continue
+            case "${file}" in
+              # Theme code, scripts, tests, compiled artifacts, assets and
+              # workflow files always require the full build and test suite.
+              src/*|scripts/*|tests/*|dist/*|assets/*|.github/workflows/*)
+                docs_only=false
+                break
+                ;;
+              # Markdown outside those areas is documentation-only.
+              *.md) ;;
+              # Anything unrecognized gets the full pipeline (fail-closed).
+              *)
+                docs_only=false
+                break
+                ;;
+            esac
+          done <<< "${changed}"
+
+          echo "docs-only=${docs_only}" >> "${GITHUB_OUTPUT}"
+          if [ "${docs_only}" = "true" ]; then
+            echo "Docs-only PR: the heavy theme build and tests will be skipped."
+          else
+            echo "Code, theme, asset or workflow changes: running the full build and tests."
+          fi
+
+  gitleaks:
+    name: Gitleaks secret scan
+    runs-on: ubuntu-latest
+    env:
+      # Pinned binary from the official gitleaks release. The SHA-256 was
+      # verified against gitleaks_8.30.1_checksums.txt and the GitHub
+      # Releases API asset digest for gitleaks_8.30.1_linux_x64.tar.gz.
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Gitleaks binary (SHA-256 verified)
+        run: |
+          set -euo pipefail
+          asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "${RUNNER_TEMP}/${asset}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${asset}"
+          # Here-string instead of a pipe so the check cannot be cut short.
+          sha256sum --check --strict <<< "${GITLEAKS_SHA256}  ${RUNNER_TEMP}/${asset}"
+          tar -xzf "${RUNNER_TEMP}/${asset}" -C "${RUNNER_TEMP}" gitleaks
+          "${RUNNER_TEMP}/gitleaks" version
+
+      - name: Scan working tree for secrets (redacted output)
+        run: |
+          set -euo pipefail
+          "${RUNNER_TEMP}/gitleaks" dir --redact --no-banner --exit-code 1 --verbose .
+
+  docs:
+    name: Docs & Markdown links
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Check compiled artifacts and strict contrast
-        run: python -I -X utf8 scripts/build.py --check --strict
-
-      - name: Run unit tests
-        run: python -I -X utf8 -m unittest discover -s tests -v
-
-      - name: Verify UTF-16 budget, SVG XML, and Markdown links
+      - name: Verify relative Markdown links
         run: |
           python -I -X utf8 -c '
-          import glob, json, os, re, xml.etree.ElementTree as ET
+          import glob, os, re
 
-          for path in ("dist/antigravity.t3-theme.json", "dist/antigravity-high-contrast.t3-theme.json"):
-              css = json.load(open(path, encoding="utf-8"))["css"]
-              utf16 = len(css.encode("utf-16-le")) // 2
-              print(f"{path}: {utf16}/100000 UTF-16")
-              assert utf16 <= 100000, f"{path} exceeds 100,000 UTF-16 limit"
-
-          svgs = sorted(glob.glob("assets/*.svg"))
-          for svg in svgs:
-              ET.parse(svg)
-          print(f"SVGs valid XML: {len(svgs)}")
-
-          md_files = ["README.md", "README.pt-BR.md", "AGENTS.md", "CONTRIBUTING.md"] + sorted(glob.glob("docs/**/*.md", recursive=True))
+          md_files = sorted(glob.glob("*.md") + glob.glob("docs/**/*.md", recursive=True))
           broken = []
           for mf in md_files:
               text = open(mf, encoding="utf-8").read()
@@ -58,3 +138,90 @@ jobs:
           assert not broken, f"Broken Markdown links: {broken}"
           print(f"Markdown files checked: {len(md_files)}, broken links: 0")
           '
+
+  build:
+    name: Theme build, tests & assets
+    needs: changes
+    if: >-
+      github.event_name != 'pull_request' ||
+      needs.changes.outputs.docs-only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Check compiled artifacts and strict contrast
+        run: python -I -X utf8 scripts/build.py --check --strict
+
+      - name: Run unit tests
+        run: python -I -X utf8 -m unittest discover -s tests -v
+
+      - name: Verify UTF-16 budget and SVG XML
+        run: |
+          python -I -X utf8 -c '
+          import glob, json, xml.etree.ElementTree as ET
+
+          for path in ("dist/antigravity.t3-theme.json", "dist/antigravity-high-contrast.t3-theme.json"):
+              css = json.load(open(path, encoding="utf-8"))["css"]
+              utf16 = len(css.encode("utf-16-le")) // 2
+              print(f"{path}: {utf16}/100000 UTF-16")
+              assert utf16 <= 100000, f"{path} exceeds 100,000 UTF-16 limit"
+
+          svgs = sorted(glob.glob("assets/*.svg"))
+          for svg in svgs:
+              ET.parse(svg)
+          print(f"SVGs valid XML: {len(svgs)}")
+          '
+
+  verify:
+    name: Verify theme build, tests & docs
+    needs: [changes, gitleaks, docs, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail-closed aggregate gate
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          GITLEAKS_RESULT: ${{ needs.gitleaks.result }}
+          DOCS_RESULT: ${{ needs.docs.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DOCS_ONLY: ${{ needs.changes.outputs.docs-only }}
+        run: |
+          set -euo pipefail
+
+          fail_closed() {
+            echo "::error::Aggregate gate failed: ${1}"
+            exit 1
+          }
+
+          # Always-on checks: path classification, secret scan and Markdown links.
+          [ "${CHANGES_RESULT}" = "success" ] || fail_closed "path classification did not succeed (result: ${CHANGES_RESULT})."
+          [ "${GITLEAKS_RESULT}" = "success" ] || fail_closed "gitleaks scan did not succeed (result: ${GITLEAKS_RESULT})."
+          [ "${DOCS_RESULT}" = "success" ] || fail_closed "Markdown link verification did not succeed (result: ${DOCS_RESULT})."
+
+          # The heavy build either passed or was skipped by a valid docs-only
+          # decision. Failures and cancellations always fail the gate.
+          case "${BUILD_RESULT}" in
+            success)
+              echo "Build and tests passed."
+              ;;
+            skipped)
+              if [ "${DOCS_ONLY}" = "true" ]; then
+                echo "Docs-only PR: build and tests legitimately skipped."
+              else
+                fail_closed "build skipped without a valid docs-only decision (docs-only: '${DOCS_ONLY}')."
+              fi
+              ;;
+            *)
+              fail_closed "build did not succeed (result: ${BUILD_RESULT})."
+              ;;
+          esac
+
+          echo "Aggregate gate passed: classification, secret scan, Markdown links and build/docs-only decision are all green."
