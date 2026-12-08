@@ -1,0 +1,17 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "iconPath": "assets/icon.svg",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Build",
+      "command": "python -I -X utf8 scripts/build.py --strict",
+      "icon": "build"
+    },
+    {
+      "name": "Check",
+      "command": "python -I -X utf8 scripts/build.py --check --strict",
+      "icon": "test"
+    }
+  ]
+}
