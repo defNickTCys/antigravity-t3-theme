@@ -9,13 +9,13 @@
   box-sizing: border-box;
 }
 :root.electron-windows [data-workspace-area="panel"] [data-right-panel-tabbar] {
-  height: 40px !important;
-  min-height: 40px !important;
-  padding-inline: 10px !important;
-  border-bottom: 1px solid var(--agy-line-subtle) !important;
-  -webkit-app-region: no-drag !important;
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 10px;
+  border-bottom: 1px solid var(--agy-line-subtle);
+  -webkit-app-region: no-drag;
 }
 /* Reclaim the titlebar-controls width spacer now that tabs sit inside the panel card. */
 :root.electron-windows [data-workspace-area="panel"] [data-right-panel-tabbar] > span[aria-hidden="true"]:not(.fixed) {
-  display: none !important;
+  display: none;
 }

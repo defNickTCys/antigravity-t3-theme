@@ -16,4 +16,4 @@ One JSON per theme: `src/palettes/<id>.json` (file name must equal `id`). Files 
 }
 ```
 
-Required roles are listed in `THEME_COLOR_ROLES` in `scripts/build.py`. `variants` holds the *other* appearance only. The optional `css_modules` list overrides the [default manifest](../../docs/architecture.md#css-module-order). Both bundled palettes inherit the default. The build writes UI, syntax and composited focus contrast to `dist/contrast-report.md`.
+Required roles are listed in `THEME_COLOR_ROLES` in `scripts/build.py`. `variants` holds the *other* appearance only. The optional `css_modules` list overrides the [default manifest](../../docs/architecture.md#css-module-order). The bundled `antigravity` palette inherits the default. The build writes UI, syntax and composited focus contrast to `dist/contrast-report.md`.

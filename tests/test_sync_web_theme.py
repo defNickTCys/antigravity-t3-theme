@@ -90,7 +90,7 @@ class SyncWebThemeTests(unittest.TestCase):
         ]
         updates = [
             {"id": "antigravity", "label": "Antigravity", "css": "new"},
-            {"id": "antigravity-high-contrast", "label": "Antigravity High Contrast", "css": "hc"},
+            {"id": "synthetic-theme", "label": "Synthetic Theme", "css": "synthetic"},
         ]
         cdp = FakeCdpClient(json.dumps(existing))
         total = swt.sync_target(cdp, updates, active_theme="antigravity", reload_page=True)
@@ -99,7 +99,7 @@ class SyncWebThemeTests(unittest.TestCase):
         stored = json.loads(cdp.storage[swt.STORAGE_THEMES_KEY])
         self.assertEqual(
             [item["id"] for item in stored],
-            ["custom-other", "antigravity", "third-party", "antigravity-high-contrast"],
+            ["custom-other", "antigravity", "third-party", "synthetic-theme"],
         )
         self.assertEqual(stored[1]["css"], "new")
         self.assertEqual(cdp.storage[swt.STORAGE_ACTIVE_KEY], "antigravity")
@@ -216,7 +216,7 @@ class SyncWebThemeTests(unittest.TestCase):
         ):
             code = swt.main()
         self.assertEqual(code, 0, stderr.getvalue())
-        self.assertIn("[dry-run]", stdout.getvalue())
+        self.assertIn("[dry-run] would sync [antigravity] to", stdout.getvalue())
         cdp_cls.assert_not_called()
 
     def test_cli_rejects_invalid_theme_id_or_missing_dist(self):
@@ -235,7 +235,7 @@ class SyncWebThemeTests(unittest.TestCase):
         for bad_args, expected in (
             (["--themes", "../evil"], "theme id"),
             (["--themes", "dark"], "reserved"),
-            (["--themes", "antigravity", "--set", "antigravity-high-contrast"], "must be included"),
+            (["--themes", "antigravity", "--set", "synthetic-theme"], "must be included"),
         ):
             with self.subTest(bad_args=bad_args):
                 stdout, stderr = io.StringIO(), io.StringIO()

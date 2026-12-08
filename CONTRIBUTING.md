@@ -15,11 +15,10 @@ Use Python 3.10 or newer. The build, publisher and unittest suites use the Pytho
    python -I -X utf8 scripts/build.py --strict
    ```
 
-3. Import a `dist/*.t3-theme.json` bundle in Settings → Appearance, or publish the environment themes and select the desired theme in T3 Code.
+3. Import a `dist/*.t3-theme.json` bundle in Settings → Appearance, or publish the environment theme and select it in T3 Code.
 
    ```powershell
    python -I -X utf8 scripts/publish_local.py --theme antigravity
-   python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast
    ```
 
 The publisher accepts `--dry-run` to validate and show the destination. Use `--set` when publishing to the default theme directory and you also want to activate the theme. Include regenerated bundles and the contrast report when source edits change them.
@@ -32,7 +31,7 @@ T3 Code limits the concatenated stylesheet to 100,000 UTF-16 code units, the sam
 
 ## Visual verification
 
-Check both palettes in Dark and Light. Compare surface and control treatments to Antigravity Onyx, and test keyboard focus with Windows forced colors and motion reduction enabled.
+Check the theme in Dark and Light. Compare surface and control treatments to Antigravity Onyx, and test keyboard focus with Windows forced colors and motion reduction enabled.
 
 - Workspace and tabs. Open, resize, maximize and close the right panel. Check the single divider, tab selection, keyboard focus on title and close buttons, dragging, overflow navigation and caption-button clearance.
 - Split controls and rows. Check Open In, preview and project-script splits, Thread Details repository disclosures, grouped toggles and composer context controls. Exercise hover, pressed, open and keyboard focus states.

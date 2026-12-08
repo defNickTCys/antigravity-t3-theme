@@ -58,10 +58,8 @@ class BuildTests(unittest.TestCase):
             "icons", "windows", "linux", "09-accessibility",
         )
         self.assertEqual(build.DEFAULT_CSS_MODULES, expected)
-        for name in ("antigravity", "antigravity-high-contrast"):
-            with self.subTest(theme=name):
-                spec = build.read_json(build.ROOT / "src" / "palettes" / f"{name}.json")
-                self.assertNotIn("css_modules", spec)
+        bundled = build.read_json(build.ROOT / "src" / "palettes" / "antigravity.json")
+        self.assertNotIn("css_modules", bundled)
         self.install_modules()
         status, _, errors = self.run_build("--strict")
         self.assertEqual(status, 0, errors)
@@ -444,18 +442,18 @@ class CssCompactionTests(unittest.TestCase):
             "--agy-radius-composer:21px",
             "--agy-radius-composer-inner:20px",
             "&:focus-within [data-chat-composer-main-surface]",
-            "[data-chat-composer-body]{padding:11px 11px 10px!important;",
+            "[data-chat-composer-body]{padding:11px 11px 10px;",
             "& .composer-tiptap{min-height:calc(1lh + 8px)}",
-            "&.h-16{width:34px!important;height:34px!important;",
+            "&.h-16{width:34px;height:34px;",
             "&>.mb-3.flex-col{flex-flow:row wrap;&>div{position:relative;height:34px;",
             "& .snap-start>.right-1>button,",
-            "width:16px!important;height:16px!important;",
+            "width:16px;height:16px;",
             ".node-composer-context-reference{--context-chip-file:var(--agy-fg);& [data-slot=context-chip]",
             "&:has(.text-3xs){height:22px;",
             '[data-chat-composer-actions=right] button:is([class~=bg-message-action],'
-            '[class~="bg-destructive/90"])[class~="sm:w-8"]{width:28px!important;height:28px!important}',
+            '[class~="bg-destructive/90"])[class~="sm:w-8"]{width:28px;height:28px}',
             'button[class~=bg-message-action]>svg[viewBox="0 0 14 14"]:not(.animate-spin){',
-            "[data-slot=composer-shell] [data-slot=composer-context-strip]{background:transparent!important;",
+            "[data-slot=composer-shell] [data-slot=composer-context-strip]{background:transparent;",
             "gap:2px;color:color-mix(in srgb,var(--agy-fg) 72%,transparent);",
             "& button{height:28px;font-size:14px;",
             "[data-testid=sidebar-project-folder]",
@@ -472,8 +470,3 @@ class CssCompactionTests(unittest.TestCase):
 
         # The measured composer form keeps T3's own box.
         self.assertNotRegex(css, r"\[data-chat-composer-form\][^{}]*\{[^{}]*(?<![-\w])(?:padding|height)\s*:")
-
-        # Ensure :root:not(.dark) does not clobber High Contrast --agy-row-selected-shadow.
-        tokens_css = build.compact_css((build.STYLES / "00-tokens.css").read_text(encoding="utf-8"))
-        light_block = tokens_css.split(":root:not(.dark){", 1)[1]
-        self.assertNotIn("--agy-row-selected-shadow", light_block)

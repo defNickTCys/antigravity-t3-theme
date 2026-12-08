@@ -2,13 +2,12 @@
 
 ## ADR-1: Theme family
 
-**Antigravity for T3 Code**, two themes:
-- `antigravity` — primary, Dark + Light (Onyx-based, see [antigravity-tokens.md](antigravity-tokens.md)).
-- `antigravity-high-contrast` — variation inspired by VS Code Dark+ / Light+.
+**Antigravity for T3 Code** ships a single theme:
+- `antigravity` — Dark + Light (Onyx-based, see [antigravity-tokens.md](antigravity-tokens.md)).
 
 ## ADR-2: Priority rule
 
-Where Antigravity and VS Code diverge, **Antigravity wins**. High Contrast / Dark+ conventions live only in the `antigravity-high-contrast` variation.
+Where Antigravity and VS Code diverge, **Antigravity wins**.
 
 ## ADR-3: Visual goal
 

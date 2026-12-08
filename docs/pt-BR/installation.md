@@ -6,12 +6,11 @@
 
 ## Importar no T3 Code
 
-No aplicativo desktop ou na Web, inclusive em [app.t3.codes](https://app.t3.codes), baixe o [Antigravity](../../dist/antigravity.t3-theme.json) ou o [Antigravity High Contrast](../../dist/antigravity-high-contrast.t3-theme.json). Abra **Configurações → Aparência → Adicionar tema → Escolher arquivos** e selecione o arquivo. **Criar tema → Importar** é outra forma de importação. O ThemeFile inclui todos os 61 papéis de cor por aparência, CSS e realce de `syntax`.
+No aplicativo desktop ou na Web, inclusive em [app.t3.codes](https://app.t3.codes), baixe o [Antigravity](../../dist/antigravity.t3-theme.json). Abra **Configurações → Aparência → Adicionar tema → Escolher arquivos** e selecione o arquivo. **Criar tema → Importar** é outra forma de importação. O ThemeFile inclui todos os 61 papéis de cor por aparência, CSS e realce de `syntax`.
 
 ## Instalar um tema de ambiente pela CLI
 
-O comando `t3 theme set <arquivo.json>` publica e ativa o tema de ambiente em um único passo atômico (com lock e rollback nativos). A cópia para o ambiente omite `syntax`, conforme o [formato de temas de ambiente do T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md#environment-themes). Substitua `antigravity` por `antigravity-high-contrast` para usar a variante High Contrast.
-
+O comando `t3 theme set <arquivo.json>` publica e ativa o tema de ambiente em um único passo atômico (com lock e rollback nativos). A cópia para o ambiente omite `syntax`, conforme o [formato de temas de ambiente do T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md#environment-themes).
 **Windows (PowerShell 7):**
 
 ```powershell
@@ -33,9 +32,7 @@ Para consultar ou limpar o padrão do ambiente depois, use `t3 theme show` ou `t
 Com Python 3.10 ou superior, o publicador valida e instala atomicamente o tema de ambiente:
 
 ```bash
-python -I -X utf8 scripts/publish_local.py --theme antigravity
-python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast
-```
+python -I -X utf8 scripts/publish_local.py --theme antigravity```
 
 Use `--dry-run` para validar e mostrar o destino ou `--set` para também ativar o tema ao publicar no diretório padrão. Consulte [Como contribuir](../../CONTRIBUTING.md) para os comandos de build e validação.
 

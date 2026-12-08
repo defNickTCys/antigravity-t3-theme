@@ -14,11 +14,11 @@
 
 </div>
 
-![Prévia dos temas Antigravity Dark e Light para T3 Code](assets/preview-antigravity.svg)
+![Prévia do tema Antigravity Dark e Light para T3 Code](assets/preview-antigravity.svg)
 
 ## Início rápido
 
-1. Baixe o [Antigravity](dist/antigravity.t3-theme.json) ou o [Antigravity High Contrast](dist/antigravity-high-contrast.t3-theme.json).
+1. Baixe o [Antigravity](dist/antigravity.t3-theme.json).
 2. No T3 Code, abra **Configurações → Aparência → Adicionar tema → Escolher arquivos** e selecione o arquivo baixado.
 
 A importação inclui realce de sintaxe e funciona no aplicativo desktop e na Web. Para instalação pela CLI, fontes opcionais e recuperação:
@@ -41,14 +41,6 @@ A importação inclui realce de sintaxe e funciona no aplicativo desktop e na We
 | Tema | Modos | Papéis / Avisos |
 |---|---|---:|
 | Antigravity | Dark + Light | 61 · 0 |
-| Antigravity High Contrast | Dark + Light | 61 · 0 |
-
-<details>
-<summary>Prévia do Antigravity High Contrast (Dark e Light)</summary>
-
-![Prévia do Antigravity High Contrast Dark e Light](assets/preview-high-contrast.svg)
-
-</details>
 
 **[Paleta completa e análise de contraste WCAG →](docs/pt-BR/palette.md)**
 
@@ -58,7 +50,7 @@ A importação inclui realce de sintaxe e funciona no aplicativo desktop e na We
 |---|---|
 | [Instalação](docs/pt-BR/installation.md) | Importação pela interface, comandos da CLI, fontes opcionais, atalhos e recuperação |
 | [Componentes](docs/pt-BR/components.md) | Anatomia dos componentes, raios, movimento e interfaces multiplataforma |
-| [Paleta](docs/pt-BR/palette.md) | Tokens Dark, Light e High Contrast e contraste de foco |
+| [Paleta](docs/pt-BR/palette.md) | Tokens Dark e Light e contraste de foco |
 | [Arquitetura](docs/architecture.md) | Manifesto ordenado de 13 módulos, responsabilidade pelos seletores e contrato de build |
 | [Hooks CSS do T3 Code](docs/t3code-css-hooks.md) | Contrato dos hooks, especificidade da cascata e exceções |
 | [Como contribuir](CONTRIBUTING.md) | Comandos de build estrito e testes unitários, limite de CSS e matriz visual |

@@ -1,12 +1,12 @@
 /* ---------- Chat: user bubble, markdown, code ---------- */
 [data-user-message-bubble] {
-  background: var(--agy-inner) !important;
+  background: var(--agy-inner);
   border: 1px solid var(--agy-line);
   border-radius: 18px;
   box-shadow: var(--agy-depth-card);
 }
 :root:not(.dark) [data-user-message-bubble] {
-  background: var(--message-surface, var(--agy-tint)) !important;
+  background: var(--message-surface, var(--agy-tint));
   border-color: var(--agy-line-subtle);
 }
 [data-slot="context-chip"] {
@@ -15,14 +15,6 @@
 }
 
 .chat-markdown {
-  & h1,
-  & h2,
-  & h3,
-  & h4,
-  & h5,
-  & h6 {
-    color: var(--agy-fg);
-  }
   & blockquote {
     border-left: 3px solid var(--agy-line-strong);
     padding-left: 16px;
@@ -46,7 +38,10 @@
     border: 0;
     border-bottom: 1px solid var(--agy-line-subtle);
     border-right: 1px solid var(--agy-line-subtle);
-    padding: 8px 12px !important;
+  }
+  /* nth-child outranks T3's zero inline padding on first / last cells. */
+  & :is(th, td):nth-child(n) {
+    padding: 8px 12px;
   }
   & tbody tr:hover td {
     background: color-mix(in srgb, var(--agy-fg) 3%, var(--agy-card));
@@ -65,9 +60,6 @@
   }
   & td {
     background: var(--agy-card);
-  }
-  & hr {
-    border-color: var(--agy-line);
   }
   & a:not(.chat-markdown-file-link):not(:has([data-slot="context-chip-label"])) {
     color: var(--app-theme-update-foreground, var(--agy-focus));
@@ -91,17 +83,16 @@
   background: var(--agy-tint);
 }
 
+/* Surface and border come from the palette's code roles. */
 .chat-markdown-codeblock {
-  background: var(--agy-code) !important;
-  border-color: var(--agy-line) !important;
-  border-radius: 12px !important;
+  border-radius: 12px;
   box-shadow: var(--agy-depth-card);
   overflow: hidden;
 }
 /* One header for every code, text and composer block: T3's pt-1.5 / pb-0 sat the actions on the
    hairline, so they are centred, and a pressed toggle reads as a tinted peer of copy. */
 .chat-markdown-codeblock-header {
-  background: transparent !important;
+  background: transparent;
   box-shadow: inset 0 -1px 0 var(--agy-line);
   padding-block: 4px;
   & [aria-pressed="true"] {
@@ -137,11 +128,11 @@
   margin: 0;
   padding: 0;
   background: transparent;
-  font-family: var(--font-sans, inherit) !important;
+  font-family: var(--font-sans, inherit);
   font-size: 13px;
   line-height: 1.95;
   letter-spacing: 0.005em;
-  color: color-mix(in srgb, var(--agy-fg) 80%, transparent) !important;
+  color: color-mix(in srgb, var(--agy-fg) 80%, transparent);
 }
 /* Antigravity-smooth working/thinking animations: replace T3's stepped 30fps shimmer
    with a silky linear sweep and add a subtle breathing glow on active work icons. */
@@ -157,8 +148,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .live-tool-shine {
-    animation-timing-function: linear !important;
-    animation-duration: 2.4s !important;
+    animation-timing-function: linear;
+    animation-duration: 2.4s;
   }
   :is([data-work-entry-id], [data-timeline-row-kind="work"]):has(.live-tool-shine) svg.lucide {
     animation: agy-icon-breathe 2s ease-in-out infinite;
@@ -167,7 +158,7 @@
     [class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"],
     :is([class*="text-warning"], [class*="text-destructive"], [class*="text-error"], [class*="text-success"], [class*="text-tool-error"]) *
   )) {
-    color: var(--agy-fg) !important;
+    color: var(--agy-fg);
   }
 }
 :is([data-v2-item-type="command_execution"], [data-v2-item-type="dynamic_tool"], [data-v2-item-type="file_change"]) > div[id]:not(:empty) pre {
@@ -178,10 +169,10 @@
 }
 /* Intermediate turn artifacts stay calm and muted: only the final answer is bright. */
 :is([data-work-entry-id], [data-timeline-row-kind="work"]) .text-secondary-label {
-  color: color-mix(in srgb, var(--agy-fg) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--agy-fg) 64%, transparent);
 }
 [data-work-entry-id]:hover .text-secondary-label {
-  color: var(--agy-fg) !important;
+  color: var(--agy-fg);
 }
 /* Only neutral icons are tinted: warning, error and success keep their semantic colour. */
 [data-work-entry-id] svg:not(:where(
@@ -194,12 +185,12 @@
    inherit, so links, code and <strong> keep their native colour and weight. */
 [data-v2-item-type="reasoning"] > div[id],
 [data-v2-item-type="reasoning"] > div[id] .chat-markdown {
-  color: color-mix(in srgb, var(--agy-fg) 62%, transparent) !important;
+  color: color-mix(in srgb, var(--agy-fg) 62%, transparent);
 }
 :is([data-work-entry-id] > [role="button"], [data-work-entry-id][role="button"]) {
-  border-radius: var(--agy-radius-row) !important;
+  border-radius: var(--agy-radius-row);
   &:hover {
-    background: var(--agy-tint) !important;
+    background: var(--agy-tint);
   }
 }
 [data-timeline-row-kind="work"] img {
@@ -275,35 +266,24 @@
   padding-inline: 4px;
 }
 [data-minimap-strip] {
-  width: 5px !important;
-  height: 5px !important;
+  width: 5px;
+  height: 5px;
   left: 1.5px;
-  border-radius: var(--agy-radius-pill) !important;
-  transform-origin: center !important;
-  --tw-scale-x: 1 !important;
-  --tw-scale-y: 1 !important;
-  scale: 1 !important;
-  background-color: color-mix(in srgb, var(--agy-fg) 26%, transparent) !important;
+  border-radius: var(--agy-radius-pill);
+  transform-origin: center;
+  scale: 1;
+  background-color: color-mix(in srgb, var(--agy-fg) 26%, transparent);
   &[class~="scale-x-100"] {
-    --tw-scale-x: 1.45 !important;
-    --tw-scale-y: 1.45 !important;
-    scale: 1.45 !important;
-    background-color: color-mix(in srgb, var(--agy-fg) 68%, transparent) !important;
+    scale: 1.45;
+    background-color: color-mix(in srgb, var(--agy-fg) 68%, transparent);
   }
   &::after {
-    border-radius: var(--agy-radius-pill) !important;
-    background-color: var(--agy-fg) !important;
+    border-radius: var(--agy-radius-pill);
+    background-color: var(--agy-fg);
   }
 }
 /* Like Antigravity's Side Question, the narrow Side Chat rests without a side minimap: T3's stays
    available on hover and keyboard focus. */
 [data-side-chat-pane] [data-testid="timeline-minimap"]:not(:hover, :focus-within) {
   opacity: 0;
-}
-[class~="group/minimap"] .dropdown-glass {
-  background: var(--agy-overlay) !important;
-  backdrop-filter: none !important;
-  border: 1px solid var(--agy-line) !important;
-  border-radius: var(--agy-radius-card) !important;
-  box-shadow: var(--agy-shadow-pop) !important;
 }

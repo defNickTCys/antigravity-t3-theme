@@ -7,24 +7,26 @@
   border-top-color: transparent;
   box-shadow: none;
 }
-[data-thread-terminal-drawer] > div.absolute.right-2.top-2 > div {
-  border-radius: var(--agy-radius-pill) !important;
-  background: var(--agy-overlay) !important;
-  border-color: var(--agy-line) !important;
-  box-shadow: var(--agy-shadow-sm) !important;
-  padding: 2px !important;
-  gap: 2px;
-}
-[data-thread-terminal-drawer] > div.absolute.right-2.top-2 > div > div.w-px {
-  height: 12px !important;
-  background: var(--agy-line-subtle) !important;
-}
-[data-thread-terminal-drawer] > div.absolute.right-2.top-2 button {
-  border-radius: var(--agy-radius-pill) !important;
-  padding: 4px !important;
-}
-[data-thread-terminal-drawer] > div.absolute.right-2.top-2 button:hover {
-  background: var(--agy-tint-strong) !important;
+[data-thread-terminal-drawer] > div.absolute.right-2.top-2 {
+  & > div {
+    border-radius: var(--agy-radius-pill);
+    background: var(--agy-overlay);
+    border-color: var(--agy-line);
+    box-shadow: var(--agy-shadow-sm);
+    padding: 2px;
+    gap: 2px;
+    & > div.w-px {
+      height: 12px;
+      background: var(--agy-line-subtle);
+    }
+  }
+  & button {
+    border-radius: var(--agy-radius-pill);
+    padding: 4px;
+    &:hover {
+      background: var(--agy-tint-strong);
+    }
+  }
 }
 
 /* ---------- Icons: thin, crisp, round ---------- */
@@ -52,16 +54,13 @@ svg.lucide {
   border-radius: 999px;
   background-clip: padding-box;
 }
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--agy-scroll-thumb-hover);
-}
-::-webkit-scrollbar-thumb:active {
+::-webkit-scrollbar-thumb:is(:hover, :active) {
   background-color: var(--agy-scroll-thumb-hover);
 }
 [data-slot="scroll-area-thumb"] {
-  background-color: var(--agy-scroll-thumb) !important;
+  background-color: var(--agy-scroll-thumb);
   border-radius: 999px;
-}
-[data-slot="scroll-area-thumb"]:is(:hover, :active) {
-  background-color: var(--agy-scroll-thumb-hover) !important;
+  &:is(:hover, :active) {
+    background-color: var(--agy-scroll-thumb-hover);
+  }
 }

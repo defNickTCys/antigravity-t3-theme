@@ -27,7 +27,7 @@
     padding-block: 10px;
     padding-inline: 12px;
   }
-  & .border-border:not([aria-checked="true"], [aria-pressed="true"], [data-checked], [data-selected="true"], [data-state="checked"]),
+  & .border-border:not([aria-checked="true"], [aria-pressed="true"], [data-checked], [data-selected="true"], [data-state="checked"], :focus-within),
   & .divide-border > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--agy-line-subtle);
   }
@@ -43,17 +43,14 @@
     width: 13rem;
   }
 }
-:root.dark [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
-  background: var(--agy-inner);
-}
-:root:not(.dark) [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
-  background: var(--agy-chrome);
+:root [data-slot="dialog-popup"]:has([data-settings-page-scroll]) [data-workspace-area="settings-nav"] {
+  background: var(--agy-pane-side);
 }
 [data-settings-page-scroll] {
   background: var(--agy-card);
   &.topbar-scroll-fade {
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 /* Settings nav: gently tighter spacing so every section fits the desktop dialog. Short
@@ -83,7 +80,7 @@
     gap: 2px;
   }
   & [data-slot="scroll-area-viewport"] {
-    scrollbar-width: none !important;
+    scrollbar-width: none;
     &::-webkit-scrollbar {
       width: 0;
       height: 0;

@@ -8,7 +8,7 @@ matching `https://app.t3.codes/` tabs exposed by Chrome's remote debugging port
 
 Usage:
   python -I -X utf8 scripts/sync_web_theme.py [--if-open] [--dry-run]
-  python -I -X utf8 scripts/sync_web_theme.py --themes antigravity antigravity-high-contrast --set antigravity
+  python -I -X utf8 scripts/sync_web_theme.py --themes antigravity --set antigravity
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-DEFAULT_THEMES = ("antigravity", "antigravity-high-contrast")
+DEFAULT_THEMES = ("antigravity",)
 DEFAULT_PORT = 9222
 DEFAULT_ORIGIN = "https://app.t3.codes"
 STORAGE_THEMES_KEY = "t3code:themes:v1"

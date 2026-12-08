@@ -12,8 +12,8 @@
   --agy-accent: var(--app-theme-accent, var(--primary));
   --agy-focus: var(--app-theme-focus, var(--agy-accent));
 
-  /* Derived from palette border/input tokens (so High Contrast delivers true HC borders)
-     with Antigravity's native interaction scale (Dark 6%/11%, Light 5%/9%). */
+  /* Derived from palette border/input tokens with Antigravity's native interaction scale
+     (Dark 6%/11%, Light 5%/9%). */
   --agy-line: var(--app-theme-border, color-mix(in srgb, var(--agy-fg) 8%, transparent));
   --agy-line-subtle: color-mix(in srgb, var(--agy-line) 82%, transparent);
   --agy-line-strong: var(--app-theme-input, color-mix(in srgb, var(--agy-fg) 13%, transparent));
@@ -22,6 +22,8 @@
   --agy-well: color-mix(in srgb, var(--agy-chrome) 70%, var(--agy-card));
   --agy-key: color-mix(in srgb, var(--agy-fg) 10%, var(--agy-inner));
   --agy-composer-frame: var(--app-theme-surface, var(--agy-chrome));
+  /* Side pane of two-tone surfaces (Settings nav, model picker providers). */
+  --agy-pane-side: var(--agy-inner);
   --agy-row-selected: var(--sidebar-row-active, color-mix(in srgb, var(--agy-fg) 7.5%, var(--agy-chrome)));
   --agy-focus-ring: color-mix(in srgb, var(--agy-focus) 72%, var(--agy-fg));
 
@@ -73,14 +75,9 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-:root[data-theme-id="antigravity-high-contrast"] {
-  --agy-key-shadow: var(--agy-rim-top), inset 0 0 0 1px var(--agy-line-strong), var(--agy-shadow-sm);
-  --agy-row-selected-shadow: var(--agy-rim-row), inset 0 0 0 1px var(--agy-line-strong);
-  --agy-scroll-thumb: color-mix(in srgb, var(--agy-fg) 50%, transparent);
-  --agy-scroll-thumb-hover: color-mix(in srgb, var(--agy-fg) 72%, transparent);
-}
 /* Light Mode: exact Antigravity Light interaction scale (5%/9%) + whisper-soft shadows. */
 :root:not(.dark) {
+  --agy-pane-side: var(--agy-chrome);
   --agy-shadow-ink: var(--agy-fg);
   --agy-focus-ring: var(--agy-focus);
   --agy-rim-top: inset 0 1px 0 color-mix(in srgb, white 85%, transparent);

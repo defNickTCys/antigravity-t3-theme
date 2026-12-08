@@ -1,14 +1,14 @@
 # Theme architecture
 
-Antigravity and Antigravity High Contrast share one stylesheet. The palette supplies 61 roles per appearance, and the stylesheet derives Onyx surfaces and interaction colors from the app's role and contrast variables. The T3 Code integration described here was checked against Nightly `0.1.14-nightly.20261201.5580`.
+Antigravity is a single theme with Dark and Light appearances and one stylesheet. The palette supplies 61 roles per appearance, and the stylesheet derives Onyx surfaces and interaction colors from the app's role and contrast variables. The T3 Code integration described here was checked against Nightly `0.1.14-nightly.20261201.5580`.
 
 ## CSS module order
 
-Both palettes inherit `DEFAULT_CSS_MODULES` from [scripts/build.py](../scripts/build.py). The builder concatenates the modules in this order. An explicit palette override supplies an ordered list of unique module names without the `.css` suffix.
+The bundled palette inherits `DEFAULT_CSS_MODULES` from [scripts/build.py](../scripts/build.py). The builder concatenates the modules in this order. An explicit palette override supplies an ordered list of unique module names without the `.css` suffix.
 
 | Order | Module | Responsibility |
 |---|---|---|
-| 1 | [00-tokens.css](../src/styles/00-tokens.css) | Onyx colors, Light and High Contrast overrides, radii, elevation, focus, motion |
+| 1 | [00-tokens.css](../src/styles/00-tokens.css) | Onyx colors, Light overrides, radii, elevation, focus, motion |
 | 2 | [01-diff-colors.css](../src/styles/01-diff-colors.css) | Semantic diff and file-tree colors in the red-green scheme |
 | 3 | [02-workspace.css](../src/styles/02-workspace.css) | Chrome strip, workspace cards, header brand, sidebar, shared split divider, panel tabs and clipping |
 | 4 | [03-composer.css](../src/styles/03-composer.css) | Composer bezel, context row, attachment cards, compact footer, overlay scrollbar mask, scroll-to-end control, caret and selection |
