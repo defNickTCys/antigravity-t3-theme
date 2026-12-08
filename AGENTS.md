@@ -70,6 +70,19 @@
   - **Implementation (single-front or multi-front):** `Sonnet` (Claude — UI/CSS/docs) · `Terra` (`gpt-6.1-terra`, Codex — scripts/tests/refactors). Reserve Gemini (`Neon`/`Hydrogen`) for clear SVG/visual advantage or when other providers lack quota.
   - **Architecture / deep audit / adversarial review:** `Opus` / `Sonnet` (Claude) · `Sol` (`gpt-6.2-sol` / `gpt-6.1-sol`) / `Terra` (Codex — never routine executor for `Sol`; avoid `gpt-6.2-astra` for adversarial review) · `Carbon` / `Neon High` (Antigravity).
 
+## Agent identity & publishing (ADR-033)
+
+- Under Opção B, the Lead's commits, push, PR creation and PR edits use the role-neutral `[bot]` identity from `ecossistema-agentes` `ADR-033` (GitHub App `builder`), never the human operator account. Workers/subagents never run the helper (they still never commit/push/merge).
+- The canonical helper is `scripts/agent-identity.ps1` of the `ecossistema-agentes` checkout:
+
+```pwsh
+& "$env:USERPROFILE\Documents\ecossistema-agentes\scripts\agent-identity.ps1" -Action Run -Role builder -Repository defNickTCys/antigravity-t3-theme -CommandArgs @('git', 'push', '-u', 'origin', '<branch>')
+```
+
+- PR creation must pass `--draft`, at least one `--label`, and `--body-file` containing `.github/pull_request_template.md` filled in completely (including the trailers block at the end).
+- Lead commits carry the four trailers `Actor`, `Agent-Role`, `Agent-Model`, `Reviewed-By-Model`.
+- Boundary `Workflows: No access`: the `builder` App has no Workflows permission; when a PR changes `.github/workflows/**`, create the commit with the `[bot]` identity and ask the human operator to push it.
+
 ## Required gates before PR or merge
 
 - Run `python -I -X utf8 scripts/build.py --strict` and `python -I -X utf8 scripts/build.py --check --strict` (0 contrast warnings, UTF-16 within budget).
