@@ -4,20 +4,13 @@
    The overlay floats at bottom:0 with a transparent background, so while a timeline is
    present it gets an opaque bottom mask (hero / new-thread screens are untouched). */
 [data-slot="composer-shell"]::before {
-  display: none !important;
+  display: none;
 }
 [data-chat-column]:has(.messages-timeline-scroll) [data-chat-composer-overlay="true"] {
   /* Dynamically mask the full width (including the scrollbar gutter) right at the live top edge
      of the composer so the scrollbar never extends alongside an expanded composer. */
-  background-image: linear-gradient(
-    to bottom,
-    transparent 0px,
-    var(--agy-card) 8px,
-    var(--agy-card) 100%
-  );
-  background-size: 100% 100%;
+  background-image: linear-gradient(transparent, var(--agy-card) 8px);
   background-repeat: no-repeat;
-  background-position: left bottom;
 }
 [data-slot="composer-shell"] {
   display: flex;
@@ -30,37 +23,39 @@
   /* The main surface sits inside a position:relative wrapper, so `inherit` resolved to 0px
      (square corners on the attached banner): give it the concentric inner 20px radius + specular rim. */
   & [data-slot="composer-host"] {
-    border-radius: var(--agy-radius-composer-inner) !important;
-    box-shadow: none !important;
+    border-radius: var(--agy-radius-composer-inner);
+    box-shadow: none;
   }
   & [data-chat-composer-main-surface] {
-    border-radius: var(--agy-radius-composer-inner) !important;
-    box-shadow: var(--agy-composer-card-shadow) !important;
+    border-radius: var(--agy-radius-composer-inner);
+    box-shadow: var(--agy-composer-card-shadow);
     transition: var(--agy-composer-transition);
     &::after {
-      border-radius: var(--agy-radius-composer-inner) !important;
-      border-color: transparent !important;
-      box-shadow: none !important;
+      border-radius: var(--agy-radius-composer-inner);
+      border-color: transparent;
+      box-shadow: none;
     }
   }
   &:focus-within [data-chat-composer-main-surface] {
-    box-shadow: var(--agy-composer-card-shadow-focus) !important;
+    box-shadow: var(--agy-composer-card-shadow-focus);
   }
   /* Attached composer banners (e.g. "Usage limit reached"): sit flush inside the concentric
-     composer shell with a clean 4px gap above the input card — zero overlap, zero bottom mask clip. */
+     composer shell with a clean 4px gap above the input card — zero overlap, zero bottom mask
+     clip. Stacked banners each keep a closed frame. */
   & [data-slot="composer-banner-attachment"] {
-    width: 100% !important;
-    margin-inline: 0 !important;
-    margin-bottom: 4px !important;
+    width: 100%;
+    margin-inline: 0;
+    margin-bottom: 4px;
   }
   & [data-composer-banner-surface="attached"] {
-    --chat-composer-attachment-overlap: 0px !important;
-    border-radius: var(--agy-radius-composer-inner) !important;
+    --chat-composer-attachment-overlap: 0px;
+    border-radius: var(--agy-radius-composer-inner);
     &::before {
-      border-radius: var(--agy-radius-composer-inner) !important;
-      -webkit-mask-image: none !important;
-      mask-image: none !important;
-      box-shadow: none !important;
+      border-width: 1px;
+      border-radius: var(--agy-radius-composer-inner);
+      -webkit-mask-image: none;
+      mask-image: none;
+      box-shadow: none;
     }
   }
 }
@@ -80,9 +75,9 @@
   }
 }
 [data-slot="composer-shell"] [data-slot="composer-context-strip"] {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-radius: var(--agy-radius-composer-inner) var(--agy-radius-composer-inner) 0 0;
   gap: 2px;
   color: color-mix(in srgb, var(--agy-fg) 72%, transparent);
@@ -115,30 +110,30 @@
    8px from the card edge, text 12px; the strip's padding leaves room for the corner button in
    T3's scrolling variant. */
 [data-chat-composer-body] {
-  padding: 11px 11px 10px !important;
+  padding: 11px 11px 10px;
   &:has(.snap-start, > .mb-3.flex-col) {
-    padding-top: 7px !important;
+    padding-top: 7px;
   }
   & .composer-tiptap {
     min-height: calc(1lh + 8px);
   }
   & > div:is(:has(> .snap-start), .mb-3.flex-col) {
-    gap: 4px !important;
+    gap: 4px;
     max-width: none;
-    margin: -4px -8px 8px !important;
+    margin: -4px -8px 8px;
     padding: 4px;
     border-bottom: 1px solid var(--agy-line-subtle);
   }
   /* Media followed by files reads as one attachment area. */
   & > div:has(> .snap-start):has(+ .mb-3.flex-col) {
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
     border-bottom: 0;
   }
   & .snap-start {
-    border-radius: 6px !important;
-    border-color: var(--agy-line) !important;
+    border-radius: 6px;
+    border-color: var(--agy-line);
     &[data-chat-composer-expanded-image="true"] {
-      background: var(--agy-tint) !important;
+      background: var(--agy-tint);
     }
     & > button:first-child {
       transition: var(--agy-fade-transition);
@@ -149,24 +144,34 @@
     /* T3's square h-16 thumbnails and 112px SnapShot cards (h-28) share the 34px strip.
        Remove sits on the top-right corner, upload retry bottom-left, draft warning top-left. */
     &.h-28 {
-      width: 168px !important;
-      height: 34px !important;
-      border-color: var(--agy-line-subtle) !important;
-      /* SnapShot's caption becomes one centred row on T3's own scrim, clear of remove. */
+      width: 168px;
+      height: 34px;
+      border-color: var(--agy-line-subtle);
+      /* A SnapShot is a plain icon + label chip: the capture stays one click away behind it,
+         never under the text. */
+      & > button:first-child > * {
+        opacity: 0;
+      }
       & > .bg-linear-to-t {
         inset: 0;
         padding: 0 24px 0 5px;
-        --tw-gradient-to: var(--tw-gradient-via);
+        background: none;
         & > :first-child {
           width: 22px;
           height: 22px;
+          background-color: var(--agy-tint-strong);
         }
         & div {
           line-height: 12px;
+          color: var(--agy-fg);
+        }
+        & div.truncate {
+          color: var(--muted-foreground);
         }
         & button {
           width: 12px;
           height: 12px;
+          color: inherit;
         }
       }
       /* Remove rests quietly, centred at the end of the caption. */
@@ -175,9 +180,8 @@
         & > button {
           background: transparent;
           border: 0;
-          color: var(--agy-stage-fg);
           &:hover {
-            background: var(--agy-stage-line) !important;
+            background: var(--agy-tint-strong);
           }
         }
       }
@@ -202,8 +206,8 @@
       }
     }
     &.h-16 {
-      width: 34px !important;
-      height: 34px !important;
+      width: 34px;
+      height: 34px;
       overflow: visible;
       & > :first-child {
         display: block;
@@ -255,10 +259,10 @@
   & .snap-start > button:is(.right-1, .left-1),
   & .snap-start > .right-1 > button,
   & > .mb-3.flex-col > div > button[data-slot]:last-child {
-    width: 16px !important;
-    height: 16px !important;
+    width: 16px;
+    height: 16px;
     min-width: 0;
-    padding: 0 !important;
+    padding: 0;
     background: var(--agy-key);
     border-color: var(--agy-line);
     color: var(--agy-fg);
@@ -267,8 +271,8 @@
       background: var(--agy-inner);
     }
     & svg {
-      width: 12px !important;
-      height: 12px !important;
+      width: 12px;
+      height: 12px;
       margin: 0;
     }
   }
@@ -287,7 +291,7 @@
       border-color: var(--agy-line-strong);
     }
     & [data-slot="context-chip-label"] {
-      text-decoration: none !important;
+      text-decoration: none;
       & > span:last-child {
         color: var(--muted-foreground);
       }
@@ -317,7 +321,7 @@
    actions survives. */
 [data-chat-composer-footer="true"] {
   padding-inline: 5px;
-  padding-bottom: 5px !important;
+  padding-bottom: 5px;
   & > .me-2 {
     margin-inline-end: 4px;
   }
@@ -325,8 +329,8 @@
      as question "Submit" keep their own width). */
   & button[class~="sm:size-7"],
   & [data-chat-composer-actions="right"] button:is([class~="bg-message-action"], [class~="bg-destructive/90"])[class~="sm:w-8"] {
-    width: 28px !important;
-    height: 28px !important;
+    width: 28px;
+    height: 28px;
   }
   /* Antigravity's send arrow points forward. */
   & button[class~="bg-message-action"] > svg[viewBox="0 0 14 14"]:not(.animate-spin) {
@@ -336,91 +340,92 @@
   }
 }
 [data-chat-composer-footer-controls="true"] {
-  justify-content: flex-start !important;
+  justify-content: flex-start;
   /* Raw footer buttons use the same standalone pill shape as slotted controls. */
   & button:not(:where(
     [data-slot="group"] > *, [role="group"][class~="group/details-split"] > *, [data-slot="toggle-group"] > *, [data-composer-context-control]
   )) {
     &,
     &::before {
-      border-radius: var(--agy-radius-pill) !important;
+      border-radius: var(--agy-radius-pill);
     }
   }
   /* Model selector label at Antigravity's 12px. */
   & [data-chat-provider-model-picker] {
-    font-size: 12px !important;
+    font-size: 12px;
   }
 }
 [data-chat-composer-actions="right"] button[class~="bg-message-action"]:not(:disabled) {
-  box-shadow: var(--agy-send-shadow) !important;
+  box-shadow: var(--agy-send-shadow);
 }
-/* On narrow composers (e.g. Side Chat / split pane), keep wrapped banner actions neatly
-   left-aligned under the title instead of floating awkwardly on the bottom-right. */
+/* Banner actions always end at the right edge, also when a narrow composer (Side Chat / split
+   pane) wraps them onto their own line. */
+[data-composer-banner-row] > [data-slot="composer-banner-actions"] {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+  gap: 6px;
+}
 @container (max-width: 480px) {
   [data-slot="composer-shell"] [data-composer-banner-row] {
-    flex-wrap: wrap !important;
-    row-gap: 4px !important;
+    flex-wrap: wrap;
+    row-gap: 4px;
     & > [data-slot="composer-banner-actions"] {
-      width: 100% !important;
-      margin-left: 0 !important;
-      padding-left: var(--composer-banner-icon-column, 24px) !important;
-      justify-content: flex-start !important;
-      gap: 8px !important;
+      grid-column: 1 / -1;
     }
   }
 }
 :root:not(.dark) [data-slot="composer-shell"] [data-composer-banner-surface="attached"][data-variant="warning"] {
   color: var(--warning-foreground);
 }
-/* Match Antigravity Overview panel: Thread Details floats cleanly over the right margin
-   without pushing the chat lane, HTML previews, or composer to the left. */
+/* Thread Details floats over the right margin (like Antigravity's Overview) without pushing the
+   chat lane, HTML previews or composer. !important: T3 writes this variable as an inline style. */
 [data-chat-canvas] {
   --chat-lane-inset-end: 0px !important;
 }
 /* "Rolar ate o fim": compact 32x32 circular down-arrow (font-size 0 hides the bare "Scroll to end"
    text node); the optional queue summary ("1 na fila") widens it into a pill again. */
-:root [data-scroll-to-end] {
-  font-size: 0 !important;
-  height: 32px !important;
-  min-height: 32px !important;
-  border-radius: var(--agy-radius-pill) !important;
-  background: var(--agy-overlay) !important;
-  border: 1px solid var(--agy-line) !important;
-  color: color-mix(in srgb, var(--agy-fg) 82%, transparent) !important;
-  backdrop-filter: none !important;
+:root:root:root [data-scroll-to-end] {
+  font-size: 0;
+  height: 32px;
+  min-height: 32px;
+  border-radius: var(--agy-radius-pill);
+  background: var(--agy-overlay);
+  border: 1px solid var(--agy-line);
+  color: color-mix(in srgb, var(--agy-fg) 82%, transparent);
+  backdrop-filter: none;
   box-shadow: var(--agy-shadow-sm);
   &:hover {
-    background: color-mix(in srgb, var(--agy-tint-strong), var(--agy-overlay)) !important;
-    border-color: var(--agy-line-strong) !important;
-    color: var(--agy-fg) !important;
+    background: color-mix(in srgb, var(--agy-tint-strong), var(--agy-overlay));
+    border-color: var(--agy-line-strong);
+    color: var(--agy-fg);
   }
   & > svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
   }
   &:not(:has(> span)) {
-    width: 32px !important;
-    min-width: 32px !important;
-    padding: 0 !important;
-    gap: 0 !important;
+    width: 32px;
+    min-width: 32px;
+    padding: 0;
+    gap: 0;
   }
   &:has(> span) {
-    width: auto !important;
-    padding: 0 11px 0 9px !important;
-    gap: 5px !important;
+    width: auto;
+    padding: 0 11px 0 9px;
+    gap: 5px;
   }
   & > span {
-    font-size: 12px !important;
+    font-size: 12px;
     line-height: 1;
     font-weight: 500;
-    color: var(--agy-fg) !important;
+    color: var(--agy-fg);
     & > span[aria-hidden="true"] {
-      display: none !important;
+      display: none;
     }
   }
   &::before {
-    display: none !important;
+    display: none;
   }
 }
 /* The app's decorative layers inherit the radius (no corner "teeth") and the inner border
@@ -428,11 +433,11 @@
 [data-slot="composer-host"]::before,
 [data-slot="composer-host"]::after,
 [data-chat-composer-surface] {
-  border-radius: inherit !important;
+  border-radius: inherit;
 }
 [data-slot="composer-host"]::after {
-  border-color: var(--agy-line) !important;
-  box-shadow: none !important;
+  border-color: var(--agy-line);
+  box-shadow: none;
 }
 .composer-tiptap {
   caret-color: var(--agy-accent);
@@ -454,16 +459,19 @@
 }
 
 /* ---------- Status, progress and waiting strips above the composer ----------
-   One compact card with tabular timers. It reclaims part of the timeline's trailing spacer
-   so it sits close to the composer. */
+   One compact card with tabular timers. Its bottom margin clears the composer's 5px bezel, so
+   stacked strips and banners never overlap. */
 :is([data-thread-now-line], [data-chat-thread-status-line]) {
-  padding: 5px 9px 5px 11px !important;
-  margin-bottom: -12px;
+  padding: 5px 9px 5px 11px;
+  margin-bottom: 8px;
   font-variant-numeric: tabular-nums;
   border: 1px solid var(--agy-line-subtle);
   border-radius: var(--agy-radius-dialog);
   background: var(--agy-inner);
   box-shadow: var(--agy-depth-card);
+}
+[data-thread-now-line] > :nth-child(3) {
+  margin-inline-start: auto;
 }
 /* Composer banners (waiting, usage, approvals...) share the strip's solid Onyx surface; warning
    and error keep T3's semantic outline and tint. Queued messages sit in the same quiet well. */
@@ -476,9 +484,9 @@
     --chat-composer-attached-outline: var(--agy-line-subtle);
   }
   &::before {
-    background-color: var(--agy-inner) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    background-color: var(--agy-inner);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 [data-thread-queue] ol [class~="border-dashed"] {
@@ -489,30 +497,34 @@
 }
 /* Inline actions in strips, banners, the queue and approval requests read as compact quiet pills. */
 :root :is(
-  [data-thread-now-line], [data-chat-thread-status-line], [data-thread-queue], [data-composer-banner-row],
-  [data-v2-item-type="approval_request"], section[class~="bg-background"]:has([data-approval-detail])
-) :is([data-slot="inline-button"], [data-slot="dialog-trigger"]) {
-  padding: 0 8px !important;
+  :is(
+    [data-thread-now-line], [data-chat-thread-status-line], [data-thread-queue], [data-composer-banner-row],
+    [data-v2-item-type="approval_request"], section[class~="bg-background"]:has([data-approval-detail])
+  ) :is([data-slot="inline-button"], [data-slot="dialog-trigger"]),
+  [data-composer-banner-row] [data-slot="button"]:not(:where([class~="bg-primary"], [class~="bg-message-action"]))
+) {
+  padding: 0 8px;
   line-height: 20px;
-  border-radius: var(--agy-radius-pill) !important;
-  text-decoration: none !important;
+  border-color: transparent;
+  border-radius: var(--agy-radius-pill);
+  text-decoration: none;
   &:not(:focus-visible) {
     box-shadow: inset 0 0 0 1px var(--agy-line-strong);
   }
   &:focus-visible {
-    outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
-    box-shadow: 0 0 0 2px var(--agy-focus-ring) !important;
+    outline: 2px solid var(--agy-forced-focus-color, transparent);
+    box-shadow: 0 0 0 2px var(--agy-focus-ring);
   }
   &:hover:not(:disabled) {
-    background-color: var(--agy-tint) !important;
-    color: var(--agy-fg) !important;
+    background-color: var(--agy-tint);
+    color: var(--agy-fg);
   }
 }
 /* Stop / destructive actions get a restrained semantic highlight on hover only. */
 :root :is([data-thread-now-line], [data-chat-thread-status-line], [data-thread-queue], [data-composer-banner-row])
   :is([data-slot="inline-button"], [data-slot="button"]):is([class*="text-destructive"], :has(svg.lucide-square, svg.lucide-circle-stop)):hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--app-theme-error, var(--destructive)) 12%, transparent) !important;
-  color: var(--app-theme-error-foreground, var(--destructive-foreground, var(--agy-fg))) !important;
+  background-color: color-mix(in srgb, var(--app-theme-error, var(--destructive)) 12%, transparent);
+  color: var(--app-theme-error-foreground, var(--destructive-foreground, var(--agy-fg)));
 }
 [data-slot="voice-input-pill"]:not([class*="destructive"]) {
   background-color: var(--agy-inner);
@@ -529,7 +541,7 @@
   @supports (anchor-name: --a) {
     [data-chat-composer-overlay="true"]:has([data-chat-composer-stack] > [class~="bottom-full"] h1) {
       &::before {
-        flex: 1 0 0 !important;
+        flex: 1 0 0;
       }
       & [data-chat-composer-stack] {
         position: static;
@@ -568,9 +580,6 @@
     }
     :root:not(.dark) {
       --agy-hero-opacity: 0.2;
-    }
-    :root[data-theme-id="antigravity-high-contrast"] {
-      --agy-hero-opacity: 0.35;
     }
   }
 }

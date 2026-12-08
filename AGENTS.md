@@ -1,6 +1,6 @@
 # Agent instructions
 
-> **Project:** `antigravity-t3-theme` — T3 Code theme inspired by Antigravity Onyx (Dark, Light, High Contrast, Material Symbols, WCAG-verified palettes, zero hardcoded CSS hexes).
+> **Project:** `antigravity-t3-theme` — T3 Code theme inspired by Antigravity Onyx (Dark, Light, Material Symbols, WCAG-verified palettes, zero hardcoded CSS hexes).
 > **Core constraint:** *Zero Context Bleed* — never commit personal paths, usernames, hostnames, `.local`/`.ts.net` domains, private emails, or secrets into tracked files, PRs, or artifacts.
 
 ## Judgment Boundaries
@@ -51,7 +51,7 @@
 - **Authorized live interaction for 1:1 parity:** both the Lead and delegated UI workers are explicitly authorized to **toggle Dark ↔ Light** on both open tabs and **open existing Antigravity conversations** (beyond the static home screen) to inspect **all type/state variants** (e.g., image, `.md`, `.json` attachments, *New Thread* and active conversations) and capture real proportions/compactness. Restore the tabs cleanly after inspection.
 - **Visual inspection is for post-sync validation only:** before opening or updating any UI PR, verify rendered results in the real T3 Code tab (`chrome-devtools` `9222`) **after** `publish_local.py` + `sync_web_theme.py --if-open` (screenshots / live DOM measurements), confirming `0` theme-induced console/network errors (`list_console_messages`, `list_network_requests`); `about:blank` mockups or read-only checks never replace live post-sync QA.
 - **Propagate to worker briefs:** when delegating UI work via `delegate_task`, include these browser-first permissions, 1:1 dimension targets, and Web × Desktop parity constraints directly in the worker brief.
-- To sync freshly built themes into Desktop/local server and an open `app.t3.codes` Chrome `9222` tab for immediate visual QA (**pre-authorized during UI QA, no `ASK` needed**), run `python -I -X utf8 scripts/publish_local.py --theme antigravity --set`, `python -I -X utf8 scripts/publish_local.py --theme antigravity-high-contrast`, and `python -I -X utf8 scripts/sync_web_theme.py --if-open`.
+- To sync the freshly built theme into Desktop/local server and an open `app.t3.codes` Chrome `9222` tab for immediate visual QA (**pre-authorized during UI QA, no `ASK` needed**), run `python -I -X utf8 scripts/publish_local.py --theme antigravity --set` and `python -I -X utf8 scripts/sync_web_theme.py --if-open`.
 - Verify auto-focused popover/modal search fields (e.g., Model Picker, Find-in-Thread) against live Antigravity behavior so they stay calm (neutral border vs accent ring) when opened automatically.
 
 ## Documentation, SVGs & Spec-Driven Workflow

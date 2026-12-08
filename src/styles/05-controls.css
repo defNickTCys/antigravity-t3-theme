@@ -18,17 +18,18 @@
 )) {
   &,
   &::before {
-    border-radius: var(--agy-radius-pill) !important;
+    border-radius: var(--agy-radius-pill);
   }
 }
 :root :is([data-slot="badge"], [data-slot="settings-row"] a[class~="border"]):not(:where(
   [data-thread-item] *, [data-work-entry-id] *, [data-thread-details-card] *,
   [data-slot="group"] > *, [class~="group/details-split"] > *
 )) {
-  border-radius: var(--agy-radius-pill) !important;
+  border-radius: var(--agy-radius-pill);
 }
 
-/* The icon heuristic is limited to standalone workspace controls and only changes paint. */
+/* The icon heuristic is limited to standalone workspace controls and only changes paint.
+   The doubled :root outranks T3's unlayered toolbar-control hover in the chat header. */
 :root :is(
   [data-slot="sidebar-header"], [data-slot="sidebar-footer"], [data-chat-header],
   [data-workspace-area="panel"]
@@ -36,11 +37,11 @@
   [data-slot="composer-shell"] *, [data-slot="group"] *, [role="group"] *,
   [data-thread-details-card] *, [data-slot="toggle-group"] *, [data-composer-context-control]
 )):is(:hover, [data-popup-open]),
-:root :is(
+:root:root :is(
   [data-thread-panel-toggle] > button, [data-right-panel-toggle], [data-slot="toggle"],
   [data-slot="sidebar-menu-button"][data-size="icon"], [data-slot="sidebar-trigger"]
 ):not(:where([data-slot="group"] *, [role="group"] *, [data-slot="toggle-group"] *, [data-thread-details-card] *)):is(:hover, [data-popup-open]) {
-  background-color: var(--agy-tint-strong) !important;
+  background-color: var(--agy-tint-strong);
 }
 
 :root :is([data-slot="button"], [data-slot="menu-trigger"], [data-slot="popover-trigger"]):is(
@@ -64,7 +65,7 @@
 /* The Details combobox is a flat menu row; composer context controls stay transparent pills. */
 :root [data-thread-details-card] :is([data-slot="combobox-trigger"], button[aria-haspopup="listbox"]) {
   &, &::before {
-    border-radius: var(--agy-radius-row) !important;
+    border-radius: var(--agy-radius-row);
   }
 }
 :root :is(
@@ -82,29 +83,32 @@
   background-color: var(--agy-tint);
 }
 
-/* Segmented toggle groups and Composer Permissions: authentic Antigravity Onyx pill well +
-   raised pill active key (eliminates square-left/rounded-right corner seams). */
+/* Segmented toggle groups and Composer Permissions: Antigravity pill well + raised active key.
+   An idle segment gets one tint on the well; the container is never tinted underneath. */
 :root :is([data-slot="toggle-group"], [data-composer-permissions] > div:has(> [role="menuitemradio"])) {
-  border-radius: var(--agy-radius-pill) !important;
-  background-color: var(--agy-well) !important;
-  border: 1px solid var(--agy-line-subtle) !important;
-  box-shadow: var(--agy-well-inset) !important;
-  padding: 2px !important;
+  border-radius: var(--agy-radius-pill);
+  background-color: var(--agy-well);
+  border: 1px solid var(--agy-line-subtle);
+  box-shadow: var(--agy-well-inset);
+  padding: 2px;
   gap: 2px;
 }
 :root :is(
   [data-slot="toggle-group"] > :is(button, [data-slot="toggle"]),
   [data-composer-permissions] [role="menuitemradio"]
 ) {
-  border-radius: var(--agy-radius-pill) !important;
+  border-radius: var(--agy-radius-pill);
+}
+:root [data-slot="toggle-group"] > :is(button, [data-slot="toggle"]):not([data-pressed], [aria-pressed="true"]):hover {
+  background-color: var(--agy-tint);
 }
 :root :is(
   [data-slot="toggle-group"] > :is(button, [data-slot="toggle"]):is([data-pressed], [aria-pressed="true"]),
   [data-composer-permissions] [role="menuitemradio"]:is([data-checked], [aria-checked="true"])
 ) {
-  background-color: var(--agy-key) !important;
-  color: var(--agy-fg) !important;
-  box-shadow: var(--agy-key-shadow) !important;
+  background-color: var(--agy-key);
+  color: var(--agy-fg);
+  box-shadow: var(--agy-key-shadow);
 }
 
 /* OpenInPicker and other slotted groups retain T3's joined corners and separator. */
@@ -124,22 +128,22 @@
   & > :is(button, a, [role="button"]) {
     background-color: transparent;
     &:is(:hover, [data-popup-open]) {
-      background-color: var(--agy-tint) !important;
+      background-color: var(--agy-tint);
     }
     &:first-child {
       &, &::before {
-        border-start-start-radius: var(--agy-radius-row) !important;
-        border-end-start-radius: var(--agy-radius-row) !important;
-        border-start-end-radius: 0 !important;
-        border-end-end-radius: 0 !important;
+        border-start-start-radius: var(--agy-radius-row);
+        border-end-start-radius: var(--agy-radius-row);
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
       }
     }
     &:last-child {
       &, &::before {
-        border-start-start-radius: 0 !important;
-        border-end-start-radius: 0 !important;
-        border-start-end-radius: var(--agy-radius-row) !important;
-        border-end-end-radius: var(--agy-radius-row) !important;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+        border-start-end-radius: var(--agy-radius-row);
+        border-end-end-radius: var(--agy-radius-row);
       }
     }
     /* A keyboard-focused half closes its own outline on all four corners. */
@@ -147,7 +151,7 @@
       position: relative;
       z-index: 1;
       &, &::before {
-        border-radius: var(--agy-radius-row) !important;
+        border-radius: var(--agy-radius-row);
       }
     }
   }
@@ -155,7 +159,8 @@
     background-color: var(--agy-line-strong);
   }
 }
-/* T3 tints the split container with layered !important utilities; only an earlier layer wins. */
+/* !important: T3 tints the split container with layered !important utilities; only an earlier
+   layer outranks them. */
 @layer base {
   [data-thread-details-card] [class~="group/details-split"] {
     background-color: transparent !important;
@@ -163,18 +168,20 @@
 }
 /* The reorder grip sits fully inside the card's clipped frame. */
 [data-thread-details-card] button[aria-roledescription="sortable"] {
-  inset-inline-start: 0 !important;
-  width: 12px !important;
+  inset-inline-start: 0;
+  width: 12px;
   & svg {
-    width: 12px !important;
-    height: 12px !important;
+    width: 12px;
+    height: 12px;
     flex-shrink: 0;
   }
 }
 
-/* Text fields and search owners. Match descendant inputs inside sidebar & settings-nav wrappers
-   so magnifier + input + optional "/" keycap form ONE unified pill with ONE 360deg focus ring. */
-:root :is([data-slot="input"], [data-slot="input-control"], [data-slot="input-group"], [data-slot="number-field-group"]) {
+/* ---------- Text fields: one family, one frame, one focus ring ---------- */
+:root :is(
+  [data-slot="input"], [data-slot="input-control"], [data-slot="input-group"],
+  [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="number-field-group"]
+) {
   border-color: var(--agy-line-strong);
   border-radius: var(--agy-radius-pill);
 }
@@ -182,38 +189,45 @@
   border-color: var(--agy-line-strong);
   border-radius: var(--agy-radius-card);
 }
+/* Sidebar / settings search (magnifier, field and "/" chip) and add-on fields outside list
+   popups form ONE pill. */
 :root :is(
   :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
-  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
-  [data-slot="menu-popup"] label > div.border-b:has(input),
-  div:has(> [data-slot$="-start-addon"])
+  div:has(> [data-slot$="-start-addon"]):not(:where(
+    :is([data-slot="menu-popup"], [data-slot="popover-popup"], [data-slot="combobox-popup"], [data-slot="autocomplete-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"]) *
+  ))
 ) {
-  background: var(--agy-tint) !important;
-  border: 1px solid var(--agy-line-subtle) !important;
-  border-radius: var(--agy-radius-pill) !important;
+  background: var(--agy-tint);
+  border: 1px solid var(--agy-line-subtle);
+  border-radius: var(--agy-radius-pill);
   --tw-ring-shadow: 0 0 transparent;
   transition: var(--agy-control-transition);
-}
-:root :is(
-  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
-  [data-slot="menu-popup"] label > div.border-b:has(input)
-) {
-  padding: 2px 10px 2px 12px !important;
-  transform: none !important;
-  & > :is(svg, [aria-hidden="true"]) {
-    inset-inline-start: 12px !important;
-    top: 50% !important;
-    translate: 0 -50%;
-  }
-  & input {
-    padding-inline-start: 24px !important;
+  &:has(input:focus) {
+    border-color: var(--agy-focus-ring);
+    outline: 2px solid var(--agy-forced-focus-color, transparent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px var(--agy-focus-ring);
   }
 }
-:root [data-slot$="-start-addon"] {
-  padding-inline-start: 12px !important;
+:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])) {
+  padding-inline: 10px 6px;
+  & > [data-slot="kbd"] {
+    height: 20px;
+    min-width: 20px;
+    border-color: transparent;
+    border-radius: var(--agy-radius-pill);
+    background: var(--agy-tint-strong);
+  }
 }
-:root div:has(> [data-slot$="-start-addon"]) :is([data-slot="combobox-input"], [data-slot="autocomplete-input"]) {
-  padding-inline-start: 34px !important;
+/* Searchable menus and popups inherit one flat header: a single bottom hairline inside the popup
+   frame, never a second concentric border. */
+:root :is([data-slot="menu-popup"], [data-slot="popover-popup"], [data-slot="combobox-popup"], [data-slot="autocomplete-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"]) div.border-b:not([data-slot]):has(input),
+:root label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])) {
+  border-color: var(--agy-line-subtle);
+  &:has(input:focus) {
+    border-color: var(--agy-focus-ring);
+    outline: 2px solid var(--agy-forced-focus-color, transparent);
+  }
 }
 :root [data-slot="input-group"]:has(:is([data-slot="combobox-input"], [data-slot="combobox-trigger"])) {
   background: var(--agy-tint);
@@ -226,71 +240,51 @@
 /* A field wrapper owns the indicator only while its text input has focus. A clear button,
    find navigation button, or dropdown trigger can show its own focus independently. */
 :root :is(
-  [data-slot="input-group"], [data-slot="number-field-group"], [data-slot="input"], [data-slot="input-control"],
-  [data-slot="textarea"], [data-slot="textarea-control"],
-  [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="command-input"],
-  :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
-  label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
-  [data-slot="menu-popup"] label > div.border-b:has(input),
-  div:has(> [data-slot$="-start-addon"])
+  [data-slot="input"], [data-slot="input-control"], [data-slot="input-group"],
+  [data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="number-field-group"],
+  [data-slot="textarea"], [data-slot="textarea-control"], [data-slot="command-input"]
 ):is(:is(input, textarea):focus, :has(:is(input, textarea):focus)) {
-  border-color: var(--agy-focus-ring) !important;
-  outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
+  border-color: var(--agy-focus-ring);
+  outline: 2px solid var(--agy-forced-focus-color, transparent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 1px var(--agy-focus-ring) !important;
-  --tw-ring-shadow: 0 0 transparent !important;
+  box-shadow: 0 0 0 1px var(--agy-focus-ring);
+  --tw-ring-shadow: 0 0 transparent;
 }
-/* Sidebar + Settings search: magnifier, field and "/" chip share one pill. */
-:root :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])) {
-  padding-inline: 10px 6px;
-  & > [data-slot="kbd"] {
-    height: 20px;
-    min-width: 20px;
-    border-color: transparent;
-    border-radius: var(--agy-radius-pill);
-    background: var(--agy-tint-strong);
-  }
-}
-/* Nested input surfaces inherit the field frame. Tripled :root guarantees the inner field
-   never outranks the outer focus-owner rule (fixes double rings in Find-in-Thread, Sidebar,
-   Settings, NumberField, Combobox, and Menu search inputs). */
+/* Nested inputs inherit the field frame. Tripled :root keeps the inner field from ever drawing a
+   second ring (Find-in-Thread, Sidebar, Settings, NumberField, Combobox and menu search). */
 :root:root:root :is(
   [data-slot="input-group"], [data-slot="number-field-group"], [data-slot="input-control"], [data-slot="textarea-control"],
   :is([data-workspace-area="settings-nav"], nav:has([data-settings-section]), [data-slot="sidebar-inner"]) div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
+  :is([data-slot="menu-popup"], [data-slot="popover-popup"]) div.border-b:has(input),
   label > div.border-b:has(:is([data-slot="combobox-input"], [data-slot="autocomplete-input"])),
-  [data-slot="menu-popup"] label > div.border-b:has(input),
   div:has(> [data-slot$="-start-addon"])
 ) :is(
   input, textarea, [data-slot="input"], [data-slot="input-control"], [data-slot="number-field-input"],
   [data-slot="textarea"], [data-slot="textarea-control"], [data-slot="combobox-input"],
   [data-slot="autocomplete-input"], [data-slot="command-input"]
 ) {
-  border-color: transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-  --tw-ring-shadow: 0 0 transparent !important;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  --tw-ring-shadow: 0 0 transparent;
   &:is(:focus, :focus-visible, :focus-within) {
-    border: 0 !important;
+    border: 0;
   }
-}
-:root :is([data-slot="popover-popup"], [data-slot="combobox-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"])
-  div.border-b:not([data-slot]):not(:where(label > div, :has(> [data-slot$="-start-addon"]))):has(input) {
-  border-bottom-color: var(--agy-line-subtle) !important;
 }
 
 /* Search fields that take focus by merely opening a popover, dialog or find bar stay calm while
-   empty (a neutral edge, still 3:1); typing brings the accent ring back. High Contrast keeps the
-   full ring and forced colors keep their outline. */
-:root:not([data-theme-id="antigravity-high-contrast"]) :is(
+   empty (a neutral edge, still 3:1); typing brings the accent ring back. Forced colors keep
+   their outline. */
+:root:root :is(
   [data-slot$="-popup"]:not(:has([data-settings-page-scroll]))
     :is(label > div.border-b, div:has(> [data-slot$="-start-addon"]), [data-slot="input-group"]:has([type="search"], [role="searchbox"], .lucide-search)),
   [data-workspace-area="settings-nav"] div:has(> svg + :is([data-slot="input-control"], [data-slot="input"])),
   :is([data-thread-find-bar], [data-find-bar], [data-preview-view] [role="search"]) [data-slot="input-group"],
   [data-preview-view] [role="search"][data-slot="input-group"]
 ):has(input:focus:placeholder-shown) {
-  border-color: color-mix(in srgb, var(--agy-fg) 48%, transparent) !important;
-  box-shadow: none !important;
+  border-color: color-mix(in srgb, var(--agy-fg) 48%, transparent);
+  box-shadow: none;
   /* The placeholder steps back so it never competes with the blinking caret. */
   & input::placeholder {
     opacity: 0.45;
@@ -322,10 +316,10 @@
 ) {
   transition: var(--agy-control-transition);
   &:focus-visible {
-    outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
-    outline-offset: var(--agy-control-focus-offset, 2px) !important;
-    box-shadow: var(--agy-control-focus-shadow, 0 0 0 2px) var(--agy-focus-ring) !important;
-    --tw-ring-shadow: 0 0 transparent !important;
+    outline: 2px solid var(--agy-forced-focus-color, transparent);
+    outline-offset: var(--agy-control-focus-offset, 2px);
+    box-shadow: var(--agy-control-focus-shadow, 0 0 0 2px) var(--agy-focus-ring);
+    --tw-ring-shadow: 0 0 transparent;
   }
 }
 :root :is(
@@ -337,18 +331,18 @@
   --agy-control-focus-offset: -2px;
   --agy-control-focus-shadow: inset 0 0 0 2px;
   &:focus-visible {
-    outline: 2px solid var(--agy-forced-focus-color, transparent) !important;
-    outline-offset: -2px !important;
-    box-shadow: inset 0 0 0 2px var(--agy-focus-ring) !important;
-    --tw-ring-shadow: 0 0 transparent !important;
+    outline: 2px solid var(--agy-forced-focus-color, transparent);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 2px var(--agy-focus-ring);
+    --tw-ring-shadow: 0 0 transparent;
   }
 }
 /* Dropdown menu rows use a finer ring: the highlight tint already marks the row, and menus that
    focus their first row after keyboard use should not shout. */
-:root:root:not([data-theme-id="antigravity-high-contrast"]) :is(
+:root:root :is(
   [data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"]
 ):focus-visible {
-  box-shadow: inset 0 0 0 1px var(--agy-focus-ring) !important;
+  box-shadow: inset 0 0 0 1px var(--agy-focus-ring);
 }
 :root :is(
   [data-sidebar-row],
@@ -371,8 +365,8 @@
 }
 
 /* Clerk profile avatar (sidebar footer + Settings): crisp circle with a hairline ring and no
-   height inflation. @layer base so !important beats T3's `rounded-lg! p-1!` utilities
-   (CSS Cascade 5 reverses layer order for !important). Keyboard focus keeps the theme ring. */
+   height inflation. !important inside @layer base: the only way to beat T3's `rounded-lg! p-1!`
+   utilities (CSS Cascade 5 reverses layer order for !important). Keyboard focus keeps the ring. */
 @layer base {
   button.cl-userButtonTrigger,
   .cl-userButtonBox,

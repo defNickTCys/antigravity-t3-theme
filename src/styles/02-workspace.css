@@ -2,31 +2,30 @@
    Sidebar, top bar and outer margins share the window chrome with no seams; the conversation
    and secondary panel form one unified 12px canvas card below --workspace-topbar-height, framed
    by a z-index:40 ::after hairline so composited scroll/composer overlays never clip the 1px border. */
-[data-slot="sidebar-container"] {
-  border-right-color: transparent !important;
+/* Tripled :root outranks T3's unlayered html[data-theme-id] sidebar border. */
+:root:root:root [data-slot="sidebar-container"] {
+  border-color: transparent;
 }
-[data-slot="sidebar-container"] > [data-slot="sidebar-inner"] {
-  background: transparent !important;
+[data-slot="sidebar-container"] > [data-slot="sidebar-inner"],
+[data-slot="sidebar-inset"],
+[data-slot="sidebar-inset"] > :has(> [data-chat-column]) {
+  background: transparent;
 }
 [data-slot="sidebar-inset"] {
   margin: 0 8px 8px 0;
-  height: auto !important;
-  min-height: 0 !important;
+  height: auto;
+  min-height: 0;
   align-self: stretch;
-  background: transparent !important;
 }
 [data-slot="sidebar-wrapper"][data-sidebar-state="collapsed"] > [data-slot="sidebar-inset"] {
   margin-left: 8px;
-}
-[data-slot="sidebar-inset"] > :has(> [data-chat-column]) {
-  background: transparent !important;
 }
 [data-chat-column]:not([data-side-chat-pane] [data-chat-column]),
 [data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"]),
 [data-workspace-area="panel"] {
   position: relative;
   isolation: isolate;
-  background: transparent !important;
+  background: transparent;
   outline: none;
   border-radius: 0 0 var(--agy-radius-card) var(--agy-radius-card);
   overflow: hidden;
@@ -50,11 +49,11 @@
     z-index: 40;
   }
 }
-[data-chat-header],
+:root:root [data-chat-header],
 [data-chat-column] [data-workspace-area="conversation"],
 [data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"]) > header,
 [data-workspace-area="panel"] > header {
-  background: transparent !important;
+  background: transparent;
 }
 
 /* Secondary panel (Browser, Terminal, Files, Diff...): shares the chrome top strip and 12px card
@@ -65,13 +64,13 @@
   --toolbar-background: transparent;
   /* Drop T3's native 1px border-l completely so it never leaves a 1px chrome crack
      between the chat card and the panel card or cuts into the top chrome strip. */
-  border-left: 0 !important;
+  border-left: 0;
 }
 [data-workspace-area="panel"] [data-right-panel-tabbar] {
-  height: var(--workspace-topbar-height, 52px) !important;
-  min-height: var(--workspace-topbar-height, 52px) !important;
-  background: transparent !important;
-  border-bottom: 0 !important;
+  height: var(--workspace-topbar-height, 52px);
+  min-height: var(--workspace-topbar-height, 52px);
+  background: transparent;
+  border-bottom: 0;
 }
 /* Clip opaque panel surfaces (Browser, Terminal, Diff, Files) cleanly to the 12px top corner
    when the tabbar sits in the top chrome strip (Web & non-WCO Linux). */
@@ -112,40 +111,36 @@
 }
 /* Closed inline panel: no 1px ghost artifact while collapsed. */
 [data-workspace-area="panel"][data-workspace-unavailable="true"] {
-  border-left-color: transparent !important;
-  outline: none !important;
   &::before,
   &::after {
-    content: none !important;
-    display: none !important;
+    content: none;
   }
 }
 
 /* Panel tabs: authentic Antigravity Onyx raised pills + balanced Side Chat subheader. */
 [data-right-panel-tabbar] {
   & [data-active-tab] {
-    border-radius: var(--agy-radius-pill) !important;
-    padding-inline: 11px !important;
-    height: 28px !important;
+    padding-inline: 11px;
+    height: 28px;
   }
-  & [data-active-tab="true"] {
-    background: var(--agy-key) !important;
-    color: var(--agy-fg) !important;
-    box-shadow: var(--agy-key-shadow) !important;
+  & [data-active-tab="true"],
+  & [data-selected-tab="true"] {
+    background: var(--agy-key);
+    color: var(--agy-fg);
+    box-shadow: var(--agy-key-shadow);
   }
   & [data-active-tab]:not([data-active-tab="true"]):hover {
-    background: var(--agy-tint) !important;
-    color: var(--agy-fg) !important;
+    background: var(--agy-tint);
+    color: var(--agy-fg);
   }
   & [data-selected-tab="true"] {
-    background: var(--agy-key) !important;
-    color: var(--agy-fg) !important;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agy-accent) 55%, transparent) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agy-accent) 55%, transparent);
   }
+  & [data-active-tab],
   & [data-active-tab] button,
   & > button,
   & > div > button {
-    border-radius: var(--agy-radius-pill) !important;
+    border-radius: var(--agy-radius-pill);
   }
 }
 [data-side-chat-pane] > div:first-child:has(> h2) {
@@ -184,6 +179,24 @@ button[data-resolved-threads] {
 }
 [data-diffs-code-view-footer] {
   border-color: var(--agy-line-subtle);
+}
+/* Pull request Guide: excerpts, file list, notes and the tab bar share Onyx cards and hairlines. */
+nav:has(> [data-slot="toggle-group"]) {
+  border-color: var(--agy-line-subtle);
+}
+[data-guide-shown] {
+  & [class~="border-border/60"] {
+    border-color: var(--agy-line-subtle);
+  }
+  & :is([class~="rounded-lg"][class~="border"], [data-slot="alert"]) {
+    border-radius: var(--agy-radius-card);
+  }
+}
+[data-diff-comment-annotation] {
+  border: 1px solid var(--agy-line);
+  border-radius: var(--agy-radius-row);
+  background: var(--agy-inner);
+  box-shadow: inset 2px 0 0 var(--agy-accent);
 }
 
 /* Header brand: T3 Code's own mark only, in calm Onyx contrast (crisp T3, quiet "Code").
@@ -226,9 +239,9 @@ a:has(> span > svg[aria-label="T3"]) {
     color: var(--sidebar-foreground);
   }
   & [data-sidebar-action-for] {
-    border-radius: var(--agy-radius-pill) !important;
+    border-radius: var(--agy-radius-pill);
     &:hover {
-      background-color: var(--agy-tint-strong) !important;
+      background-color: var(--agy-tint-strong);
     }
   }
 }
@@ -242,21 +255,23 @@ a:has(> span > svg[aria-label="T3"]) {
 }
 [data-sidebar-row][aria-current]:not([aria-current="false"]),
 [data-thread-item] [aria-current]:not([aria-current="false"]) {
-  background-color: var(--agy-row-selected) !important;
+  background-color: var(--agy-row-selected);
   box-shadow: var(--agy-row-selected-shadow);
-  opacity: 1 !important;
+  opacity: 1;
 }
 [data-sidebar-row] button:not([data-slot="inline-button"]) {
-  border-radius: var(--agy-radius-pill) !important;
+  border-radius: var(--agy-radius-pill);
   &:hover {
-    background-color: var(--agy-tint-strong) !important;
-    color: var(--agy-fg) !important;
+    background-color: var(--agy-tint-strong);
+    color: var(--agy-fg);
   }
 }
 
-[data-thread-panel-toggle] > button[aria-pressed="true"],
-[data-thread-panel-toggle] > button[data-popup-open],
-[data-right-panel-toggle][aria-pressed="true"] {
-  background-color: var(--agy-tint-strong) !important;
+/* Tripled :root outranks T3's unlayered toolbar-control paint in the chat header. */
+:root:root:root :is(
+  [data-thread-panel-toggle] > button:is([aria-pressed="true"], [data-popup-open]),
+  [data-right-panel-toggle][aria-pressed="true"]
+) {
+  background-color: var(--agy-tint-strong);
   box-shadow: 0 0 0 1px var(--agy-line);
 }

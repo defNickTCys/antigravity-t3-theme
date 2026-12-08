@@ -18,7 +18,7 @@ English | [Português (BR)](README.pt-BR.md)
 
 ## Quick Start
 
-1. Download [Antigravity](dist/antigravity.t3-theme.json) or [Antigravity High Contrast](dist/antigravity-high-contrast.t3-theme.json).
+1. Download [Antigravity](dist/antigravity.t3-theme.json).
 2. In T3 Code, open **Settings → Appearance → Add theme → Choose files** and select the downloaded file.
 
 The import includes syntax highlighting and works on Desktop and Web. For CLI installation, optional fonts and recovery:
@@ -41,14 +41,6 @@ The import includes syntax highlighting and works on Desktop and Web. For CLI in
 | Theme | Modes | Roles / Warnings |
 |---|---|---:|
 | Antigravity | Dark + Light | 61 · 0 |
-| Antigravity High Contrast | Dark + Light | 61 · 0 |
-
-<details>
-<summary>Preview Antigravity High Contrast (Dark & Light)</summary>
-
-![Antigravity High Contrast Dark and Light theme preview](assets/preview-high-contrast.svg)
-
-</details>
 
 **[Full Color Palette & WCAG Contrast Breakdown →](docs/palette.md)**
 
@@ -58,7 +50,7 @@ The import includes syntax highlighting and works on Desktop and Web. For CLI in
 |---|---|
 | [Installation](docs/installation.md) | UI import, CLI commands, optional fonts, shortcuts and recovery |
 | [Components](docs/components.md) | Component anatomy, radius and motion, cross-platform shells |
-| [Palette](docs/palette.md) | Dark, Light and High Contrast tokens and focus contrast |
+| [Palette](docs/palette.md) | Dark and Light tokens and focus contrast |
 | [Architecture](docs/architecture.md) | Ordered 13-module manifest, selector ownership and build contract |
 | [T3 Code CSS hooks](docs/t3code-css-hooks.md) | Hook contract, cascade specificity and exceptions |
 | [Contributing](CONTRIBUTING.md) | Strict build and unittest commands, CSS budget and visual matrix |

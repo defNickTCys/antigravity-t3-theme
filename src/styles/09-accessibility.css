@@ -20,7 +20,6 @@
   [data-slot="sidebar-inset"] > :not(:has(> [data-chat-column])) > [data-workspace-area]:not([data-workspace-area="panel"])::after,
   [data-workspace-area="panel"]::after {
     border: 1px solid CanvasText;
-    box-shadow: none !important;
   }
   /* Single divider: the chat card drops its right edge next to the open inline panel. */
   [data-chat-column]:not([data-side-chat-pane] [data-chat-column]):has(~ [data-workspace-area="panel"][data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]:not([data-workspace-unavailable="true"]))::after {
@@ -44,8 +43,9 @@
     [data-slot="dialog-popup"]:not([class*="bg-transparent"]):not(:has([data-variant="media-close"])),
     [data-slot="alert-dialog-popup"], [data-slot="command-dialog-popup"], [data-slot="sheet-popup"],
     [data-slot="popover-popup"]:not(:has([data-thread-details-card])):not([data-variant="panel"]),
-    [data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="combobox-popup"],
-    [data-slot="autocomplete-popup"], [data-slot="preview-card-popup"], [data-slot="toast-popup"],
+    [data-slot="menu-popup"], [data-slot="select-popup"] > div:has(> [data-slot="select-list"]),
+    span:has(> [data-slot="combobox-popup"]), span:has(> [data-slot="autocomplete-popup"]),
+    body > div[role="toolbar"], [data-slot="preview-card-popup"], [data-slot="toast-popup"],
     [data-slot="toast-viewport"] > [data-position]:not(:has(> [data-slot="toast-popup"])),
     [data-slot="tooltip-popup"], [data-slot="group"]
   ) {
@@ -60,7 +60,7 @@
     border-top: 1px solid CanvasText;
   }
   [data-chat-composer-stack] > [class~="bottom-full"]:has(h1)::before {
-    display: none !important;
+    display: none !important; /* forced colors: the masked hero mark would paint as a block */
   }
   :root [data-slot="dialog-popup"] div:has(> span[aria-atomic="true"]) button[aria-pressed="true"] {
     outline: 2px solid Highlight;

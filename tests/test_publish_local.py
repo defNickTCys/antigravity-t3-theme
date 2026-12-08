@@ -20,7 +20,7 @@ import publish_local
 class ThemeIdTests(unittest.TestCase):
     def test_shared_validator_and_valid_ids(self):
         self.assertIs(publish_local.validate_theme_id, build.validate_theme_id)
-        for theme_id in ("antigravity-high-contrast", "0", "a", "a" * 48, "8-bit"):
+        for theme_id in ("antigravity", "multi-word-theme", "0", "a", "a" * 48, "8-bit"):
             with self.subTest(theme_id=theme_id):
                 self.assertIsNone(build.validate_theme_id(theme_id))
 

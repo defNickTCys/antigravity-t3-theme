@@ -111,7 +111,10 @@ class GenerateIconsTests(unittest.TestCase):
                 )
 
     def test_panel_mappings_and_checkmark_rule_preserved(self):
-        self.assertEqual(len(generate_icons.LUCIDE_TO_MATERIAL), 71)
+        self.assertEqual(len(generate_icons.LUCIDE_TO_MATERIAL), 33)
+        # Plain geometric icons keep T3's native Lucide instead of spending the CSS budget.
+        for native in ("plus", "x", "check", "chevron-down", "arrow-left", "arrow-right", "arrow-down"):
+            self.assertNotIn(native, generate_icons.LUCIDE_TO_MATERIAL)
         self.assertEqual(generate_icons.LUCIDE_TO_MATERIAL["panel-left"], "dock-to-right-outline")
         self.assertEqual(generate_icons.LUCIDE_TO_MATERIAL["panel-right"], "dock-to-left-outline")
 
@@ -134,9 +137,19 @@ class GenerateIconsTests(unittest.TestCase):
         checked_in = generate_icons.OUT_CSS.read_text(encoding="utf-8")
         for label, css in (("rendered", rendered), ("checked-in", checked_in)):
             with self.subTest(source=label):
-                self.assertIn("svg.lucide {\n  &.lucide-plus { --agy-icon:", css)
-                self.assertIn("  &:is(.lucide-list-checks,.lucide-list-todo) { --agy-icon:", css)
-                self.assertNotIn("\nsvg.lucide.lucide-plus {", css)
+                self.assertIn("svg.lucide {\n  &.lucide-message-square-plus { --agy-icon:", css)
+                self.assertIn("  &:is(.lucide-brain,.lucide-sparkles) { --agy-icon:", css)
+                self.assertNotIn("\nsvg.lucide.lucide-message-square-plus {", css)
+
+    def test_simplify_path_quantises_without_drift_and_keeps_syntax_compact(self):
+        self.assertEqual(generate_icons.simplify_path("M0.04 0.04l0.04 0.04l0.04 0.04Z"), "M0 0l.1.1 0 0Z")
+        self.assertEqual(generate_icons.simplify_path("M 10 10 L 12 10 L 12 12 z"), "M10 10l2 0 0 2z")
+        # Arc flags glued to the following number are still read as single digits.
+        self.assertEqual(generate_icons.parse_path("a2 2 0 012 2")[0][1], [2, 2, 0, 0, 1, 2, 2])
+        once = generate_icons.simplify_path("M5 21q-.825 0-1.412-.587T3 19V5a2 2 0 012-2h14z")
+        self.assertEqual(generate_icons.simplify_path(once), once)
+        with self.assertRaises(ValueError):
+            generate_icons.simplify_path("1 2")
 
 
 if __name__ == "__main__":
